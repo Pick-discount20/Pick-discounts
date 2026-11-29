@@ -57,6 +57,13 @@ export interface Business {
   establishedYear: number;
   featured?: boolean;
   claimedBy?: string;
+  deal?: {
+    title: string;
+    discount: string;
+    badge?: string;
+    validUntil?: string;
+  };
+  isNew?: boolean;
 }
 
 export interface Category {

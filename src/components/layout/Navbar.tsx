@@ -4,39 +4,36 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Building2,
   LogIn,
-  UserCheck,
   Menu,
   X,
   ChevronDown,
-  Star,
   PlusCircle,
   HelpCircle,
-  Tag,
-  ShieldCheck,
-  Headset,
+  Compass,
 } from 'lucide-react';
-import { SearchBar } from '@/components/discovery/SearchBar';
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon';
 import { SupportModal } from '@/components/layout/SupportModal';
+import { SearchBar } from '@/components/discovery/SearchBar';
 import { getWhatsAppSupportUrl } from '@/config/support';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  transparent?: boolean;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ transparent = false }) => {
   const pathname = usePathname();
 
-  // Navigation state
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [supportModalOpen, setSupportModalOpen] = useState(false);
   const [businessDropdownOpen, setBusinessDropdownOpen] = useState(false);
 
-  // The navigation bar belongs strictly to the homepage hero section
-  const isHome = pathname === '/' || pathname === '' || pathname === '/Pick-discounts' || pathname === '/Pick-discounts/';
-  const navContainerRef = useRef<HTMLDivElement>(null);
+  const businessDropdownRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdowns on outside click or Escape key
+  // Close dropdown on outside click or escape
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (navContainerRef.current && !navContainerRef.current.contains(e.target as Node)) {
+      if (businessDropdownRef.current && !businessDropdownRef.current.contains(e.target as Node)) {
         setBusinessDropdownOpen(false);
       }
     };
@@ -44,6 +41,7 @@ export const Navbar: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setBusinessDropdownOpen(false);
+        setMobileMenuOpen(false);
       }
     };
 
@@ -55,7 +53,7 @@ export const Navbar: React.FC = () => {
     };
   }, []);
 
-  // Reset dropdowns when route changes
+  // Reset dropdowns on route changes
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
@@ -63,7 +61,6 @@ export const Navbar: React.FC = () => {
     setMobileMenuOpen(false);
   }
 
-  // Support click handler: opens WhatsApp URL if configured, or opens SupportModal
   const handleSupportClick = () => {
     const whatsappUrl = getWhatsAppSupportUrl();
     if (whatsappUrl) {
@@ -73,331 +70,255 @@ export const Navbar: React.FC = () => {
     }
   };
 
-  // The navigation bar must appear only on the homepage hero section. It must not appear on other pages.
-  if (!isHome) {
-    return null;
-  }
-
-  // Anchored to the top of the homepage hero section, scrolling away naturally with page content.
-  // Not position: fixed, not position: sticky.
-  const isTransparentOverHero = true;
-  const headerClass = 'absolute top-0 left-0 right-0 z-30 bg-transparent text-white';
+  // Determine styling: on homepage or when transparent prop is passed, use rgba(11, 19, 43, 0.18) with backdrop-blur-md
+  const isHomepage = pathname === '/' || pathname === '/Pick-discounts/' || pathname === '/Pick-discounts';
+  const useTransparentNav = transparent || isHomepage;
 
   return (
     <>
-      <header className={headerClass} ref={navContainerRef}>
-        {/* =======================================================================
-            SINGLE HORIZONTAL NAVIGATION ROW (Yelp Structure)
-            Order: Wordmark | Search bar | Pick Discount for Business | Rate & Reviews | Deal Alerts | Support | Log In | Sign Up
-            ======================================================================= */}
+      {/* ===================================================================
+          NON-STICKY NAVBAR: Absolute on top of hero on homepage, scrolls away naturally
+          Subtle glassmorphism: rgba(11, 19, 43, 0.18) with 8px backdrop blur
+          No bottom border or white divider line
+          =================================================================== */}
+      <header
+        className={`w-full z-40 text-white transition-colors duration-200 ${
+          useTransparentNav
+            ? 'absolute top-0 left-0 right-0 bg-[#0B132B]/[0.18] backdrop-blur-[8px]'
+            : 'relative bg-[#0B132B]'
+        }`}
+        style={useTransparentNav ? { backgroundColor: 'rgba(11, 19, 43, 0.18)' } : undefined}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-[72px] gap-2 lg:gap-3 xl:gap-5">
-            
-            {/* 1. PICK DISCOUNT WORDMARK */}
+          <div className="flex items-center justify-between h-16 lg:h-[72px] gap-3 xl:gap-6">
+            {/* ===================================================================
+                LEFT: PICK DISCOUNT BRANDING
+                =================================================================== */}
             <div className="shrink-0 flex items-center">
               <Link
                 href="/"
-                className="flex items-center group focus:outline-none focus:ring-2 focus:ring-[#249C91] rounded-lg py-1 pr-2"
+                className="flex items-center group py-1 pr-2 focus:outline-none focus:ring-2 focus:ring-[#249C91] rounded-lg"
                 aria-label="Pick Discount Homepage"
               >
-                <span className="text-2xl sm:text-[26px] xl:text-[28px] font-black tracking-tight font-sans transition-colors">
-                  <span className={isTransparentOverHero ? 'text-white' : 'text-[#17243B]'}>PICK</span>
+                <span className="text-xl sm:text-2xl font-black tracking-tight font-sans transition-colors drop-shadow-md">
+                  <span className="text-white">PICK</span>
                   <span className="text-[#249C91] ml-1">DISCOUNT</span>
                 </span>
               </Link>
             </div>
 
-            {/* 2. SINGLE PROMINENT SEARCH BAR ("Hidden gem locals love") */}
-            <div className="hidden md:flex flex-1 max-w-xs lg:max-w-sm xl:max-w-md mx-2 min-w-0">
-              <SearchBar />
+            {/* ===================================================================
+                CENTRE: SEARCH BAR
+                Accessible in main navigation with placeholder "Hidden gem locals love"
+                =================================================================== */}
+            <div className="hidden md:flex flex-1 max-w-md lg:max-w-lg mx-2">
+              <SearchBar className="!h-10 sm:!h-11 shadow-inner bg-white/95" />
             </div>
 
-            {/* 3–8. ACTIONS & NAVIGATION IN REQUIRED ORDER */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2 shrink-0 text-[13px] xl:text-sm font-semibold whitespace-nowrap">
-              
-              {/* 3. Pick Discount for Business (Dropdown) */}
-              <div className="relative">
+            {/* ===================================================================
+                RIGHT: NAVIGATION LINKS & ACTIONS
+                Pick Discount for Business | Deals | Rate & Reviews | Support | Log In | Get Started
+                =================================================================== */}
+            <div className="hidden lg:flex items-center gap-2 xl:gap-4 shrink-0 text-sm font-medium">
+              {/* Pick Discount for Business Dropdown */}
+              <div className="relative" ref={businessDropdownRef}>
                 <button
                   type="button"
                   onClick={() => setBusinessDropdownOpen(!businessDropdownOpen)}
-                  className={`px-2 xl:px-2.5 py-2 rounded-lg transition-colors flex items-center gap-1 cursor-pointer ${
-                    businessDropdownOpen
-                      ? isTransparentOverHero
-                        ? 'bg-white/20 text-white'
-                        : 'bg-slate-100 text-[#17243B]'
-                      : isTransparentOverHero
-                      ? 'text-white/90 hover:text-white hover:bg-white/10'
-                      : 'text-[#17243B] hover:text-[#249C91] hover:bg-slate-50'
-                  }`}
+                  className="px-2.5 py-2 rounded-xl text-slate-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 transition-colors cursor-pointer text-xs xl:text-sm drop-shadow-sm"
                   aria-expanded={businessDropdownOpen}
                   aria-haspopup="true"
-                  aria-label="Pick Discount for Business Menu"
                 >
                   <span>Pick Discount for Business</span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${businessDropdownOpen ? 'rotate-180 text-[#249C91]' : ''}`} />
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      businessDropdownOpen ? 'rotate-180' : ''
+                    }`}
+                  />
                 </button>
 
-                {/* Dropdown Panel */}
                 {businessDropdownOpen && (
-                  <div
-                    className="absolute top-[calc(100%+8px)] right-0 w-64 bg-white rounded-2xl shadow-2xl border border-[#E2E8F0] p-2 z-50 text-[#17243B] animate-in fade-in zoom-in-95 duration-150"
-                    role="menu"
-                  >
-                    <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64748B] border-b border-[#E2E8F0] mb-1">
-                      Business Solutions
-                    </div>
-
+                  <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#0F172A]/95 backdrop-blur-xl border border-white/15 shadow-2xl p-2 z-50 text-slate-200 animate-in fade-in zoom-in-95 duration-150">
                     <Link
-                      href="/owner/claim"
+                      href="/owner/profile"
                       onClick={() => setBusinessDropdownOpen(false)}
-                      className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors text-left group"
-                      role="menuitem"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 text-white transition-colors"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-[#249C91]/10 text-[#249C91] group-hover:bg-[#249C91] group-hover:text-white transition-colors flex items-center justify-center shrink-0 mt-0.5">
-                        <PlusCircle className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold text-xs text-[#17243B] group-hover:text-[#249C91] transition-colors">
-                          Add a Business
-                        </div>
-                        <div className="text-[11px] text-[#64748B] font-normal leading-tight mt-0.5">
-                          List or claim your existing storefront
-                        </div>
+                      <PlusCircle className="w-4 h-4 text-[#249C91] shrink-0" />
+                      <div className="text-xs">
+                        <div className="font-semibold">Add a Business</div>
+                        <div className="text-[11px] text-slate-400">List and verify your establishment</div>
                       </div>
                     </Link>
-
                     <Link
                       href="/login"
                       onClick={() => setBusinessDropdownOpen(false)}
-                      className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors text-left group"
-                      role="menuitem"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 text-white transition-colors"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-slate-100 text-[#17243B] group-hover:bg-[#17243B] group-hover:text-white transition-colors flex items-center justify-center shrink-0 mt-0.5">
-                        <Building2 className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold text-xs text-[#17243B] group-hover:text-[#249C91] transition-colors">
-                          Log In to Business Account
-                        </div>
-                        <div className="text-[11px] text-[#64748B] font-normal leading-tight mt-0.5">
-                          Access your owner dashboard
-                        </div>
+                      <LogIn className="w-4 h-4 text-blue-400 shrink-0" />
+                      <div className="text-xs">
+                        <div className="font-semibold">Business Account Login</div>
+                        <div className="text-[11px] text-slate-400">Access your merchant portal</div>
                       </div>
                     </Link>
-
                     <Link
-                      href="/owner/help"
+                      href="/business/help"
                       onClick={() => setBusinessDropdownOpen(false)}
-                      className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors text-left group"
-                      role="menuitem"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 text-white transition-colors"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white transition-colors flex items-center justify-center shrink-0 mt-0.5">
-                        <HelpCircle className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold text-xs text-[#17243B] group-hover:text-[#249C91] transition-colors">
-                          Explore Help for Business
-                        </div>
-                        <div className="text-[11px] text-[#64748B] font-normal leading-tight mt-0.5">
-                          Verification guidelines &amp; support documentation
-                        </div>
+                      <HelpCircle className="w-4 h-4 text-amber-400 shrink-0" />
+                      <div className="text-xs">
+                        <div className="font-semibold">Help for Business</div>
+                        <div className="text-[11px] text-slate-400">Merchant guides & support</div>
                       </div>
                     </Link>
                   </div>
                 )}
               </div>
 
-              {/* 4. Rate & Reviews */}
-              <Link
-                href="/search?intent=review"
-                className={`px-2 xl:px-2.5 py-2 rounded-lg transition-colors flex items-center gap-1.5 ${
-                  isTransparentOverHero
-                    ? 'text-white/90 hover:text-white hover:bg-white/10'
-                    : 'text-[#17243B] hover:text-[#249C91] hover:bg-slate-50'
-                }`}
-                aria-label="Rate & Reviews"
-              >
-                <Star className="w-3.5 h-3.5 text-[#E66B45]" />
-                <span>Rate &amp; Reviews</span>
-              </Link>
-
-              {/* 5. Deal Alerts */}
+              {/* Deals (clean link without icons or badges) */}
               <Link
                 href="/search?deals=true"
-                className={`px-2 xl:px-2.5 py-2 rounded-lg transition-colors flex items-center gap-1.5 ${
-                  isTransparentOverHero
-                    ? 'text-white/90 hover:text-white hover:bg-white/10'
-                    : 'text-[#17243B] hover:text-[#249C91] hover:bg-slate-50'
-                }`}
-                aria-label="Explore Deal Alerts"
+                className="hover:text-white transition-colors px-2 py-2 text-xs xl:text-sm text-slate-100 drop-shadow-sm"
               >
-                <Tag className="w-3.5 h-3.5 text-[#249C91]" />
-                <span>Deal Alerts</span>
+                Deals
               </Link>
 
-              {/* 6. Support */}
+              {/* Rate & Reviews */}
+              <Link
+                href="/search?intent=review"
+                className="hover:text-white transition-colors px-2 py-2 text-slate-100 text-xs xl:text-sm drop-shadow-sm"
+              >
+                Rate &amp; Reviews
+              </Link>
+
+              {/* Support */}
               <button
                 type="button"
                 onClick={handleSupportClick}
-                className={`px-2 xl:px-2.5 py-2 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
-                  isTransparentOverHero
-                    ? 'text-white/90 hover:text-white hover:bg-white/10'
-                    : 'text-[#17243B] hover:text-[#249C91] hover:bg-slate-50'
-                }`}
-                aria-label="Customer Support"
+                className="hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer text-slate-100 px-2 py-2 text-xs xl:text-sm drop-shadow-sm"
               >
-                <Headset className="w-3.5 h-3.5 text-[#249C91]" />
+                <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>Support</span>
               </button>
 
-              {/* 7. Log In */}
+              {/* Log In */}
               <Link
                 href="/login"
-                className={`px-2 xl:px-2.5 py-2 rounded-lg transition-colors flex items-center gap-1.5 ${
-                  isTransparentOverHero
-                    ? 'text-white/90 hover:text-white hover:bg-white/10'
-                    : 'text-[#17243B] hover:text-[#249C91] hover:bg-slate-50'
-                }`}
+                className="text-slate-100 hover:text-white px-2.5 py-2 rounded-xl transition-colors text-xs xl:text-sm drop-shadow-sm"
               >
-                <LogIn className="w-3.5 h-3.5 text-[#64748B]" />
-                <span>Log In</span>
+                Log In
               </Link>
 
-              {/* 8. Sign Up */}
+              {/* Get Started Button */}
               <Link
                 href="/register"
-                className="px-3 xl:px-3.5 py-2 rounded-xl font-bold bg-[#249C91] text-white hover:bg-[#1f7e75] transition-all shadow-xs hover:shadow focus:ring-2 focus:ring-[#249C91]/50 flex items-center gap-1.5"
+                className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-3.5 xl:px-4 py-2 rounded-xl font-bold shadow-md shadow-blue-500/25 transition-all hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400 text-xs xl:text-sm shrink-0"
               >
-                <UserCheck className="w-3.5 h-3.5" />
-                <span>Sign Up</span>
+                Get Started
               </Link>
-            </nav>
+            </div>
 
-            {/* MOBILE HEADER SHORTCUTS (Support + Hamburger) */}
+            {/* Mobile Menu Button */}
             <div className="flex lg:hidden items-center gap-2">
-              <button
-                type="button"
-                onClick={handleSupportClick}
-                className="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer"
-                aria-label="Customer Support"
+              <Link
+                href="/register"
+                className="text-xs font-bold px-3 py-1.5 rounded-lg bg-blue-600 text-white"
               >
-                <Headset className="w-5 h-5 text-[#249C91]" />
-              </button>
-
+                Get Started
+              </Link>
               <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 type="button"
-                className={`p-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#249C91] ${
-                  isTransparentOverHero
-                    ? 'text-white hover:bg-white/10'
-                    : 'text-[#17243B] hover:bg-slate-100'
-                }`}
-                aria-expanded={mobileMenuOpen}
-                aria-label="Toggle navigation menu"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-2 rounded-xl text-slate-100 hover:text-white hover:bg-white/10 transition-colors focus:outline-none"
+                aria-label="Toggle Navigation Menu"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
             </div>
           </div>
 
-          {/* MOBILE SEARCH BAR */}
-          <div className="block md:hidden pb-3">
-            <SearchBar />
+          {/* Mobile Search Bar below brand header on small screens */}
+          <div className="md:hidden pb-3 pt-1">
+            <SearchBar className="!h-10 text-xs shadow-inner bg-white/95" />
           </div>
         </div>
 
-        {/* MOBILE DRAWER NAVIGATION */}
+        {/* Mobile Menu Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#E2E8F0] bg-white px-4 pt-4 pb-8 space-y-4 shadow-2xl text-[#17243B] max-h-[85vh] overflow-y-auto animate-in slide-in-from-top-2 duration-150">
-            {/* Primary Action Buttons */}
-            <div className="space-y-1 pb-3 border-b border-[#E2E8F0]">
+          <div className="lg:hidden bg-[#0B132B]/95 backdrop-blur-xl px-4 pt-4 pb-6 space-y-4 animate-in fade-in slide-in-from-top-4 duration-200 border-t border-white/10">
+            <nav className="flex flex-col space-y-2 text-sm font-medium text-slate-200">
               <Link
-                href="/register"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold bg-[#249C91] text-white hover:bg-[#1f7e75] shadow-xs"
+                href="/search"
+                className="px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center gap-2"
               >
-                <UserCheck className="w-4 h-4" />
-                <span>Sign Up</span>
-              </Link>
-
-              <Link
-                href="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-[#17243B] hover:bg-slate-200"
-              >
-                <LogIn className="w-4 h-4 text-[#64748B]" />
-                <span>Log In</span>
-              </Link>
-            </div>
-
-            {/* Quick Links in Required Order */}
-            <div className="space-y-1 pb-3 border-b border-[#E2E8F0]">
-              <Link
-                href="/search?intent=review"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-[#17243B] hover:bg-slate-50"
-              >
-                <Star className="w-4 h-4 text-[#E66B45]" />
-                <span>Rate &amp; Reviews</span>
+                <Compass className="w-4 h-4 text-blue-400" />
+                <span>Explore Businesses</span>
               </Link>
 
               <Link
                 href="/search?deals=true"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-[#17243B] hover:bg-slate-50"
+                className="px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between"
               >
-                <Tag className="w-4 h-4 text-[#249C91]" />
-                <span>Deal Alerts</span>
+                <span>Deals</span>
+              </Link>
+
+              <Link
+                href="/search?intent=review"
+                className="px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center gap-2"
+              >
+                <span>Rate &amp; Reviews</span>
               </Link>
 
               <button
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  handleSupportClick();
-                }}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-[#17243B] hover:bg-slate-50 text-left cursor-pointer"
+                onClick={handleSupportClick}
+                className="px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-center gap-2 text-left w-full cursor-pointer text-slate-200"
               >
-                <Headset className="w-4 h-4 text-[#249C91]" />
-                <span>Support</span>
+                <WhatsAppIcon className="w-4 h-4 text-emerald-400" />
+                <span>WhatsApp Support</span>
               </button>
-            </div>
 
-            {/* Pick Discount for Business Accordion */}
-            <div className="space-y-1">
-              <div className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                Pick Discount for Business
+              <div className="pt-2 border-t border-white/10 space-y-2">
+                <div className="text-xs font-semibold text-slate-400 px-3 uppercase tracking-wider">
+                  For Businesses
+                </div>
+                <Link
+                  href="/owner/profile"
+                  className="px-3 py-2 rounded-xl hover:bg-white/10 flex items-center gap-2 text-slate-300"
+                >
+                  <PlusCircle className="w-4 h-4 text-[#249C91]" />
+                  <span>List Your Business</span>
+                </Link>
+                <Link
+                  href="/login"
+                  className="px-3 py-2 rounded-xl hover:bg-white/10 flex items-center gap-2 text-slate-300"
+                >
+                  <LogIn className="w-4 h-4 text-blue-400" />
+                  <span>Business Login</span>
+                </Link>
               </div>
-              <Link
-                href="/owner/claim"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-[#17243B] hover:bg-slate-50"
-              >
-                <ShieldCheck className="w-4 h-4 text-[#249C91]" />
-                <span>Add a Business</span>
-              </Link>
-              <Link
-                href="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-[#17243B] hover:bg-slate-50"
-              >
-                <Building2 className="w-4 h-4 text-[#64748B]" />
-                <span>Log In to Business Account</span>
-              </Link>
-              <Link
-                href="/owner/help"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-[#17243B] hover:bg-slate-50"
-              >
-                <HelpCircle className="w-4 h-4 text-amber-600" />
-                <span>Explore Help for Business</span>
-              </Link>
-            </div>
+
+              <div className="pt-4 border-t border-white/10 flex gap-2">
+                <Link
+                  href="/login"
+                  className="flex-1 text-center py-2.5 rounded-xl border border-white/20 text-white font-medium hover:bg-white/10"
+                >
+                  Log In
+                </Link>
+                <Link
+                  href="/register"
+                  className="flex-1 text-center py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold"
+                >
+                  Get Started
+                </Link>
+              </div>
+            </nav>
           </div>
         )}
       </header>
 
-      {/* WhatsApp Support Modal */}
+      {/* Support Modal (Fallback if WhatsApp is not directly available) */}
       <SupportModal
         isOpen={supportModalOpen}
         onClose={() => setSupportModalOpen(false)}

@@ -2,111 +2,82 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
+  Compass,
   ShieldCheck,
+  Tag,
   ArrowRight,
-  Award,
-  Store,
   Sparkles,
+  Award,
   CheckCircle2,
-  MessageSquare,
+  Clock,
+  Store,
 } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { DemoDisclaimer } from '@/components/layout/DemoDisclaimer';
-import { HeroSlider } from '@/components/home/HeroSlider';
+import { HeroSection } from '@/components/home/HeroSection';
 import { CategoryCard } from '@/components/discovery/CategoryCard';
 import { BusinessCard } from '@/components/discovery/BusinessCard';
-import { RecentActivityCard, RecentActivityItem } from '@/components/discovery/RecentActivityCard';
 import { DEMO_CATEGORIES, DEMO_BUSINESSES } from '@/data/mockData';
 
-// Yelp-inspired Recent Activity verified customer feed
-const RECENT_ACTIVITIES: RecentActivityItem[] = [
-  {
-    id: 'act-001',
-    userName: 'Kavita Menon',
-    userAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80',
-    actionText: 'wrote a review',
-    date: '18 Nov 2026',
-    businessName: 'Brew & Botanica Specialty Coffee',
-    businessSlug: 'brew-and-botanica',
-    businessImage: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=400&q=80',
-    businessCategory: 'Restaurants & Cafes',
-    businessLocality: 'Indiranagar',
-    rating: 5,
-    reviewTitle: 'Prompt service and transparent pricing',
-    reviewComment: 'Really glad I discovered this place on Pick Discount. The pour-over coffee was roasted to perfection and handled with complete adherence to scheduled timings.',
-  },
-  {
-    id: 'act-002',
-    userName: 'Dr. Aditya Prasad',
-    userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
-    actionText: 'wrote a review',
-    date: '15 Nov 2026',
-    businessName: 'Apex Dental Studio & Implant Centre',
-    businessSlug: 'apex-dental-studio',
-    businessImage: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=400&q=80',
-    businessCategory: 'Healthcare & Clinics',
-    businessLocality: 'Jayanagar',
-    rating: 5,
-    reviewTitle: 'State-of-the-art sterile clinic',
-    reviewComment: 'Gentle restorative dental treatment with modern 3D CBCT imaging. Courteous staff and genuinely clean operatory rooms. Strongly recommend!',
-  },
-  {
-    id: 'act-003',
-    userName: 'Sneha Kulkarni',
-    userAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
-    actionText: 'reviewed a verified service',
-    date: '12 Nov 2026',
-    businessName: 'Aura Organic Hair & Wellness Studio',
-    businessSlug: 'aura-botanical-salon',
-    businessImage: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=400&q=80',
-    businessCategory: 'Beauty & Wellness',
-    businessLocality: 'Koramangala',
-    rating: 5,
-    reviewTitle: 'Botanical and completely chemical-free',
-    reviewComment: 'Calm sanctuary in Koramangala. The scalp detox ritual used pure organic herbs with no ammonia smells. Exceptional care from start to finish.',
-  },
-];
-
 export default function HomePage() {
-  // Featured verified businesses
-  const featuredBusinesses = DEMO_BUSINESSES.filter((b) => b.featured).slice(0, 4);
+  // 1. Featured Businesses
+  const featuredBusinesses = DEMO_BUSINESSES.filter((b) => b.featured).slice(0, 3);
+
+  // 2. Verified Local Businesses (strictly verified premises)
+  const verifiedBusinesses = DEMO_BUSINESSES.filter(
+    (b) => b.verificationStatus === 'verified' && !b.featured
+  ).slice(0, 3);
+
+  // 3. Exclusive Deals (businesses with active special promotions)
+  const dealBusinesses = DEMO_BUSINESSES.filter((b) => Boolean(b.deal)).slice(0, 3);
+
+  // 4. Recently Added Businesses
+  const recentBusinesses = DEMO_BUSINESSES.filter((b) => b.isNew || b.establishedYear >= 2019).slice(0, 3);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] relative">
+    <div className="min-h-screen flex flex-col bg-[#0B132B] text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
       <DemoDisclaimer />
+
+      {/* =========================================================================
+          SECTION 2: HEADER / NAVIGATION BAR (HouseHunt Translucent Header)
+          ========================================================================= */}
       <Navbar />
 
       <main className="flex-1">
         {/* =========================================================================
-            1. HERO SECTION WITH PHOTOGRAPHIC SLIDER & UNIFIED SEARCH IN NAVBAR
+            SECTION 3 & 4: HERO SECTION WITH FLOATING CARDS & PROMINENT SEARCH PANEL
             ========================================================================= */}
-        <HeroSlider />
+        <HeroSection />
 
         {/* =========================================================================
-            2. CATEGORY DISCOVERY SECTION
+            HOMEPAGE SECTION 1: POPULAR BUSINESS CATEGORIES
             ========================================================================= */}
-        <section id="categories" className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <section id="categories" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-4">
             <div>
-              <span className="text-xs font-bold text-[#249C91] uppercase tracking-wider">
-                Browse by Specialty
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#17243B] tracking-tight mt-1">
-                Explore Business Categories
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-400 text-xs font-bold uppercase tracking-wider mb-2">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>POPULAR SPECIALTIES</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                Popular Business{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">
+                  Categories
+                </span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-xl">
-                Curated services verified for quality workmanship, licensing, and consumer satisfaction.
+              <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl leading-relaxed">
+                Browse verified local establishments grouped by service expertise and trade credentials.
               </p>
             </div>
+
             <Link
               href="/search"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#249C91] hover:text-[#1f7e75] transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-400 hover:text-blue-300 transition-colors self-start sm:self-auto shrink-0 group"
             >
               <span>View all categories</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </div>
 
@@ -118,169 +89,220 @@ export default function HomePage() {
         </section>
 
         {/* =========================================================================
-            4. FEATURED VERIFIED BUSINESSES (Curated Sample Cards)
+            HOMEPAGE SECTION 2: FEATURED BUSINESSES
             ========================================================================= */}
-        <section className="py-12 sm:py-16 bg-white border-y border-[#E2E8F0]">
+        <section className="py-16 sm:py-24 bg-[#070B19]/70 border-y border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E66B45] uppercase tracking-wider">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Curated Local Spotlight</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-400 text-xs font-bold uppercase tracking-wider mb-2">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>CURATED EXCELLENCE</span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#17243B] tracking-tight mt-1">
-                  Featured Verified Establishments
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                  Featured{' '}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
+                    Businesses
+                  </span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#64748B] mt-1">
-                  Top-rated businesses with audited trade licenses and physical store verifications.
+                <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl leading-relaxed">
+                  Top-rated customer favourites renowned for exceptional workmanship and confirmed local presence.
                 </p>
               </div>
 
               <Link
                 href="/search"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-50 hover:bg-slate-100 text-[#17243B] transition-colors border border-[#E2E8F0] w-fit"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-white transition-all border border-white/15 w-fit shrink-0"
               >
-                <span>Explore All Listings</span>
+                <span>Explore All Featured</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {featuredBusinesses.map((biz) => (
-                <BusinessCard key={biz.id} business={biz} layout="list" featuredHighlight={true} />
+                <BusinessCard key={biz.id} business={biz} layout="grid" featuredHighlight={true} />
               ))}
             </div>
           </div>
         </section>
 
         {/* =========================================================================
-            5. RECENT COMMUNITY ACTIVITY (Yelp-Inspired Recent Activity Feed)
+            HOMEPAGE SECTION 3: VERIFIED LOCAL BUSINESSES
             ========================================================================= */}
-        <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#249C91] uppercase tracking-wider">
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span>Community Trust</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#249C91]/15 border border-[#249C91]/30 text-[#249C91] text-xs font-bold uppercase tracking-wider mb-2">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>100% AUDITED PREMISES</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#17243B] tracking-tight mt-1">
-                Recent Activity &amp; Verified Reviews
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                Verified Local{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-emerald-400">
+                  Businesses
+                </span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-xl">
-                Real experiences shared by verified local customers across Bangalore.
+              <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl leading-relaxed">
+                Establishments with physically inspected storefronts, validated trade registrations, and confirmed phone numbers.
               </p>
             </div>
 
             <Link
-              href="/search?intent=review"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E66B45] hover:text-[#d85d37] transition-colors self-start sm:self-auto"
+              href="/search"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-400 hover:text-teal-300 transition-colors self-start sm:self-auto shrink-0 group"
             >
-              <span>Write a review</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>See verified directory</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {RECENT_ACTIVITIES.map((act) => (
-              <RecentActivityCard key={act.id} activity={act} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {verifiedBusinesses.map((biz) => (
+              <BusinessCard key={biz.id} business={biz} layout="grid" />
             ))}
           </div>
         </section>
 
         {/* =========================================================================
-            6. EXPLORE BUSINESSES BY POPULAR LOCALITY
+            HOMEPAGE SECTION 4: EXCLUSIVE DEALS
             ========================================================================= */}
-        <section className="py-12 sm:py-16 bg-white border-y border-[#E2E8F0]">
+        <section className="py-16 sm:py-24 bg-[#070B19]/70 border-y border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              <span className="text-xs font-bold text-[#249C91] uppercase tracking-wider">
-                Hyperlocal Discovery
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#17243B] tracking-tight mt-1">
-                Explore Popular Commercial Corridors
-              </h2>
-              <p className="text-xs sm:text-sm text-[#64748B] mt-1">
-                Quickly find verified services right within your commercial neighbourhood.
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-4">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
+                  <Tag className="w-3.5 h-3.5" />
+                  <span>COMMUNITY SAVINGS</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                  Exclusive{' '}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400">
+                    Deals &amp; Offers
+                  </span>
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl leading-relaxed">
+                  Special perks, complimentary consultations, and promotional discounts provided directly by local business owners.
+                </p>
+              </div>
+
+              <Link
+                href="/search?deals=true"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 transition-all border border-amber-500/40 w-fit shrink-0"
+              >
+                <span>View All Active Deals</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              {[
-                { name: 'Satellite', count: 195, image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=400&q=80' },
-                { name: 'Vastrapur', count: 148, image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=80' },
-                { name: 'SG Highway', count: 215, image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=400&q=80' },
-                { name: 'Indiranagar', count: 184, image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=400&q=80' },
-                { name: 'Koramangala', count: 210, image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80' },
-                { name: 'Whitefield', count: 165, image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=400&q=80' },
-              ].map((loc) => (
-                <Link
-                  key={loc.name}
-                  href={`/search?location=${encodeURIComponent(loc.name)}`}
-                  className="group relative h-36 rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-2xs hover:shadow-md transition-all"
-                >
-                  <Image
-                    src={loc.image}
-                    alt={loc.name}
-                    fill
-                    sizes="200px"
-                    className="object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#17243B]/90 via-[#17243B]/40 to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3 text-white">
-                    <h4 className="text-sm font-bold tracking-tight">{loc.name}</h4>
-                    <p className="text-[11px] text-[#E66B45] font-medium">{loc.count} businesses</p>
-                  </div>
-                </Link>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {dealBusinesses.map((biz) => (
+                <BusinessCard key={biz.id} business={biz} layout="grid" />
               ))}
             </div>
           </div>
         </section>
 
         {/* =========================================================================
-            7. WHY CHOOSE PICK DISCOUNT? (Trust-First Pillars)
+            HOMEPAGE SECTION 5: RECENTLY ADDED BUSINESSES
             ========================================================================= */}
-        <section className="py-12 sm:py-16 bg-[#17243B] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="text-xs font-bold text-[#249C91] uppercase tracking-wider">
-                The Trust Standard
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1 text-white">
-                Why Pick Discount Is Different
+        <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-4">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-400 text-xs font-bold uppercase tracking-wider mb-2">
+                <Clock className="w-3.5 h-3.5" />
+                <span>FRESH ARRIVALS</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                Recently Added{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">
+                  Businesses
+                </span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 mt-2">
-                We believe local discovery must prioritize verified legitimacy over paid ad rankings.
+              <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl leading-relaxed">
+                Newly onboarded local spots expanding your discovery options across Bangalore’s commercial neighbourhoods.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-                <div className="w-12 h-12 rounded-xl bg-[#249C91]/20 text-[#249C91] flex items-center justify-center">
-                  <ShieldCheck className="w-6 h-6" />
+            <Link
+              href="/search"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-400 hover:text-blue-300 transition-colors self-start sm:self-auto shrink-0 group"
+            >
+              <span>Explore all new spots</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {recentBusinesses.map((biz) => (
+              <BusinessCard key={biz.id} business={biz} layout="grid" />
+            ))}
+          </div>
+        </section>
+
+        {/* =========================================================================
+            HOMEPAGE SECTION 6: HOW PICK DISCOUNT WORKS
+            ========================================================================= */}
+        <section className="py-16 sm:py-24 bg-[#070B19]/70 border-t border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-400 text-xs font-bold uppercase tracking-wider mb-3">
+                <Compass className="w-3.5 h-3.5" />
+                <span>SIMPLE &amp; TRANSPARENT</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                How PICK DISCOUNT{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
+                  Works
+                </span>
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                Four simple steps to discovering trusted services and claiming exclusive local deals.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {/* Step 1 */}
+              <div className="bg-[#0F172A]/80 backdrop-blur-xl border border-white/10 p-6 sm:p-7 rounded-3xl shadow-xl hover:border-blue-500/40 transition-all">
+                <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-5 font-black text-sm">
+                  01
                 </div>
-                <h3 className="text-base font-bold text-white">Rigorous Evidence Verification</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Unlike open directories where anyone can submit unverified entries, verified listings require trade licenses, lease deeds, or utility bill confirmation.
+                <h3 className="text-base font-bold text-white mb-2">Search &amp; Discover</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Explore by business name, trade specialty, or commercial locality to find vetted local providers.
                 </p>
               </div>
 
-              <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-                <div className="w-12 h-12 rounded-xl bg-[#E66B45]/20 text-[#E66B45] flex items-center justify-center">
-                  <Award className="w-6 h-6" />
+              {/* Step 2 */}
+              <div className="bg-[#0F172A]/80 backdrop-blur-xl border border-white/10 p-6 sm:p-7 rounded-3xl shadow-xl hover:border-teal-500/40 transition-all">
+                <div className="w-12 h-12 rounded-2xl bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center mb-5 font-black text-sm">
+                  02
                 </div>
-                <h3 className="text-base font-bold text-white">Moderated Customer Feedback</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Every reported review undergoes administrative moderation. We eliminate smear campaigns, bot spam, and competitor sabotage.
+                <h3 className="text-base font-bold text-white mb-2">Verify Credentials</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Review confirmed trade licenses, real store photography, and genuine customer feedback.
                 </p>
               </div>
 
-              <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-                <div className="w-12 h-12 rounded-xl bg-[#249C91]/20 text-[#249C91] flex items-center justify-center">
-                  <Store className="w-6 h-6" />
+              {/* Step 3 */}
+              <div className="bg-[#0F172A]/80 backdrop-blur-xl border border-white/10 p-6 sm:p-7 rounded-3xl shadow-xl hover:border-amber-500/40 transition-all">
+                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-5 font-black text-sm">
+                  03
                 </div>
-                <h3 className="text-base font-bold text-white">Direct Business Owner Ownership</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Business owners maintain their own high-resolution portfolios, service menus, operating hours, and official contact information directly.
+                <h3 className="text-base font-bold text-white mb-2">Claim Exclusive Deals</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Access limited-time discounts and value vouchers with zero intermediary commission markups.
+                </p>
+              </div>
+
+              {/* Step 4 */}
+              <div className="bg-[#0F172A]/80 backdrop-blur-xl border border-white/10 p-6 sm:p-7 rounded-3xl shadow-xl hover:border-purple-500/40 transition-all">
+                <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center mb-5 font-black text-sm">
+                  04
+                </div>
+                <h3 className="text-base font-bold text-white mb-2">Connect Directly</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Reach verified business owners directly through WhatsApp, phone, or official booking links.
                 </p>
               </div>
             </div>
@@ -288,49 +310,51 @@ export default function HomePage() {
         </section>
 
         {/* =========================================================================
-            8. CALL TO ACTION FOR BUSINESS OWNERS
+            BUSINESS OWNER CALL TO ACTION (HouseHunt Glass Banner)
             ========================================================================= */}
-        <section className="py-12 sm:py-16 bg-[#F8FAFC]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="relative rounded-3xl bg-gradient-to-r from-[#17243B] via-[#1E293B] to-[#17243B] text-white p-8 sm:p-12 overflow-hidden shadow-xl">
-              <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-[#249C91]/20 to-transparent pointer-events-none" />
+        <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative rounded-3xl bg-gradient-to-r from-blue-900/40 via-[#0F172A] to-purple-900/40 border border-white/15 p-8 sm:p-12 md:p-16 overflow-hidden shadow-2xl backdrop-blur-2xl">
+            <div className="relative z-10 max-w-2xl space-y-4">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-full uppercase tracking-wider">
+                <Store className="w-3.5 h-3.5" />
+                <span>For Business Owners</span>
+              </span>
 
-              <div className="relative z-10 max-w-2xl space-y-4">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E66B45] bg-white/10 px-3 py-1 rounded-full uppercase tracking-wider">
-                  <Store className="w-3.5 h-3.5" />
-                  <span>Business Partner Program</span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                Grow Your Local Presence with{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
+                  Verified Credibility
                 </span>
+              </h2>
 
-                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-                  Grow Your Local Presence with Verified Credibility.
-                </h2>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Claim your existing business listing or submit a new establishment to earn the Pick Discount Verified Badge. Showcase verified customer reviews, promote exclusive deals, and reach local patrons.
+              </p>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Claim your existing business listing or submit a new establishment to earn the Pick Discount Verified Badge. Showcase your genuine customer reviews and reach discerning local customers.
-                </p>
+              <div className="pt-3 flex items-center gap-4 flex-wrap">
+                <Link
+                  href="/owner/claim"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm shadow-xl shadow-blue-500/25 transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-blue-400"
+                >
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Claim Your Business Listing</span>
+                </Link>
 
-                <div className="pt-2 flex items-center gap-3 flex-wrap">
-                  <Link
-                    href="/owner/claim"
-                    className="inline-flex items-center gap-2 bg-[#249C91] hover:bg-[#1f7e75] text-white px-6 py-3 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all hover:shadow-lg"
-                  >
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>Claim Your Existing Listing</span>
-                  </Link>
-
-                  <Link
-                    href="/owner/profile"
-                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm border border-white/20 transition-colors"
-                  >
-                    <span>Submit New Business Profile</span>
-                  </Link>
-                </div>
+                <Link
+                  href="/owner/profile"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white px-5 py-3.5 rounded-2xl font-semibold text-xs sm:text-sm border border-white/20 transition-all hover:scale-[1.02]"
+                >
+                  <span>Submit New Listing</span>
+                </Link>
               </div>
             </div>
           </div>
         </section>
       </main>
 
+      {/* =========================================================================
+          SECTION 7: FOOTER
+          ========================================================================= */}
       <Footer />
     </div>
   );

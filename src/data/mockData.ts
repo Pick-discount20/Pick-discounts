@@ -217,6 +217,12 @@ export const DEMO_BUSINESSES: Business[] = [
     establishedYear: 2021,
     featured: true,
     claimedBy: 'Varun Nair (Founder)',
+    deal: {
+      title: 'Free Single-Origin Tasting with Any Pour-Over',
+      discount: '15% OFF',
+      badge: 'Exclusive Deal',
+      validUntil: 'Valid this week',
+    },
   },
   {
     id: 'biz-002',
@@ -268,6 +274,12 @@ export const DEMO_BUSINESSES: Business[] = [
     establishedYear: 2018,
     featured: true,
     claimedBy: 'Dr. Rajesh Swaminathan',
+    deal: {
+      title: 'Free 3D Digital Scan & Smile Consultation',
+      discount: '₹1,500 OFF',
+      badge: 'Limited Slots',
+      validUntil: 'Valid this month',
+    },
   },
   {
     id: 'biz-003',
@@ -316,6 +328,12 @@ export const DEMO_BUSINESSES: Business[] = [
     establishedYear: 2019,
     featured: true,
     claimedBy: 'Divya Shenoy',
+    deal: {
+      title: '20% Off Botanical Scalp Detox Therapy',
+      discount: '20% OFF',
+      badge: 'Trending Deal',
+      validUntil: 'Weekday Specials',
+    },
   },
   {
     id: 'biz-004',
@@ -597,6 +615,13 @@ export const DEMO_BUSINESSES: Business[] = [
     establishedYear: 2019,
     featured: true,
     claimedBy: 'Pradeep Shetty',
+    isNew: true,
+    deal: {
+      title: 'Complimentary Starter Platter with Table Booking',
+      discount: 'COMPLIMENTARY',
+      badge: 'New Onboard',
+      validUntil: 'Valid on reservations',
+    },
   },
   {
     id: 'biz-010',
