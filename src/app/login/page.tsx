@@ -54,8 +54,8 @@ export default function LoginPage() {
 
             <div className="relative z-10 space-y-3">
               <span className="text-xl font-black tracking-tight font-sans">
-                <span className="text-white">PEAK</span>
-                <span className="text-[#2A9D8F] ml-1">DISCOUNT</span>
+                <span className="text-white">PICK</span>
+                <span className="text-[#249C91] ml-1">DISCOUNT</span>
               </span>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white backdrop-blur-md text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-[#F4A261]" />

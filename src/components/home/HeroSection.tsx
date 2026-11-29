@@ -143,30 +143,52 @@ export const HeroSection: React.FC = () => {
           </Link>
         </div>
 
-        {/* Subtle manual slide indicators + controls */}
-        <div className="mt-12 flex items-center gap-2" aria-label="Slideshow pagination">
-          {HERO_BACKGROUND_IMAGES.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setBgIndex(idx)}
-              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                idx === bgIndex
-                  ? 'w-7 bg-blue-400 shadow-sm'
-                  : 'w-2 bg-white/60 hover:bg-white/90'
-              }`}
-              aria-label={`Go to slide ${idx + 1}`}
-              aria-current={idx === bgIndex ? 'true' : 'false'}
-            />
-          ))}
+        {/* Minimal Editorial Numbered Slide Indicators: 01  02  03  04  05 */}
+        <div className="mt-12 flex items-center gap-6 sm:gap-8" aria-label="Slideshow pagination">
+          <div className="flex items-center gap-4 sm:gap-6">
+            {HERO_BACKGROUND_IMAGES.map((_, idx) => {
+              const slideNumber = String(idx + 1).padStart(2, '0');
+              const isActive = idx === bgIndex;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setBgIndex(idx)}
+                  className={`group relative flex flex-col items-center py-2 transition-all cursor-pointer focus:outline-none`}
+                  aria-label={`Go to slide ${idx + 1}`}
+                  aria-current={isActive ? 'true' : 'false'}
+                >
+                  <span
+                    className={`font-mono text-sm sm:text-base tracking-wider transition-all duration-300 ${
+                      isActive
+                        ? 'font-bold text-blue-400 scale-110 drop-shadow-sm'
+                        : 'font-medium text-white/50 hover:text-white/80'
+                    }`}
+                  >
+                    {slideNumber}
+                  </span>
 
+                  {/* Horizontal progress accent line beneath active number */}
+                  <span
+                    className={`mt-1.5 h-[2px] rounded-full transition-all duration-300 ${
+                      isActive
+                        ? 'w-6 bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]'
+                        : 'w-0 bg-transparent group-hover:w-3 group-hover:bg-white/40'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Pause / Resume Button */}
           <button
             type="button"
             onClick={() => setIsPaused((prev) => !prev)}
-            className="ml-2 text-white/80 hover:text-white transition-colors p-1 cursor-pointer"
+            className="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer focus:outline-none"
             aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
           >
-            {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+            {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
           </button>
         </div>
       </div>

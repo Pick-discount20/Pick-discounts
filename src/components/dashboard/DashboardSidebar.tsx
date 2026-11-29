@@ -56,7 +56,7 @@ export const DashboardSidebar: React.FC<SidebarProps> = ({
       <div className="flex items-center justify-between pb-6 pt-2 border-b border-slate-800">
         <Link href="/" className="flex flex-col py-1">
           <span className="text-lg font-black tracking-tight text-white font-sans">
-            PEAK<span className="text-[#2A9D8F] ml-1">DISCOUNT</span>
+            PICK<span className="text-[#249C91] ml-1">DISCOUNT</span>
           </span>
           <div className="text-[10px] uppercase font-bold tracking-wider text-[#F4A261] -mt-0.5">
             {portal === 'owner' ? 'Owner Portal' : 'Admin Console'}
