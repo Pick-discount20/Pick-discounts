@@ -1,16 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { ActivityCardItem } from '@/data/quickDiscountData';
 
 interface ActivityCardProps {
   card: ActivityCardItem;
-  onShowAllPhotos?: (bizName: string, count: number) => void;
 }
 
-export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhotos }) => {
+export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
   // Review Read more / Show less toggle
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -72,7 +70,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
   };
 
   return (
-    <article className="bg-white border border-[#ebebeb] rounded-[6px] p-4 flex flex-col gap-3.5 shadow-xs hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-shadow duration-200">
+    <article className="bg-white border border-[#ebebeb] rounded-[8px] p-4 flex flex-col gap-3.5 shadow-xs hover:shadow-[0_4px_16px_rgba(0,0,0,0.06)] transition-all duration-200">
       {/* 1. Customer User Header */}
       <div className="flex items-center gap-3">
         {card.userAvatar ? (
@@ -87,19 +85,21 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
           </div>
         ) : (
           <div
-            className="w-10 h-10 rounded-full text-white font-heading font-semibold text-sm flex items-center justify-center shrink-0"
+            className="w-10 h-10 rounded-full text-white font-heading font-semibold text-[13px] flex items-center justify-center shrink-0"
             style={{ backgroundColor: card.avatarBg || '#0b6e5f' }}
           >
             {card.userName.slice(0, 2)}
           </div>
         )}
 
-        <div>
-          <p className="text-sm text-[#222222] leading-tight font-body">
-            <strong className="font-semibold">{card.userName}</strong>{' '}
-            {card.type === 'review' ? 'wrote a review' : `added ${card.photoCount || 0} photos`}
+        <div className="min-w-0">
+          <p className="text-[14px] text-[#222222] leading-tight font-body truncate">
+            <strong className="font-heading font-semibold text-[#222222]">{card.userName}</strong>{' '}
+            <span className="text-[#6e6368]">
+              {card.type === 'review' ? 'wrote a review' : `added ${card.photoCount || 0} photos`}
+            </span>
           </p>
-          <time className="text-xs text-[#6e6368] font-body mt-0.5 block">{card.time}</time>
+          <time className="font-meta text-[12px] text-[#6e6368] mt-0.5 block">{card.time}</time>
         </div>
       </div>
 
@@ -108,28 +108,22 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
         <>
           {/* Review Hero Photo */}
           {card.heroImage && (
-            <Link
-              href={card.bizUrl}
-              className="block -mx-4 h-[170px] overflow-hidden relative group/img cursor-pointer"
-            >
+            <div className="-mx-4 h-[175px] overflow-hidden relative group/img cursor-default">
               <Image
                 src={card.heroImage}
                 alt={`Photo of ${card.bizName}`}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
-                className="object-cover group-hover/img:scale-105 transition-transform duration-500"
+                className="object-cover group-hover/img:scale-102 transition-transform duration-500"
               />
-            </Link>
+            </div>
           )}
 
           {/* Review Body */}
           <div className="flex flex-col gap-2">
-            <Link
-              href={card.bizUrl}
-              className="font-heading text-base font-bold text-[#222222] hover:underline transition-colors"
-            >
+            <h3 className="font-biz-title text-[17px] font-bold text-[#222222] leading-snug">
               {card.bizName}
-            </Link>
+            </h3>
 
             <div className="flex items-center gap-2">
               {renderStars(card.rating, 'sm')}
@@ -138,7 +132,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
             <div>
               <div
                 id={`review-text-${card.id}`}
-                className={`text-sm text-[#222222] leading-[1.55] font-body space-y-2.5 transition-all duration-200 ${
+                className={`font-card-body text-[14px] text-[#222222] leading-[1.55] space-y-2.5 transition-all duration-200 ${
                   !isExpanded ? 'line-clamp-4' : ''
                 }`}
               >
@@ -152,7 +146,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
                 onClick={() => setIsExpanded(!isExpanded)}
                 aria-expanded={isExpanded}
                 aria-controls={`review-text-${card.id}`}
-                className="mt-1 text-sm font-semibold text-[#027a97] hover:underline cursor-pointer bg-transparent border-0 p-0 font-body"
+                className="mt-1 font-body text-[14px] font-semibold text-[#027a97] hover:text-[#015c73] hover:underline cursor-pointer bg-transparent border-0 p-0"
               >
                 {isExpanded ? 'Show less' : 'Read more'}
               </button>
@@ -167,7 +161,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
               onClick={() => toggleReaction('helpful')}
               aria-label="Helpful"
               aria-pressed={!!activeReactions.helpful}
-              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold font-body cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-[12px] font-semibold font-body cursor-pointer transition-colors ${
                 activeReactions.helpful
                   ? 'text-[#e60023] bg-red-50'
                   : 'text-[#6e6368] hover:bg-slate-100 hover:text-[#222222]'
@@ -186,7 +180,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
               onClick={() => toggleReaction('thanks')}
               aria-label="Thanks"
               aria-pressed={!!activeReactions.thanks}
-              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold font-body cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-[12px] font-semibold font-body cursor-pointer transition-colors ${
                 activeReactions.thanks
                   ? 'text-[#e60023] bg-red-50'
                   : 'text-[#6e6368] hover:bg-slate-100 hover:text-[#222222]'
@@ -204,7 +198,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
               onClick={() => toggleReaction('love')}
               aria-label="Love this"
               aria-pressed={!!activeReactions.love}
-              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold font-body cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-[12px] font-semibold font-body cursor-pointer transition-colors ${
                 activeReactions.love
                   ? 'text-[#e60023] bg-red-50'
                   : 'text-[#6e6368] hover:bg-slate-100 hover:text-[#222222]'
@@ -222,7 +216,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
               onClick={() => toggleReaction('wow')}
               aria-label="Wow"
               aria-pressed={!!activeReactions.wow}
-              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold font-body cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-[12px] font-semibold font-body cursor-pointer transition-colors ${
                 activeReactions.wow
                   ? 'text-[#e60023] bg-red-50'
                   : 'text-[#6e6368] hover:bg-slate-100 hover:text-[#222222]'
@@ -240,30 +234,27 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
         </>
       )}
 
-      {/* 3. Photo Upload Card & Minimal Card Layout */}
+      {/* 3. Photo Upload Card & Business Information Layout */}
       {card.type !== 'review' && (
         <>
           {/* Business Information Box */}
-          <div className="border border-[#ebebeb] rounded-[6px] p-3 flex flex-col gap-1.5">
-            <Link
-              href={card.bizUrl}
-              className="font-heading text-base font-bold text-[#222222] hover:underline transition-colors"
-            >
+          <div className="border border-[#ebebeb] rounded-[6px] p-3 flex flex-col gap-1.5 bg-[#fafafa]">
+            <h3 className="font-biz-title text-[17px] font-bold text-[#222222] leading-snug">
               {card.bizName}
-            </Link>
+            </h3>
 
             <div className="flex items-center gap-2">
               {renderStars(card.rating)}
               {card.reviewCount && (
-                <span className="text-xs text-[#6e6368] font-body">{card.reviewCount}</span>
+                <span className="font-meta text-[12px] text-[#6e6368] font-body">{card.reviewCount}</span>
               )}
             </div>
 
             {card.categories && (
-              <div className="flex items-center flex-wrap gap-1.5 text-xs text-[#6e6368] font-body">
+              <div className="flex items-center flex-wrap gap-1.5 font-meta text-[12px] text-[#6e6368]">
                 {card.price && (
                   <>
-                    <span aria-label="Price range">{card.price}</span>
+                    <span aria-label="Price range" className="font-medium">{card.price}</span>
                     <span>•</span>
                   </>
                 )}
@@ -278,32 +269,29 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
               {card.galleryImages.map((img, idx) => (
                 <div
                   key={idx}
-                  className="border border-[#ebebeb] rounded-[6px] overflow-hidden flex flex-col"
+                  className="border border-[#ebebeb] rounded-[6px] overflow-hidden flex flex-col bg-white"
                 >
-                  <Link
-                    href={card.bizUrl}
-                    className="block aspect-square overflow-hidden relative group/tile"
-                  >
+                  <div className="block aspect-square overflow-hidden relative group/tile cursor-default">
                     <Image
                       src={img.url}
                       alt={img.alt}
                       fill
                       sizes="(max-width: 640px) 50vw, (max-width: 960px) 25vw, 16vw"
-                      className="object-cover group-hover/tile:scale-105 transition-transform duration-300"
+                      className="object-cover group-hover/tile:scale-102 transition-transform duration-300"
                     />
-                  </Link>
-                  <div className="p-2 bg-white flex items-center justify-start">
+                  </div>
+                  <div className="p-2 bg-white flex items-center justify-start border-t border-[#f0f0f0]">
                     <button
                       type="button"
                       onClick={() => toggleGalleryLike(idx)}
                       aria-label="Like photo"
                       aria-pressed={!!activeGalleryLikes[idx]}
-                      className={`inline-flex items-center gap-1.5 text-xs font-semibold font-body cursor-pointer transition-colors ${
+                      className={`inline-flex items-center gap-1.5 text-[12px] font-semibold font-body cursor-pointer transition-colors ${
                         activeGalleryLikes[idx] ? 'text-[#e60023]' : 'text-[#6e6368] hover:text-[#222222]'
                       }`}
                     >
                       <svg
-                        className="w-4 h-4 fill-current shrink-0"
+                        className="w-3.5 h-3.5 fill-current shrink-0"
                         viewBox="0 0 24 24"
                         aria-hidden="true"
                       >
@@ -317,15 +305,12 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card, onShowAllPhoto
             </div>
           )}
 
-          {/* Footer: Show All Photos Button */}
-          <div className="border-t border-[#ebebeb] pt-3 mt-auto">
-            <button
-              type="button"
-              onClick={() => onShowAllPhotos?.(card.bizName, card.photoCount || 0)}
-              className="text-sm font-semibold text-[#027a97] hover:underline cursor-pointer bg-transparent border-0 p-0 font-body text-left"
-            >
-              Show all {card.photoCount || 0} photos
-            </button>
+          {/* Footer: Photos metadata */}
+          <div className="border-t border-[#ebebeb] pt-3 mt-auto flex items-center justify-between font-meta text-[12px] text-[#6e6368]">
+            <span className="font-medium text-[#027a97]">
+              {card.photoCount || 2} customer photos uploaded
+            </span>
+            <span>Verified Activity</span>
           </div>
         </>
       )}

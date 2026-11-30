@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Pick Discount — Local Business Discovery & Verification Marketplace",
-  description: "Find trusted local businesses, explore verified reviews, and connect with reputable service providers around you.",
+  title: "Quick Discount — Discover Great Places & Enjoy Better Deals",
+  description: "Find trusted local businesses, explore authentic reviews, and enjoy verified neighborhood savings with Quick Discount.",
 };
 
 export default function RootLayout({
@@ -12,8 +12,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col bg-[#F8F7F3] text-[#14213D] antialiased">
+    <html lang="en" className="h-full scroll-smooth">
+      <body className="min-h-full flex flex-col bg-white text-[#222222] font-body antialiased selection:bg-[#e60023] selection:text-white">
         {children}
       </body>
     </html>

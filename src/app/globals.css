@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme inline {
@@ -8,33 +9,118 @@
   --color-surface: #ffffff;
   --color-border: #ebebeb;
   --color-link: #027a97;
+  --color-link-hover: #015c73;
   --color-rating-3: #ff8a1f;
   --color-rating-4: #ff523d;
   --color-rating-5: #e60023;
   --color-rating-empty: #e2e2e6;
 
-  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 :root {
   --background: #ffffff;
   --foreground: #222222;
+  --color-text-main: #222222;
+  --color-text-muted: #6e6368;
+  --color-border: #ebebeb;
+
+  /* Typography Scale Variables */
+  --font-size-hero: clamp(1.875rem, 4.5vw, 3rem); /* 30px - 48px */
+  --font-size-section: clamp(1.5rem, 2.5vw, 1.875rem); /* 24px - 30px */
+  --font-size-biz: 1.0625rem; /* 17px */
+  --font-size-card: 0.875rem; /* 14px */
+  --font-size-meta: 0.75rem; /* 12px */
+  --font-size-btn: 0.875rem; /* 14px */
+
+  --line-height-hero: 1.15;
+  --line-height-section: 1.25;
+  --line-height-body: 1.55;
+  --line-height-meta: 1.4;
 }
 
 body {
-  background-color: #ffffff;
-  color: #222222;
+  background-color: var(--background);
+  color: var(--color-text-main);
   font-family: var(--font-body);
+  font-size: var(--font-size-card);
+  line-height: var(--line-height-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Headings always use Poppins */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+  letter-spacing: -0.015em;
 }
 
-@keyframes carouselProgress {
+/* Base reset to eliminate browser-default blue underline on links */
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/* Typography Helper Classes */
+.font-hero {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-hero);
+  line-height: var(--line-height-hero);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.font-section {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-section);
+  line-height: var(--line-height-section);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.font-biz-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-biz);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.font-card-body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-card);
+  line-height: var(--line-height-body);
+}
+
+.font-meta {
+  font-family: var(--font-body);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+}
+
+.font-nav-btn {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-btn);
+  font-weight: 600;
+}
+
+/* Search input standardized typography */
+.search-input-field {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.search-input-field::placeholder {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: #6e6368;
+}
+
+/* Hero Carousel Progress Indicators */
+@keyframes carouselProgressVertical {
   from { height: 0%; width: 100%; }
   to { height: 100%; width: 100%; }
 }
@@ -44,20 +130,12 @@ h1, h2, h3, h4, h5, h6 {
   to { width: 100%; height: 100%; }
 }
 
-.animate-progress {
-  animation: carouselProgress linear forwards;
+.animate-progress-vertical {
+  animation: carouselProgressVertical linear forwards;
 }
 
-@media (max-width: 768px) {
-  .animate-progress {
-    animation-name: carouselProgressHorizontal;
-  }
-}
-
-/* Base link reset to eliminate browser-default blue underline */
-a {
-  color: inherit;
-  text-decoration: inherit;
+.animate-progress-horizontal {
+  animation: carouselProgressHorizontal linear forwards;
 }
 
 /* Smooth motion accessibility settings */
@@ -76,12 +154,12 @@ a {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0F172A;
+  background: #f1f1f1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #cccccc;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #999999;
 }
