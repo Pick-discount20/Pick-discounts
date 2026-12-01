@@ -45,26 +45,28 @@
   --line-height-meta: 1.4;
 }
 
-body {
-  background-color: var(--background);
-  color: var(--color-text-main);
-  font-family: var(--font-body);
-  font-size: var(--font-size-card);
-  line-height: var(--line-height-body);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    font-size: var(--font-size-card);
+    line-height: var(--line-height-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-/* Headings always use Poppins */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  letter-spacing: -0.015em;
-}
+  /* Headings always use Poppins */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
 
-/* Base reset to eliminate browser-default blue underline on links */
-a {
-  color: inherit;
-  text-decoration: inherit;
+  /* Base reset inside @layer base so Tailwind utilities like text-white always take precedence */
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
 }
 
 /* Typography Helper Classes */

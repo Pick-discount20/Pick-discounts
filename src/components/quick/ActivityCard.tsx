@@ -244,15 +244,15 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
             </div>
 
             {card.categories && (
-              <div className="flex items-center flex-wrap gap-1.5 font-body text-[13px] text-[#666666] leading-[1.4]">
+              <p className="font-body text-[13px] text-[#666666] leading-[1.45]">
                 {card.price && (
                   <>
                     <span aria-label="Price range">{card.price}</span>
-                    <span>•</span>
+                    <span className="mx-1.5" aria-hidden="true">•</span>
                   </>
                 )}
                 <span>{card.categories}</span>
-              </div>
+              </p>
             )}
           </div>
 

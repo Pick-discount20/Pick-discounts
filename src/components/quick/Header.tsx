@@ -22,11 +22,12 @@ export const Header: React.FC = () => {
   return (
     <header className="absolute top-0 left-0 w-full z-30 bg-transparent">
       <div className="max-w-[1360px] min-h-[72px] mx-auto px-5 sm:px-10 py-4 flex items-center gap-5 sm:gap-7">
-        {/* Left: Text-only Pick Discount Brand Name */}
+        {/* Left: Text-only Pick Discount Brand Name (pure white, clearly visible over all hero slides) */}
         <Link
           href="/"
           onClick={handleScrollToTop}
-          className="text-white font-heading font-bold text-[22px] sm:text-[24px] tracking-[-0.02em] leading-tight shrink-0 select-none whitespace-nowrap drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
+          style={{ color: '#FFFFFF' }}
+          className="text-white font-heading font-extrabold text-[25px] sm:text-[27px] tracking-[-0.02em] leading-tight shrink-0 select-none whitespace-nowrap [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
           aria-label="Pick Discount Home"
         >
           Pick Discount

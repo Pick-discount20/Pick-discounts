@@ -12,8 +12,8 @@ export const RecentActivity: React.FC = () => {
       aria-labelledby="activityTitle"
     >
       <div className="max-w-[1360px] mx-auto">
-        {/* Centered Section Heading */}
-        <header className="text-center mb-8">
+        {/* Centered Section Heading (+1px spacing below heading: 33px) */}
+        <header className="text-center mb-[33px]">
           <h2
             id="activityTitle"
             className="font-heading text-[24px] sm:text-[28px] font-bold text-[#171717] tracking-[-0.015em] leading-[1.25]"
