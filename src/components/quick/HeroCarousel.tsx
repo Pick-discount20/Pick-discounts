@@ -104,7 +104,7 @@ export const HeroCarousel: React.FC = () => {
 
   return (
     <section
-      className="relative w-full h-[460px] sm:h-[520px] min-h-[400px] max-h-[calc(100vh-72px)] overflow-hidden bg-[#f3f4f6] text-white select-none focus:outline-none"
+      className="relative w-full h-[560px] sm:h-[580px] min-h-[480px] max-h-[calc(100vh-16px)] overflow-hidden bg-[#f3f4f6] text-white select-none focus:outline-none"
       aria-label="Featured Services Slideshow"
       aria-roledescription="carousel"
       id="heroCarousel"
@@ -147,8 +147,8 @@ export const HeroCarousel: React.FC = () => {
         })}
       </div>
 
-      {/* 2. Carousel Content Layer: Vertical Indicators + Headline, CTA & Attribution (No corner arrows, no Login/Sign Up) */}
-      <div className="relative z-10 w-full max-w-[1360px] h-full mx-auto px-5 sm:px-10 py-10 sm:py-12 flex flex-col justify-center">
+      {/* 2. Carousel Content Layer: Vertical Indicators + Headline, CTA & Attribution (Clearance for transparent overlay header) */}
+      <div className="relative z-10 w-full max-w-[1360px] h-full mx-auto px-5 sm:px-10 pt-[132px] md:pt-[110px] pb-10 flex flex-col justify-center">
         <div className="flex flex-col-reverse md:grid md:grid-cols-[26px_minmax(0,600px)] gap-5 md:gap-6 items-start">
           {/* Left Column: Vertical Pill Indicators + Pause/Play */}
           <div className="flex flex-row md:flex-col items-center gap-2.5 md:pt-1.5">
