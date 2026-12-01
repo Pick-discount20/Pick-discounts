@@ -7,19 +7,19 @@ import { ActivityCard } from '@/components/quick/ActivityCard';
 export const RecentActivity: React.FC = () => {
   return (
     <section
-      className="bg-white text-[#222222] font-body py-12 sm:py-16 px-5 sm:px-10"
+      className="bg-[#131b1a] text-[#e8efed] font-body py-10 sm:py-14 px-5 sm:px-10"
       id="recentActivity"
-      aria-label="Recent Community Activity"
+      aria-labelledby="activityTitle"
     >
       <div className="max-w-[1360px] mx-auto">
-        {/* Centered Standardized Heading */}
-        <header className="text-center mb-9">
-          <h2 className="font-section text-[26px] sm:text-[30px] font-bold text-[#222222] tracking-tight">
-            Recent Activity
+        {/* Centered Section Heading matching reference */}
+        <header className="text-center mb-8">
+          <h2
+            id="activityTitle"
+            className="font-heading text-[24px] sm:text-[28px] font-bold text-[#e8efed] tracking-[-0.015em] leading-[1.25]"
+          >
+            Recent activity
           </h2>
-          <p className="font-body text-[14px] text-[#6e6368] mt-1.5 max-w-lg mx-auto">
-            Discover real recommendations, photo uploads, and authentic reviews from customers in your area.
-          </p>
         </header>
 
         {/* 3-Column Activity Grid on Desktop, 2 on Tablet, 1 on Mobile */}

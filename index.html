@@ -1,1786 +1,935 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
-    <title>Quick Discount — Local Business Directory & Deals Marketplace</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        /* =========================================
-           Design Tokens (Quick Discount Design System)
-           ========================================= */
-        :root {
-            --color-white: #ffffff;
-            --color-text: #222222;
-            --color-muted: #6e6368;
-            --color-border: #ebebeb;
-            --color-link: #027a97;
-            --color-primary: #e60023;
-            --color-primary-hover: #c90020;
-            --color-rating-3: #ff8a1f;
-            --color-rating-4: #ff523d;
-            --color-rating-5: #e60023;
-            --color-rating-empty: #e2e2e6;
-
-            --font-heading: 'Poppins', sans-serif;
-            --font-body: 'Open Sans', sans-serif;
-
-            --header-height: 68px;
-            --search-height: 46px;
-            --container-max: 1360px;
-            --slide-duration: 5000ms;
-        }
-
-        /* =========================================
-           Reset & Base
-           ========================================= */
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            min-width: 320px;
-            background: var(--color-white);
-            color: var(--color-text);
-            font-family: var(--font-heading);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        button,
-        input {
-            font: inherit;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        /* =========================================
-           Header
-           ========================================= */
-        .header {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 10;
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 100%);
-        }
-
-        .header__inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            width: 100%;
-            max-width: var(--container-max);
-            min-height: var(--header-height);
-            margin: 0 auto;
-            padding: 16px 40px;
-        }
-
-        .header__left {
-            display: flex;
-            align-items: center;
-            flex: 1;
-            gap: 28px;
-            min-width: 0;
-        }
-
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-            text-decoration: none;
-            color: var(--color-white);
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 22px;
-            letter-spacing: -0.01em;
-            user-select: none;
-        }
-
-        .logo__badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            background: var(--color-primary);
-            color: var(--color-white);
-        }
-
-        .logo__badge svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-        }
-
-        .logo__accent {
-            color: #ff523d;
-        }
-
-        .search {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex: 1;
-            max-width: 460px;
-            min-width: 220px;
-            height: var(--search-height);
-            padding: 4px 4px 4px 18px;
-            background: var(--color-white);
-            border-radius: 999px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .search__input {
-            flex: 1;
-            min-width: 0;
-            height: 100%;
-            border: 0;
-            outline: none;
-            background: transparent;
-            color: var(--color-text);
-            font-size: 14px;
-            font-family: var(--font-body);
-        }
-
-        .search__input::placeholder {
-            color: var(--color-muted);
-            opacity: 1;
-        }
-
-        .search__btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            width: 44px;
-            height: 38px;
-            border: 0;
-            border-radius: 999px;
-            background: var(--color-primary);
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
-
-        .search__btn:hover {
-            background: var(--color-primary-hover);
-        }
-
-        .search__btn:focus-visible {
-            outline: 2px solid var(--color-text);
-            outline-offset: 2px;
-        }
-
-        .search__icon {
-            width: 18px;
-            height: 18px;
-        }
-
-        .header__nav {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            font-family: var(--font-heading);
-            font-size: 14px;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        .header__link {
-            text-decoration: none;
-            transition: color 0.15s ease;
-        }
-
-        .header__link:hover {
-            color: var(--color-white);
-        }
-
-        .header__btn {
-            padding: 8px 16px;
-            border-radius: 6px;
-            background: var(--color-primary);
-            color: var(--color-white);
-            text-decoration: none;
-            transition: background-color 0.2s ease;
-        }
-
-        .header__btn:hover {
-            background: var(--color-primary-hover);
-        }
-
-        /* =========================================
-           Hero Carousel
-           ========================================= */
-        .carousel {
-            position: relative;
-            width: 100%;
-            height: 580px;
-            min-height: 460px;
-            max-height: calc(100vh - 16px);
-            overflow: hidden;
-            background-color: #141414;
-            color: var(--color-white);
-        }
-
-        .carousel__slides {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-        }
-
-        .carousel__slide {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.65s ease-in-out, visibility 0.65s ease-in-out;
-        }
-
-        .carousel__slide.is-active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .carousel__slide::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.1) 30%, rgba(0, 0, 0, 0.45) 100%),
-                linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.22) 55%, rgba(0, 0, 0, 0) 100%);
-        }
-
-        .carousel__content {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: var(--container-max);
-            height: 100%;
-            margin: 0 auto;
-            padding: 153px 40px 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .carousel__main {
-            display: grid;
-            grid-template-columns: 24px minmax(0, 600px);
-            column-gap: 24px;
-            align-items: start;
-            margin-top: 16px;
-        }
-
-        .carousel__controls {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            padding-top: 8px;
-        }
-
-        .carousel__dots {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .carousel__dot {
-            position: relative;
-            width: 10px;
-            height: 54px;
-            border: 0;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.35);
-            cursor: pointer;
-            overflow: hidden;
-            transition: background-color 0.2s ease;
-        }
-
-        .carousel__dot:hover {
-            background: rgba(255, 255, 255, 0.55);
-        }
-
-        .carousel__dot-fill {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 0%;
-            background: var(--color-white);
-            border-radius: 999px;
-        }
-
-        .carousel__dot.is-active .carousel__dot-fill {
-            animation: carouselProgress var(--slide-duration) linear forwards;
-        }
-
-        .carousel.is-paused .carousel__dot.is-active .carousel__dot-fill {
-            animation-play-state: paused;
-        }
-
-        @keyframes carouselProgress {
-            from { height: 0%; }
-            to { height: 100%; }
-        }
-
-        .carousel__pause {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
-            margin-top: 2px;
-            border: 0;
-            border-radius: 50%;
-            background: transparent;
-            color: rgba(255, 255, 255, 0.9);
-            cursor: pointer;
-            transition: color 0.2s ease, transform 0.15s ease;
-        }
-
-        .carousel__pause:hover {
-            color: var(--color-white);
-            transform: scale(1.08);
-        }
-
-        .carousel__icon-play {
-            display: none;
-        }
-
-        .carousel.is-paused .carousel__icon-pause {
-            display: none;
-        }
-
-        .carousel.is-paused .carousel__icon-play {
-            display: block;
-        }
-
-        .carousel__text {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .carousel__heading {
-            font-size: clamp(2.25rem, 3.8vw, 3.1rem);
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-            margin-bottom: 20px;
-        }
-
-        .carousel__cta {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            height: 46px;
-            padding: 0 22px;
-            border-radius: 4px;
-            background: var(--color-primary);
-            color: var(--color-white);
-            font-size: 16px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background-color 0.2s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-        }
-
-        .carousel__cta:hover {
-            background: var(--color-primary-hover);
-        }
-
-        .carousel__cta svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-            flex-shrink: 0;
-        }
-
-        .carousel__attribution {
-            margin-left: 48px;
-            font-family: var(--font-body);
-            font-size: 14px;
-            line-height: 1.45;
-        }
-
-        .carousel__biz,
-        .carousel__photo-by a {
-            color: var(--color-white);
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .carousel__biz:hover,
-        .carousel__photo-by a:hover {
-            text-decoration: underline;
-        }
-
-        .carousel__photo-by {
-            color: rgba(255, 255, 255, 0.88);
-        }
-
-        /* =========================================
-           Carousel Navigation Arrows
-           ========================================= */
-        .carousel__arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 5;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            background: rgba(0, 0, 0, 0.4);
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            backdrop-filter: blur(4px);
-        }
-
-        .carousel__arrow:hover {
-            background: rgba(0, 0, 0, 0.75);
-            transform: translateY(-50%) scale(1.06);
-        }
-
-        .carousel__arrow:focus-visible {
-            outline: 2px solid #ffffff;
-            outline-offset: 2px;
-        }
-
-        .carousel__arrow--prev {
-            left: 20px;
-        }
-
-        .carousel__arrow--next {
-            right: 20px;
-        }
-
-        @media (max-width: 640px) {
-            .carousel__arrow {
-                width: 38px;
-                height: 38px;
-            }
-            .carousel__arrow--prev { left: 8px; }
-            .carousel__arrow--next { right: 8px; }
-        }
-
-        /* =========================================
-           Recent Activity (3-Column Desktop Grid)
-           ========================================= */
-        .activity {
-            background: var(--color-white);
-            color: var(--color-text);
-            font-family: var(--font-body);
-            padding: 56px 40px;
-        }
-
-        .activity__inner {
-            max-width: var(--container-max);
-            margin: 0 auto;
-        }
-
-        .activity__header {
-            text-align: center;
-            margin-bottom: 32px;
-        }
-
-        .activity__title {
-            font-family: var(--font-heading);
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--color-text);
-            letter-spacing: -0.01em;
-        }
-
-        .activity__grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            align-items: start;
-        }
-
-        /* Card */
-        .card {
-            background: var(--color-white);
-            border: 1px solid var(--color-border);
-            border-radius: 6px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            transition: box-shadow 0.2s ease;
-        }
-
-        .card:hover {
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-        }
-
-        .card__user {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .card__avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1px solid rgba(0,0,0,0.06);
-        }
-
-        .card__action {
-            font-size: 14px;
-            color: var(--color-text);
-            line-height: 1.3;
-        }
-
-        .card__time {
-            font-size: 12px;
-            color: var(--color-muted);
-            margin-top: 2px;
-            display: block;
-        }
-
-        /* Business box */
-        .biz {
-            border: 1px solid var(--color-border);
-            border-radius: 6px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .biz__title {
-            font-family: var(--font-heading);
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--color-text);
-            text-decoration: none;
-        }
-
-        .biz__title:hover {
-            text-decoration: underline;
-        }
-
-        .biz__rating {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .biz__count {
-            font-size: 13px;
-            color: var(--color-muted);
-        }
-
-        .biz__meta {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
-            font-size: 13px;
-            color: var(--color-muted);
-        }
-
-        /* Stars */
-        .stars {
-            display: inline-flex;
-            gap: 3px;
-        }
-
-        .stars__item {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-            background-color: var(--color-rating-empty);
-            color: var(--color-white);
-            font-size: 12px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 1;
-        }
-
-        .stars--sm .stars__item {
-            width: 16px;
-            height: 16px;
-            font-size: 10px;
-        }
-
-        .stars--4 .stars__item.is-filled {
-            background-color: var(--color-rating-4);
-        }
-
-        .stars--5 .stars__item.is-filled {
-            background-color: var(--color-rating-5);
-        }
-
-        /* Photo grid */
-        .photos {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .photos__tile {
-            border: 1px solid var(--color-border);
-            border-radius: 6px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .photos__link {
-            display: block;
-            aspect-ratio: 1 / 1;
-            overflow: hidden;
-        }
-
-        .photos__img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.25s ease;
-        }
-
-        .photos__link:hover .photos__img {
-            transform: scale(1.03);
-        }
-
-        .photos__footer {
-            padding: 8px 10px;
-            background: var(--color-white);
-        }
-
-        /* Review */
-        .review__hero {
-            display: block;
-            margin: 0 -16px;
-            height: 170px;
-            overflow: hidden;
-        }
-
-        .review__hero-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.25s ease;
-        }
-
-        .review__hero:hover .review__hero-img {
-            transform: scale(1.03);
-        }
-
-        .review__body {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .review__text {
-            margin-bottom: 6px;
-            font-size: 14px;
-            color: var(--color-text);
-            line-height: 1.5;
-        }
-
-        .review__text p + p {
-            margin-top: 10px;
-        }
-
-        .review__text.is-clamped {
-            display: -webkit-box;
-            -webkit-line-clamp: 4;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        /* Card footer */
-        .card__footer {
-            border-top: 1px solid var(--color-border);
-            padding-top: 12px;
-            margin-top: auto;
-        }
-
-        .card__footer--actions {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        /* Buttons */
-        .btn-link {
-            background: none;
-            border: 0;
-            padding: 0;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--color-link);
-            cursor: pointer;
-        }
-
-        .btn-link:hover {
-            text-decoration: underline;
-        }
-
-        .btn-react {
-            background: none;
-            border: 0;
-            padding: 4px 6px;
-            border-radius: 4px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--color-muted);
-            cursor: pointer;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-
-        .btn-react:hover {
-            background-color: #f5f5f5;
-            color: var(--color-text);
-        }
-
-        .btn-react.is-active {
-            color: var(--color-primary);
-        }
-
-        .btn-react svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-        }
-
-        /* =========================================
-           Footer
-           ========================================= */
-        .site-footer {
-            background: #141414;
-            color: #9fb0ab;
-            border-top: 1px solid #27332f;
-            padding: 48px 40px;
-            font-family: var(--font-body);
-            font-size: 13px;
-        }
-
-        .site-footer__inner {
-            max-width: var(--container-max);
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
-        }
-
-        .site-footer__top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding-bottom: 24px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .site-footer__nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px 28px;
-            font-family: var(--font-heading);
-            font-size: 13px;
-            font-weight: 600;
-            color: #e8efed;
-        }
-
-        .site-footer__nav a:hover {
-            color: var(--color-white);
-            text-decoration: underline;
-        }
-
-        .site-footer__bottom {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            font-size: 12px;
-            color: #7b8f8a;
-        }
-
-        /* =========================================
-           Responsive
-           ========================================= */
-        @media (max-width: 960px) {
-            .activity__grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header__inner {
-                padding: 14px 20px;
-            }
-
-            .header__nav {
-                display: none;
-            }
-
-            .carousel {
-                height: 470px;
-                min-height: 420px;
-            }
-
-            .carousel__content {
-                padding: 96px 20px 24px;
-            }
-
-            .carousel__main {
-                display: flex;
-                flex-direction: column-reverse;
-                gap: 16px;
-                margin-top: 12px;
-            }
-
-            .carousel__controls {
-                flex-direction: row;
-                padding-top: 0;
-            }
-
-            .carousel__dots {
-                flex-direction: row;
-            }
-
-            .carousel__dot {
-                width: 48px;
-                height: 8px;
-            }
-
-            .carousel__dot-fill {
-                height: 100%;
-                width: 0%;
-            }
-
-            @keyframes carouselProgress {
-                from { width: 0%; }
-                to { width: 100%; }
-            }
-
-            .carousel__attribution {
-                margin-left: 0;
-            }
-
-            .activity {
-                padding: 40px 20px;
-            }
-
-            .site-footer {
-                padding: 36px 20px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .activity__grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .carousel__slide {
-                transition: none;
-            }
-            .carousel__dot.is-active .carousel__dot-fill {
-                animation: none;
-                height: 100%;
-                width: 100%;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#131b1a" />
+  <title>Business Directory</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #131b1a;
+      --surface: #172120;
+      --surface-alt: #131b1a;
+      --footer-bg: #0f1514;
+      --text: #e8efed;
+      --muted: #9fb0ab;
+      --border: #27332f;
+      --link: #4cc8b2;
+      --primary: #e60023;
+      --primary-hover: #c90020;
+      --star: #f5a524;
+      --star-empty: #2c3935;
+      --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --container: 1360px;
+      --slide-ms: 5000ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: var(--font-heading); letter-spacing: -0.015em; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    img { max-width: 100%; display: block; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    .header {
+      position: absolute;
+      inset: 0 0 auto 0;
+      z-index: 30;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0) 100%);
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      max-width: var(--container);
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 16px 40px;
+    }
+    .header__left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex: 1;
+      min-width: 0;
+    }
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 460px;
+      min-width: 220px;
+      height: 46px;
+      padding: 4px 4px 4px 18px;
+      background: #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .search:focus-within { box-shadow: 0 0 0 2px var(--primary), 0 2px 10px rgba(0, 0, 0, 0.2); }
+    .search__input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: #222222;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    .search__input::placeholder {
+      color: #6e6368;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 1;
+    }
+    .search__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 44px;
+      height: 38px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .search__btn:hover { background: var(--primary-hover); }
+
+    .header__nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
+      flex-shrink: 0;
+    }
+    .header__link { transition: color 0.15s ease; white-space: nowrap; }
+    .header__link:hover { color: #ffffff; }
+    .header__btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      transition: background-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .header__btn:hover { background: var(--primary-hover); }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: #ffffff;
+      padding: 8px;
+      cursor: pointer;
+    }
+    .mobile-search { display: none; padding: 0 20px 12px; }
+    .mobile-menu {
+      display: none;
+      background: rgba(19, 27, 26, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 16px 20px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+    }
+    .mobile-menu.is-open { display: block; }
+    .mobile-menu__link { display: block; padding: 8px 0; font-weight: 600; color: var(--text); }
+    .mobile-menu__actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-menu__actions a {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .mobile-menu__login { border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff; }
+    .mobile-menu__signup { background: var(--primary); color: #ffffff; }
+
+    /* Hero Carousel */
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 580px;
+      min-height: 460px;
+      max-height: calc(100vh - 16px);
+      overflow: hidden;
+      background: #101816;
+      color: #ffffff;
+    }
+    .carousel__slides { position: absolute; inset: 0; z-index: 1; }
+    .carousel__slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease-in-out;
+    }
+    .carousel__slide.is-active { opacity: 1; pointer-events: auto; z-index: 2; }
+    .carousel__slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .carousel__slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.6) 100%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0) 100%);
+    }
+    .carousel__arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.4);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .carousel__arrow:hover { background: rgba(0, 0, 0, 0.75); transform: translateY(-50%) scale(1.05); }
+    .carousel__arrow--prev { left: 16px; }
+    .carousel__arrow--next { right: 16px; }
+
+    .carousel__content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 140px 80px 40px;
+    }
+    .carousel__main {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 600px);
+      column-gap: 24px;
+      align-items: start;
+    }
+    .carousel__controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+    }
+    .carousel__dots { display: flex; flex-direction: column; gap: 8px; }
+    .carousel__dot {
+      position: relative;
+      width: 10px;
+      height: 54px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .carousel__dot:hover { background: rgba(255, 255, 255, 0.55); }
+    .carousel__dot-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background: #ffffff;
+      border-radius: 999px;
+    }
+    .carousel__dot.is-active .carousel__dot-fill { animation: fillY var(--slide-ms) linear forwards; }
+    .carousel.is-paused .carousel__dot.is-active .carousel__dot-fill { animation-play-state: paused; }
+    @keyframes fillY { to { height: 100%; } }
+    @keyframes fillX { to { width: 100%; } }
+
+    .carousel__pause {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .carousel__pause .icon-play { display: none; }
+    .carousel.is-paused .carousel__pause .icon-pause { display: none; }
+    .carousel.is-paused .carousel__pause .icon-play { display: block; }
+    .carousel__mobile-arrow { display: none; }
+
+    .carousel__text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .carousel__heading {
+      font-size: clamp(1.875rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .carousel__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 4px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+    .carousel__cta:hover { background: var(--primary-hover); }
+    .carousel__attribution {
+      margin-top: 26px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .carousel__biz {
+      display: block;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .carousel__biz:hover { text-decoration: underline; }
+    .carousel__photo-by strong { color: #ffffff; font-weight: 700; }
+
+    /* Recent Activity (Exact Client Card Reference) */
+    .activity { background: var(--surface-alt); padding: 56px 40px; }
+    .activity__inner { max-width: var(--container); margin: 0 auto; }
+    .activity__title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+    .activity__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .card__user { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      color: #ffffff;
+      font: 600 14px var(--font-heading);
+      flex-shrink: 0;
+    }
+    .card__action { font-size: 14px; line-height: 1.3; color: var(--text); }
+    .card__time { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .listing {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .listing__name { font: 700 16px/1.3 var(--font-heading); color: var(--text); }
+    .listing__rating { display: flex; align-items: center; gap: 8px; }
+    .listing__count, .listing__meta { font-size: 13px; color: var(--muted); }
+
+    .stars { display: inline-flex; gap: 3px; }
+    .stars__item {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--star-empty);
+      color: #ffffff;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .stars__item.is-filled { background: var(--star); }
+    .stars--sm .stars__item { width: 15px; height: 15px; font-size: 9px; }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .gallery__tile {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .gallery__img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .gallery__foot { padding: 6px 8px; }
+
+    .review__hero { margin: 0 -16px; height: 170px; overflow: hidden; }
+    .review__hero img { width: 100%; height: 100%; object-fit: cover; }
+    .review__body { display: flex; flex-direction: column; gap: 8px; }
+    .review__text { font-size: 14px; line-height: 1.55; color: var(--text); }
+    .review__text p + p { margin-top: 10px; }
+    .review__text.is-clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card__foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+    .card__foot--actions { display: flex; align-items: center; justify-content: space-between; }
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--link);
+      cursor: pointer;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    .react-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 8px;
+      background: none;
+      border: 0;
+      border-radius: 6px;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .react-btn:hover { background: var(--bg); color: var(--text); }
+    .react-btn.is-active { color: var(--link); background: rgba(76, 200, 178, 0.15); }
+    .react-btn.is-active .icon { fill: currentColor; fill-opacity: 0.2; }
+
+    /* Footer */
+    .footer {
+      background: var(--footer-bg);
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding: 40px 40px;
+      font-size: 13px;
+    }
+    .footer__inner { max-width: var(--container); margin: 0 auto; }
+    .footer__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer__brand {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .footer__nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      color: #c5d4d0;
+    }
+    .footer__nav a:hover { color: #ffffff; }
+    .footer__bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 20px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 1024px) {
+      .header__nav { display: none; }
+      .menu-toggle { display: inline-flex; }
+    }
+    @media (max-width: 960px) {
+      .activity__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .header__inner { padding: 14px 20px; gap: 12px; }
+      .header__left .search { display: none; }
+      .mobile-search { display: block; }
+      .brand-title { font-size: 18px; }
+      .carousel { height: 520px; }
+      .carousel__arrow { display: none; }
+      .carousel__content { padding: 128px 20px 28px; }
+      .carousel__main { display: flex; flex-direction: column-reverse; gap: 20px; }
+      .carousel__controls { flex-direction: row; padding-top: 0; }
+      .carousel__dots { flex-direction: row; }
+      .carousel__dot { width: 40px; height: 8px; }
+      .carousel__dot-fill { width: 0; height: 100%; }
+      .carousel__dot.is-active .carousel__dot-fill { animation-name: fillX; }
+      .carousel__mobile-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(0, 0, 0, 0.4);
+        color: #ffffff;
+        cursor: pointer;
+      }
+      .activity { padding: 40px 20px; }
+      .footer { padding: 32px 20px; }
+    }
+    @media (max-width: 640px) {
+      .activity__grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .carousel__slide { transition: none; }
+      .carousel__dot.is-active .carousel__dot-fill { animation: none; height: 100%; width: 100%; }
+    }
+  </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 7v10M15 7v10" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m10 7.5 6 4.5-6 4.5z" /></symbol>
+    <symbol id="i-like" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7" /></symbol>
+    <symbol id="i-helpful" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /></symbol>
+    <symbol id="i-thanks" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" /></symbol>
+    <symbol id="i-love" viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z" /></symbol>
+    <symbol id="i-wow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="9" cy="10" r=".8" /><circle cx="15" cy="10" r=".8" /><ellipse cx="12" cy="15.5" rx="2" ry="2.5" /></symbol>
+  </svg>
 
-    <!-- Header Navigation -->
-    <header class="header">
-        <div class="header__inner">
-            <div class="header__left">
-                <a href="#" class="logo" aria-label="Quick Discount Home">
-                    <span class="logo__badge" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>
-                    </span>
-                    <span>QUICK <span class="logo__accent">DISCOUNT</span></span>
-                </a>
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__left">
+        <a href="#" class="brand-title" id="brandTop" aria-label="Business Directory Home">Business Directory</a>
+        <form class="search" id="desktopSearchForm" role="search">
+          <input type="search" class="search__input" name="find_desc" placeholder="Find the best deals, offers and discounts" autocomplete="off" aria-label="Search businesses" />
+          <button type="submit" class="search__btn" aria-label="Submit search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+          </button>
+        </form>
+      </div>
 
-                <form class="search" action="#" method="get" role="search" id="headerSearchForm">
-                    <input
-                        type="search"
-                        class="search__input"
-                        name="find_desc"
-                        id="find_desc"
-                        placeholder="Find the best deals, offers and discounts"
-                        autocomplete="off"
-                        aria-label="Search businesses"
-                    >
-                    <button type="submit" class="search__btn" aria-label="Submit search">
-                        <svg class="search__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="m21 21-5.482-5.482m-5.185 2.149a7.333 7.333 0 1 0 0-14.667 7.333 7.333 0 0 0 0 14.667Z" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </form>
-            </div>
+      <nav class="header__nav" aria-label="Header navigation">
+        <a href="#login" class="header__link">Login</a>
+        <a href="#signup" class="header__btn">Sign Up</a>
+      </nav>
 
-            <nav class="header__nav" aria-label="Main Navigation">
-                <a href="#" class="header__link">Quick for Business</a>
-                <a href="#" class="header__link">Write a Review</a>
-                <a href="#" class="header__link">Log In</a>
-                <a href="#" class="header__btn">Sign Up</a>
-            </nav>
-        </div>
-    </header>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+    </div>
 
-    <main>
-        <!-- Hero Carousel -->
-        <section class="carousel" aria-label="Featured Local Businesses Slideshow" id="heroCarousel" tabindex="0">
-            <!-- Navigation Arrows -->
-            <button type="button" class="carousel__arrow carousel__arrow--prev" id="carouselPrevBtn" aria-label="Previous slide">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    <div class="mobile-search">
+      <form class="search" id="mobileSearchForm" role="search" style="max-width:none;min-width:0;height:44px;">
+        <input type="search" class="search__input" name="find_desc" placeholder="Find the best deals, offers and discounts" autocomplete="off" aria-label="Search businesses" />
+        <button type="submit" class="search__btn" aria-label="Submit search" style="width:40px;height:36px;">
+          <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu__actions" style="margin-top:0;padding-top:0;border-top:0;">
+        <a href="#login" class="mobile-menu__login">Login</a>
+        <a href="#signup" class="mobile-menu__signup">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="Featured Services Slideshow" tabindex="0">
+      <button type="button" class="carousel__arrow carousel__arrow--prev" id="prevBtn" aria-label="Previous slide">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <button type="button" class="carousel__arrow carousel__arrow--next" id="nextBtn" aria-label="Next slide">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+
+      <div class="carousel__slides" id="heroSlides"></div>
+
+      <div class="carousel__content">
+        <div class="carousel__main">
+          <div class="carousel__controls">
+            <button type="button" class="carousel__mobile-arrow" id="mobilePrevBtn" aria-label="Previous slide">
+              <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
             </button>
-            <button type="button" class="carousel__arrow carousel__arrow--next" id="carouselNextBtn" aria-label="Next slide">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            <div class="carousel__dots" id="heroDots"></div>
+            <button type="button" class="carousel__pause" id="pauseBtn" aria-label="Pause slideshow">
+              <svg class="icon icon-pause" style="width:12px;height:12px;" aria-hidden="true"><use href="#i-pause" /></svg>
+              <svg class="icon icon-play" style="width:12px;height:12px;" aria-hidden="true"><use href="#i-play" /></svg>
             </button>
+            <button type="button" class="carousel__mobile-arrow" id="mobileNextBtn" aria-label="Next slide">
+              <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+          </div>
 
-            <div class="carousel__slides">
-                <!-- Slide 1: Dining -->
-                <div class="carousel__slide is-active" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80');"></div>
-                <!-- Slide 2: Shopping & Retail -->
-                <div class="carousel__slide" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80');"></div>
-                <!-- Slide 3: Home & Auto Services -->
-                <div class="carousel__slide" style="background-image: url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=1600&q=80');"></div>
+          <div class="carousel__text" aria-live="polite">
+            <h1 class="carousel__heading" id="heroTitle"></h1>
+            <a href="#recentActivity" class="carousel__cta" id="heroCta">
+              <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+              <span id="heroCtaText"></span>
+            </a>
+            <div class="carousel__attribution">
+              <a href="#recentActivity" class="carousel__biz" id="heroBiz"></a>
+              <p class="carousel__photo-by">Photo by <strong id="heroAuthor"></strong></p>
             </div>
-
-            <div class="carousel__content">
-                <div class="carousel__main">
-                    <div class="carousel__controls">
-                        <div class="carousel__dots">
-                            <button type="button" class="carousel__dot is-active" data-slide="0" aria-label="Slide 1: Discover Great Places. Enjoy Better Deals." aria-pressed="true">
-                                <span class="carousel__dot-fill"></span>
-                            </button>
-                            <button type="button" class="carousel__dot" data-slide="1" aria-label="Slide 2: Your Neighbourhood Has More to Offer." aria-pressed="false">
-                                <span class="carousel__dot-fill"></span>
-                            </button>
-                            <button type="button" class="carousel__dot" data-slide="2" aria-label="Slide 3: Quality Services. Unbeatable Savings." aria-pressed="false">
-                                <span class="carousel__dot-fill"></span>
-                            </button>
-                        </div>
-
-                        <button type="button" class="carousel__pause" id="carouselPauseBtn" aria-label="Pause slideshow">
-                            <svg class="carousel__icon-pause" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                                <path d="M8 14.75A6.75 6.75 0 1 1 14.75 8 6.757 6.757 0 0 1 8 14.75Zm0-12A5.25 5.25 0 1 0 13.25 8 5.256 5.256 0 0 0 8 2.75Z"/>
-                                <path d="M6.5 10.5a.75.75 0 0 1-.75-.75v-3.5a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-.75.75Zm3 0a.75.75 0 0 1-.75-.75v-3.5a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-.75.75Z"/>
-                            </svg>
-                            <svg class="carousel__icon-play" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                                <path d="M8 14.75A6.75 6.75 0 1 1 14.75 8 6.757 6.757 0 0 1 8 14.75Zm0-12A5.25 5.25 0 1 0 13.25 8 5.256 5.256 0 0 0 8 2.75Z"/>
-                                <path d="M6.75 10.5a.75.75 0 0 1-.75-.75v-3.5a.75.75 0 0 1 1.14-.64l2.85 1.75a.75.75 0 0 1 0 1.28l-2.85 1.75a.75.75 0 0 1-.39.11Z"/>
-                            </svg>
-                        </button>
-                    </div>
-
-                    <div class="carousel__text">
-                        <h1 class="carousel__heading" id="carouselHeading">Discover Great Places. Enjoy Better Deals.</h1>
-                        <a href="#recentActivity" class="carousel__cta" id="carouselCta">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="m21.853 20.355-3.444-3.443a9.428 9.428 0 1 0-16.761-6.171 9.428 9.428 0 0 0 15.348 7.586l3.443 3.442a1 1 0 1 0 1.414-1.414ZM5.82 16.245a7.429 7.429 0 1 1 5.253 2.175 7.38 7.38 0 0 1-5.253-2.176Z"/>
-                            </svg>
-                            <span id="carouselCtaText">Explore Local Deals</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="carousel__attribution">
-                    <a href="#" class="carousel__biz" id="carouselBizLink">Royal Spice Heritage Bistro</a>
-                    <p class="carousel__photo-by">
-                        Photo by <a href="#" id="carouselAuthorLink">Aditya R.</a>
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Recent Activity (3-Column Desktop Grid) -->
-        <section class="activity" aria-label="Explore Recent Activity Section" id="recentActivity">
-            <div class="activity__inner">
-                <header class="activity__header">
-                    <h2 class="activity__title">Recent Activity</h2>
-                </header>
-
-                <div class="activity__grid">
-
-                    <!-- Card 1: Photo Upload (Tandoor & Wok Bistro) -->
-                    <article class="card">
-                        <div class="card__user">
-                            <img class="card__avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Photo of Rohan S." width="40" height="40" loading="lazy">
-                            <div>
-                                <p class="card__action"><strong>Rohan S.</strong> added 7 photos</p>
-                                <time class="card__time">Just now</time>
-                            </div>
-                        </div>
-
-                        <div class="biz">
-                            <a class="biz__title" href="#">Tandoor &amp; Wok Bistro</a>
-                            <div class="biz__rating">
-                                <div class="stars stars--4" role="img" aria-label="4 star rating">
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item">★</span>
-                                </div>
-                                <span class="biz__count">482</span>
-                            </div>
-                            <div class="biz__meta">
-                                <span aria-label="Price">₹₹</span>
-                                <span>•</span>
-                                <span>North Indian, Tandoori, Asian Delights</span>
-                            </div>
-                        </div>
-
-                        <div class="photos">
-                            <div class="photos__tile">
-                                <a href="#" class="photos__link">
-                                    <img class="photos__img" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Ambiance of Tandoor &amp; Wok Bistro" loading="lazy">
-                                </a>
-                                <div class="photos__footer">
-                                    <button class="btn-react" type="button" aria-label="Like photo" aria-pressed="false">
-                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.35 9.13A3 3 0 0 0 20 8h-3V4.28A3.28 3.28 0 0 0 13.72 1a2 2 0 0 0-1.9 1.37L9.28 10H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h13.25c.21 0 5.11-.08 6.7-7.12l1-4.21a3 3 0 0 0-.6-2.54ZM3 12h6v9H3v-9Zm18-.77-1 4.2C18.78 20.85 15.38 21 15.25 21H11v-9.84L13.72 3c.707 0 1.28.573 1.28 1.28V9a1 1 0 0 0 1 1h4a1 1 0 0 1 .78.38 1 1 0 0 1 .22.85Z"/></svg>
-                                        <span class="btn-react__count">3</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="photos__tile">
-                                <a href="#" class="photos__link">
-                                    <img class="photos__img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Dining at Tandoor &amp; Wok Bistro" loading="lazy">
-                                </a>
-                                <div class="photos__footer">
-                                    <button class="btn-react" type="button" aria-label="Like photo" aria-pressed="false">
-                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.35 9.13A3 3 0 0 0 20 8h-3V4.28A3.28 3.28 0 0 0 13.72 1a2 2 0 0 0-1.9 1.37L9.28 10H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h13.25c.21 0 5.11-.08 6.7-7.12l1-4.21a3 3 0 0 0-.6-2.54ZM3 12h6v9H3v-9Zm18-.77-1 4.2C18.78 20.85 15.38 21 15.25 21H11v-9.84L13.72 3c.707 0 1.28.573 1.28 1.28V9a1 1 0 0 0 1 1h4a1 1 0 0 1 .78.38 1 1 0 0 1 .22.85Z"/></svg>
-                                        <span class="btn-react__count">1</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card__footer">
-                            <button class="btn-link" type="button" data-show-photos="Tandoor &amp; Wok Bistro" data-count="7">Show all 7 photos</button>
-                        </div>
-                    </article>
-
-                    <!-- Card 2: Review (GreenLeaf Organic Market) -->
-                    <article class="card">
-                        <div class="card__user">
-                            <img class="card__avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="Photo of Priya M." width="40" height="40" loading="lazy">
-                            <div>
-                                <p class="card__action"><strong>Priya M.</strong> wrote a review</p>
-                                <time class="card__time">Just now</time>
-                            </div>
-                        </div>
-
-                        <a href="#" class="review__hero">
-                            <img class="review__hero-img" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80" alt="Produce at GreenLeaf Organic Supermarket" loading="lazy">
-                        </a>
-
-                        <div class="review__body">
-                            <a href="#" class="biz__title">GreenLeaf Organic Supermarket</a>
-                            <div class="biz__rating">
-                                <div class="stars stars--4 stars--sm" role="img" aria-label="4 star rating">
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item">★</span>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="review__text is-clamped" id="review-text-1">
-                                    <p><strong>Product Selection &amp; Quality:</strong> Exceptional curation of cold-pressed organic oils, farm-fresh hydroponic greens, and artisanal whole-grain sourdough loaves. Everything is clearly labeled with harvest dates.</p>
-                                    <p><strong>Cleanliness &amp; Organization:</strong> The aisles are wide, spotless, and well-lit. Attendants are prompt and courteous, assisting quickly whenever you need specialty spices or pantry staples.</p>
-                                    <p><strong>Specialty Section:</strong> The fresh cold-brew station and organic wellness tea counter are standout additions. Fresh seasonal stone fruits and berries arrived in prime condition.</p>
-                                    <p><strong>Overall Experience:</strong> A dependable, quality-conscious neighborhood grocery store with fantastic weekly discounts. Highly recommended for mindful local shopping!</p>
-                                </div>
-                                <button class="btn-link" type="button" aria-expanded="false" aria-controls="review-text-1" data-toggle-review>Read more</button>
-                            </div>
-                        </div>
-
-                        <div class="card__footer card__footer--actions">
-                            <button class="btn-react" type="button" aria-label="Helpful" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="M7.489 8.323a.75.75 0 0 1-.74-.877 5.052 5.052 0 0 1 3.93-4.03.75.75 0 0 1 .286 1.474A3.52 3.52 0 0 0 8.227 7.7a.75.75 0 0 1-.738.623Z"/><path d="M16.993 14.94a7.898 7.898 0 0 0 .032-12.225 7.952 7.952 0 0 0-6.606-1.648A7.902 7.902 0 0 0 7.006 14.94a1.148 1.148 0 0 1 .428.891v1.384a.731.731 0 0 0 0 1.434v.315a2.653 2.653 0 0 0 2.373 2.63 2.414 2.414 0 0 0 4.386 0 2.653 2.653 0 0 0 2.374-2.63v-.315a.731.731 0 0 0 0-1.434V15.83a1.145 1.145 0 0 1 .426-.89Zm-11.3-7.269a6.352 6.352 0 0 1 6.29-5.255 6.399 6.399 0 0 1 4.061 11.363 2.65 2.65 0 0 0-.746.987H8.702a2.655 2.655 0 0 0-.747-.988A6.376 6.376 0 0 1 5.694 7.67Zm3.24 8.595h6.133v.916H8.934v-.916Zm4.975 3.857h-3.816a1.16 1.16 0 0 1-1.158-1.159v-.282h6.132v.282a1.16 1.16 0 0 1-1.158 1.159Z"/></svg>
-                                <span class="btn-react__count">12</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Thanks" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="M22.442 10.185a2.366 2.366 0 0 0-3.07-.611l-.464.206.943-3.98a2.294 2.294 0 0 0-2.597-2.853A2.295 2.295 0 0 0 15.19.916a2.354 2.354 0 0 0-2.394 1.575 2.317 2.317 0 0 0-1.113-.415A2.358 2.358 0 0 0 9.228 3.85l-.737 2.76h-.014a2.296 2.296 0 0 0-1.999 2.097 2.132 2.132 0 0 0-.597-.006 2.296 2.296 0 0 0-1.908 2.94l1.195 3.968-.654-.233a2.425 2.425 0 0 0-2.992.73 2.294 2.294 0 0 0 .645 3.184s1.686 1.099 3.53 2.276a9.702 9.702 0 0 0 5.23 1.53 5.65 5.65 0 0 0 5.657-5.88 26.192 26.192 0 0 0 5.4-3.896 2.314 2.314 0 0 0 .458-3.135Zm-8.256 9.845a4.157 4.157 0 0 1-3.258 1.565 8.205 8.205 0 0 1-4.424-1.293 555.815 555.815 0 0 1-3.512-2.265.79.79 0 0 1-.231-1.085c.216-.31.416-.424 1.276-.154l2.025.72a.749.749 0 0 0 .97-.922L5.41 11.207a.796.796 0 0 1 .668-1.019.857.857 0 0 1 .875.631l.777 2.584a.75.75 0 1 0 1.437-.433l-.775-2.574-.004-.013-.382-1.266a.795.795 0 0 1 .668-1.019.861.861 0 0 1 .877.64l1.42 4.71a.75.75 0 1 0 1.436-.433l-.859-2.85a.795.795 0 0 1 .668-1.018.868.868 0 0 1 .889.675 63.727 63.727 0 0 1 1.894 6.731 4.106 4.106 0 0 1-.812 3.477Zm6.773-7.805a27.143 27.143 0 0 1-4.625 3.443 63.534 63.534 0 0 0-1.805-6.315 2.357 2.357 0 0 0-2.51-1.694c-.4.052-.779.208-1.1.45a2.438 2.438 0 0 0-.966-1.16l.724-2.713a.864.864 0 0 1 .857-.668.8.8 0 0 1 .727.84l-.335 1.215a.75.75 0 0 0 1.444.409l.313-1.079c.022-.081.04-.163.052-.247l.449-1.63a.86.86 0 0 1 .857-.668.796.796 0 0 1 .702.991l-.982 3.552a.75.75 0 0 0 1.444.403l.64-2.27a.857.857 0 0 1 .857-.669.795.795 0 0 1 .694 1.019l-1.211 5.11-.443.197a.75.75 0 0 0 .608 1.37l2.668-1.184a.942.942 0 0 1 1.202.129.878.878 0 0 1-.261 1.169Z"/></svg>
-                                <span class="btn-react__count">5</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Love this" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="m22.405 15.316-1.76-.725a5.182 5.182 0 0 1-.791-.423 10.626 10.626 0 0 0 2.481-6.403c0-3.48-2.366-6.006-5.627-6.006-2.242 0-3.976 1.634-4.856 2.677-.879-1.043-2.613-2.677-4.856-2.677-3.26 0-5.627 2.526-5.627 6.006 0 7.212 9.66 12.689 10.071 12.918a.748.748 0 0 0 .366.095 11.195 11.195 0 0 0 2.575-1.513c.229.317.421.658.574 1.017l.725 1.76a.75.75 0 0 0 1.386 0l.725-1.76a5.286 5.286 0 0 1 2.854-2.854l1.76-.725a.75.75 0 0 0 0-1.387ZM2.869 7.766c0-2.654 1.697-4.507 4.127-4.507 2.395 0 4.205 2.796 4.223 2.825a.752.752 0 0 0 .633.347h.001a.75.75 0 0 0 .633-.349c.018-.028 1.814-2.823 4.222-2.823 2.43 0 4.127 1.853 4.127 4.506a9.12 9.12 0 0 1-2.116 5.42 5.223 5.223 0 0 1-.928-1.448l-.725-1.76a.749.749 0 0 0-1.386 0l-.726 1.76a5.283 5.283 0 0 1-2.854 2.854l-1.76.725a.75.75 0 0 0 0 1.387l1.76.725c.441.19.854.442 1.226.746-.652.452-1.188.788-1.517.985-1.716-1.047-8.94-5.786-8.94-11.394Zm17.205 8.276a6.794 6.794 0 0 0-3.67 3.669l-.031.076-.032-.076a6.791 6.791 0 0 0-3.67-3.67l-.076-.031.076-.032a6.791 6.791 0 0 0 3.67-3.67l.032-.076.031.077a6.794 6.794 0 0 0 3.67 3.669l.077.032-.077.031Z"/></svg>
-                                <span class="btn-react__count">8</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Wow" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/><ellipse cx="12" cy="15.5" rx="2" ry="2.5"/></svg>
-                                <span class="btn-react__count">2</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Card 3: Photo Upload (FabIndus Handloom & Crafts) -->
-                    <article class="card">
-                        <div class="card__user">
-                            <img class="card__avatar" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80" alt="Photo of Ananya D." width="40" height="40" loading="lazy">
-                            <div>
-                                <p class="card__action"><strong>Ananya D.</strong> added 4 photos</p>
-                                <time class="card__time">2 minutes ago</time>
-                            </div>
-                        </div>
-
-                        <div class="biz">
-                            <a class="biz__title" href="#">FabIndus Handloom &amp; Heritage Crafts</a>
-                            <div class="biz__rating">
-                                <div class="stars stars--5" role="img" aria-label="5 star rating">
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                </div>
-                                <span class="biz__count">310</span>
-                            </div>
-                            <div class="biz__meta">
-                                <span aria-label="Price">₹₹₹</span>
-                                <span>•</span>
-                                <span>Handcrafted Apparel, Silk Sarees, Home Décor</span>
-                            </div>
-                        </div>
-
-                        <div class="photos">
-                            <div class="photos__tile">
-                                <a href="#" class="photos__link">
-                                    <img class="photos__img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80" alt="Handloom collection at FabIndus" loading="lazy">
-                                </a>
-                                <div class="photos__footer">
-                                    <button class="btn-react" type="button" aria-label="Like photo" aria-pressed="false">
-                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.35 9.13A3 3 0 0 0 20 8h-3V4.28A3.28 3.28 0 0 0 13.72 1a2 2 0 0 0-1.9 1.37L9.28 10H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h13.25c.21 0 5.11-.08 6.7-7.12l1-4.21a3 3 0 0 0-.6-2.54ZM3 12h6v9H3v-9Zm18-.77-1 4.2C18.78 20.85 15.38 21 15.25 21H11v-9.84L13.72 3c.707 0 1.28.573 1.28 1.28V9a1 1 0 0 0 1 1h4a1 1 0 0 1 .78.38 1 1 0 0 1 .22.85Z"/></svg>
-                                        <span class="btn-react__count">4</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="photos__tile">
-                                <a href="#" class="photos__link">
-                                    <img class="photos__img" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80" alt="Boutique decor display at FabIndus" loading="lazy">
-                                </a>
-                                <div class="photos__footer">
-                                    <button class="btn-react" type="button" aria-label="Like photo" aria-pressed="false">
-                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.35 9.13A3 3 0 0 0 20 8h-3V4.28A3.28 3.28 0 0 0 13.72 1a2 2 0 0 0-1.9 1.37L9.28 10H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h13.25c.21 0 5.11-.08 6.7-7.12l1-4.21a3 3 0 0 0-.6-2.54ZM3 12h6v9H3v-9Zm18-.77-1 4.2C18.78 20.85 15.38 21 15.25 21H11v-9.84L13.72 3c.707 0 1.28.573 1.28 1.28V9a1 1 0 0 0 1 1h4a1 1 0 0 1 .78.38 1 1 0 0 1 .22.85Z"/></svg>
-                                        <span class="btn-react__count">2</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card__footer">
-                            <button class="btn-link" type="button" data-show-photos="FabIndus Handloom &amp; Crafts" data-count="4">Show all 4 photos</button>
-                        </div>
-                    </article>
-
-                    <!-- Card 4: Review (The Roastery Coffee House) -->
-                    <article class="card">
-                        <div class="card__user">
-                            <img class="card__avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Photo of Vikram S." width="40" height="40" loading="lazy">
-                            <div>
-                                <p class="card__action"><strong>Vikram S.</strong> wrote a review</p>
-                                <time class="card__time">5 minutes ago</time>
-                            </div>
-                        </div>
-
-                        <a href="#" class="review__hero">
-                            <img class="review__hero-img" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" alt="Coffee preparation at The Roastery Coffee House" loading="lazy">
-                        </a>
-
-                        <div class="review__body">
-                            <a href="#" class="biz__title">The Roastery Coffee House &amp; Bakery</a>
-                            <div class="biz__rating">
-                                <div class="stars stars--5 stars--sm" role="img" aria-label="5 star rating">
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="review__text is-clamped" id="review-text-2">
-                                    <p><strong>Single-Origin Brews:</strong> Their pour-over coffee using Chikmagalur washed beans is easily among the smoothest in the city. Subtle floral notes with zero harsh acidity.</p>
-                                    <p><strong>Bakes &amp; Breakfast:</strong> Warm almond croissants and sourdough toast served fresh from the morning oven. The shakshuka was well spiced and accompanied by toasted baguette.</p>
-                                    <p><strong>Ambiance:</strong> Beautiful green courtyard seating with fast Wi-Fi and ample natural shade. A serene refuge for deep reading or casual professional catchups.</p>
-                                    <p><strong>Verdict:</strong> 5 stars all the way. Efficient service, attentive baristas, and consistently top-tier coffee craftsmanship.</p>
-                                </div>
-                                <button class="btn-link" type="button" aria-expanded="false" aria-controls="review-text-2" data-toggle-review>Read more</button>
-                            </div>
-                        </div>
-
-                        <div class="card__footer card__footer--actions">
-                            <button class="btn-react" type="button" aria-label="Helpful" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="M7.489 8.323a.75.75 0 0 1-.74-.877 5.052 5.052 0 0 1 3.93-4.03.75.75 0 0 1 .286 1.474A3.52 3.52 0 0 0 8.227 7.7a.75.75 0 0 1-.738.623Z"/><path d="M16.993 14.94a7.898 7.898 0 0 0 .032-12.225 7.952 7.952 0 0 0-6.606-1.648A7.902 7.902 0 0 0 7.006 14.94a1.148 1.148 0 0 1 .428.891v1.384a.731.731 0 0 0 0 1.434v.315a2.653 2.653 0 0 0 2.373 2.63 2.414 2.414 0 0 0 4.386 0 2.653 2.653 0 0 0 2.374-2.63v-.315a.731.731 0 0 0 0-1.434V15.83a1.145 1.145 0 0 1 .426-.89Zm-11.3-7.269a6.352 6.352 0 0 1 6.29-5.255 6.399 6.399 0 0 1 4.061 11.363 2.65 2.65 0 0 0-.746.987H8.702a2.655 2.655 0 0 0-.747-.988A6.376 6.376 0 0 1 5.694 7.67Zm3.24 8.595h6.133v.916H8.934v-.916Zm4.975 3.857h-3.816a1.16 1.16 0 0 1-1.158-1.159v-.282h6.132v.282a1.16 1.16 0 0 1-1.158 1.159Z"/></svg>
-                                <span class="btn-react__count">9</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Thanks" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="M22.442 10.185a2.366 2.366 0 0 0-3.07-.611l-.464.206.943-3.98a2.294 2.294 0 0 0-2.597-2.853A2.295 2.295 0 0 0 15.19.916a2.354 2.354 0 0 0-2.394 1.575 2.317 2.317 0 0 0-1.113-.415A2.358 2.358 0 0 0 9.228 3.85l-.737 2.76h-.014a2.296 2.296 0 0 0-1.999 2.097 2.132 2.132 0 0 0-.597-.006 2.296 2.296 0 0 0-1.908 2.94l1.195 3.968-.654-.233a2.425 2.425 0 0 0-2.992.73 2.294 2.294 0 0 0 .645 3.184s1.686 1.099 3.53 2.276a9.702 9.702 0 0 0 5.23 1.53 5.65 5.65 0 0 0 5.657-5.88 26.192 26.192 0 0 0 5.4-3.896 2.314 2.314 0 0 0 .458-3.135Zm-8.256 9.845a4.157 4.157 0 0 1-3.258 1.565 8.205 8.205 0 0 1-4.424-1.293 555.815 555.815 0 0 1-3.512-2.265.79.79 0 0 1-.231-1.085c.216-.31.416-.424 1.276-.154l2.025.72a.749.749 0 0 0 .97-.922L5.41 11.207a.796.796 0 0 1 .668-1.019.857.857 0 0 1 .875.631l.777 2.584a.75.75 0 1 0 1.437-.433l-.775-2.574-.004-.013-.382-1.266a.795.795 0 0 1 .668-1.019.861.861 0 0 1 .877.64l1.42 4.71a.75.75 0 1 0 1.436-.433l-.859-2.85a.795.795 0 0 1 .668-1.018.868.868 0 0 1 .889.675 63.727 63.727 0 0 1 1.894 6.731 4.106 4.106 0 0 1-.812 3.477Zm6.773-7.805a27.143 27.143 0 0 1-4.625 3.443 63.534 63.534 0 0 0-1.805-6.315 2.357 2.357 0 0 0-2.51-1.694c-.4.052-.779.208-1.1.45a2.438 2.438 0 0 0-.966-1.16l.724-2.713a.864.864 0 0 1 .857-.668.8.8 0 0 1 .727.84l-.335 1.215a.75.75 0 0 0 1.444.409l.313-1.079c.022-.081.04-.163.052-.247l.449-1.63a.86.86 0 0 1 .857-.668.796.796 0 0 1 .702.991l-.982 3.552a.75.75 0 0 0 1.444.403l.64-2.27a.857.857 0 0 1 .857-.669.795.795 0 0 1 .694 1.019l-1.211 5.11-.443.197a.75.75 0 0 0 .608 1.37l2.668-1.184a.942.942 0 0 1 1.202.129.878.878 0 0 1-.261 1.169Z"/></svg>
-                                <span class="btn-react__count">4</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Love this" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="m22.405 15.316-1.76-.725a5.182 5.182 0 0 1-.791-.423 10.626 10.626 0 0 0 2.481-6.403c0-3.48-2.366-6.006-5.627-6.006-2.242 0-3.976 1.634-4.856 2.677-.879-1.043-2.613-2.677-4.856-2.677-3.26 0-5.627 2.526-5.627 6.006 0 7.212 9.66 12.689 10.071 12.918a.748.748 0 0 0 .366.095 11.195 11.195 0 0 0 2.575-1.513c.229.317.421.658.574 1.017l.725 1.76a.75.75 0 0 0 1.386 0l.725-1.76a5.286 5.286 0 0 1 2.854-2.854l1.76-.725a.75.75 0 0 0 0-1.387ZM2.869 7.766c0-2.654 1.697-4.507 4.127-4.507 2.395 0 4.205 2.796 4.223 2.825a.752.752 0 0 0 .633.347h.001a.75.75 0 0 0 .633-.349c.018-.028 1.814-2.823 4.222-2.823 2.43 0 4.127 1.853 4.127 4.506a9.12 9.12 0 0 1-2.116 5.42 5.223 5.223 0 0 1-.928-1.448l-.725-1.76a.749.749 0 0 0-1.386 0l-.726 1.76a5.283 5.283 0 0 1-2.854 2.854l-1.76.725a.75.75 0 0 0 0 1.387l1.76.725c.441.19.854.442 1.226.746-.652.452-1.188.788-1.517.985-1.716-1.047-8.94-5.786-8.94-11.394Zm17.205 8.276a6.794 6.794 0 0 0-3.67 3.669l-.031.076-.032-.076a6.791 6.791 0 0 0-3.67-3.67l-.076-.031.076-.032a6.791 6.791 0 0 0 3.67-3.67l.032-.076.031.077a6.794 6.794 0 0 0 3.67 3.669l.077.032-.077.031Z"/></svg>
-                                <span class="btn-react__count">11</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Wow" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/><ellipse cx="12" cy="15.5" rx="2" ry="2.5"/></svg>
-                                <span class="btn-react__count">3</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Card 5: Photo Upload (Aura Botanical Wellness & Spa) -->
-                    <article class="card">
-                        <div class="card__user">
-                            <img class="card__avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="Photo of Sneha R." width="40" height="40" loading="lazy">
-                            <div>
-                                <p class="card__action"><strong>Sneha R.</strong> added 6 photos</p>
-                                <time class="card__time">8 minutes ago</time>
-                            </div>
-                        </div>
-
-                        <div class="biz">
-                            <a class="biz__title" href="#">Aura Botanical Wellness &amp; Day Spa</a>
-                            <div class="biz__rating">
-                                <div class="stars stars--5" role="img" aria-label="5 star rating">
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                </div>
-                                <span class="biz__count">195</span>
-                            </div>
-                            <div class="biz__meta">
-                                <span aria-label="Price">₹₹₹</span>
-                                <span>•</span>
-                                <span>Ayurvedic Therapies, Organic Skincare, Day Spa</span>
-                            </div>
-                        </div>
-
-                        <div class="photos">
-                            <div class="photos__tile">
-                                <a href="#" class="photos__link">
-                                    <img class="photos__img" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Treatment room at Aura Botanical" loading="lazy">
-                                </a>
-                                <div class="photos__footer">
-                                    <button class="btn-react" type="button" aria-label="Like photo" aria-pressed="false">
-                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.35 9.13A3 3 0 0 0 20 8h-3V4.28A3.28 3.28 0 0 0 13.72 1a2 2 0 0 0-1.9 1.37L9.28 10H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h13.25c.21 0 5.11-.08 6.7-7.12l1-4.21a3 3 0 0 0-.6-2.54ZM3 12h6v9H3v-9Zm18-.77-1 4.2C18.78 20.85 15.38 21 15.25 21H11v-9.84L13.72 3c.707 0 1.28.573 1.28 1.28V9a1 1 0 0 0 1 1h4a1 1 0 0 1 .78.38 1 1 0 0 1 .22.85Z"/></svg>
-                                        <span class="btn-react__count">6</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="photos__tile">
-                                <a href="#" class="photos__link">
-                                    <img class="photos__img" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80" alt="Relaxation lounge at Aura Botanical" loading="lazy">
-                                </a>
-                                <div class="photos__footer">
-                                    <button class="btn-react" type="button" aria-label="Like photo" aria-pressed="false">
-                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.35 9.13A3 3 0 0 0 20 8h-3V4.28A3.28 3.28 0 0 0 13.72 1a2 2 0 0 0-1.9 1.37L9.28 10H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h13.25c.21 0 5.11-.08 6.7-7.12l1-4.21a3 3 0 0 0-.6-2.54ZM3 12h6v9H3v-9Zm18-.77-1 4.2C18.78 20.85 15.38 21 15.25 21H11v-9.84L13.72 3c.707 0 1.28.573 1.28 1.28V9a1 1 0 0 0 1 1h4a1 1 0 0 1 .78.38 1 1 0 0 1 .22.85Z"/></svg>
-                                        <span class="btn-react__count">3</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card__footer">
-                            <button class="btn-link" type="button" data-show-photos="Aura Botanical Wellness" data-count="6">Show all 6 photos</button>
-                        </div>
-                    </article>
-
-                    <!-- Card 6: Review (Apex Orthodontics & Dental Care) -->
-                    <article class="card">
-                        <div class="card__user">
-                            <img class="card__avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Photo of Dr. Arjun V." width="40" height="40" loading="lazy">
-                            <div>
-                                <p class="card__action"><strong>Dr. Arjun V.</strong> wrote a review</p>
-                                <time class="card__time">12 minutes ago</time>
-                            </div>
-                        </div>
-
-                        <a href="#" class="review__hero">
-                            <img class="review__hero-img" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Clinic at Apex Orthodontics" loading="lazy">
-                        </a>
-
-                        <div class="review__body">
-                            <a href="#" class="biz__title">Apex Orthodontics &amp; Dental Care</a>
-                            <div class="biz__rating">
-                                <div class="stars stars--5 stars--sm" role="img" aria-label="5 star rating">
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="review__text is-clamped" id="review-text-3">
-                                    <p><strong>Clinical Precision:</strong> Visited for routine scaling and a digital 3D aligner consultation. Dr. Rajesh provided an exceptionally thorough breakdown of treatment options.</p>
-                                    <p><strong>Hygiene &amp; Technology:</strong> Pristine operatory rooms, sterilized instruments opened in front of the patient, and cutting-edge low-radiation digital imaging.</p>
-                                    <p><strong>Cost &amp; Transparency:</strong> Honest pricing discussed upfront with zero hidden add-ons. The front desk team handled insurance documentation seamlessly.</p>
-                                    <p><strong>Recommendation:</strong> Outstanding clinical care in a comfortable, calm environment. Worth every rupee.</p>
-                                </div>
-                                <button class="btn-link" type="button" aria-expanded="false" aria-controls="review-text-3" data-toggle-review>Read more</button>
-                            </div>
-                        </div>
-
-                        <div class="card__footer card__footer--actions">
-                            <button class="btn-react" type="button" aria-label="Helpful" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="M7.489 8.323a.75.75 0 0 1-.74-.877 5.052 5.052 0 0 1 3.93-4.03.75.75 0 0 1 .286 1.474A3.52 3.52 0 0 0 8.227 7.7a.75.75 0 0 1-.738.623Z"/><path d="M16.993 14.94a7.898 7.898 0 0 0 .032-12.225 7.952 7.952 0 0 0-6.606-1.648A7.902 7.902 0 0 0 7.006 14.94a1.148 1.148 0 0 1 .428.891v1.384a.731.731 0 0 0 0 1.434v.315a2.653 2.653 0 0 0 2.373 2.63 2.414 2.414 0 0 0 4.386 0 2.653 2.653 0 0 0 2.374-2.63v-.315a.731.731 0 0 0 0-1.434V15.83a1.145 1.145 0 0 1 .426-.89Zm-11.3-7.269a6.352 6.352 0 0 1 6.29-5.255 6.399 6.399 0 0 1 4.061 11.363 2.65 2.65 0 0 0-.746.987H8.702a2.655 2.655 0 0 0-.747-.988A6.376 6.376 0 0 1 5.694 7.67Zm3.24 8.595h6.133v.916H8.934v-.916Zm4.975 3.857h-3.816a1.16 1.16 0 0 1-1.158-1.159v-.282h6.132v.282a1.16 1.16 0 0 1-1.158 1.159Z"/></svg>
-                                <span class="btn-react__count">15</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Thanks" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="M22.442 10.185a2.366 2.366 0 0 0-3.07-.611l-.464.206.943-3.98a2.294 2.294 0 0 0-2.597-2.853A2.295 2.295 0 0 0 15.19.916a2.354 2.354 0 0 0-2.394 1.575 2.317 2.317 0 0 0-1.113-.415A2.358 2.358 0 0 0 9.228 3.85l-.737 2.76h-.014a2.296 2.296 0 0 0-1.999 2.097 2.132 2.132 0 0 0-.597-.006 2.296 2.296 0 0 0-1.908 2.94l1.195 3.968-.654-.233a2.425 2.425 0 0 0-2.992.73 2.294 2.294 0 0 0 .645 3.184s1.686 1.099 3.53 2.276a9.702 9.702 0 0 0 5.23 1.53 5.65 5.65 0 0 0 5.657-5.88 26.192 26.192 0 0 0 5.4-3.896 2.314 2.314 0 0 0 .458-3.135Zm-8.256 9.845a4.157 4.157 0 0 1-3.258 1.565 8.205 8.205 0 0 1-4.424-1.293 555.815 555.815 0 0 1-3.512-2.265.79.79 0 0 1-.231-1.085c.216-.31.416-.424 1.276-.154l2.025.72a.749.749 0 0 0 .97-.922L5.41 11.207a.796.796 0 0 1 .668-1.019.857.857 0 0 1 .875.631l.777 2.584a.75.75 0 1 0 1.437-.433l-.775-2.574-.004-.013-.382-1.266a.795.795 0 0 1 .668-1.019.861.861 0 0 1 .877.64l1.42 4.71a.75.75 0 1 0 1.436-.433l-.859-2.85a.795.795 0 0 1 .668-1.018.868.868 0 0 1 .889.675 63.727 63.727 0 0 1 1.894 6.731 4.106 4.106 0 0 1-.812 3.477Zm6.773-7.805a27.143 27.143 0 0 1-4.625 3.443 63.534 63.534 0 0 0-1.805-6.315 2.357 2.357 0 0 0-2.51-1.694c-.4.052-.779.208-1.1.45a2.438 2.438 0 0 0-.966-1.16l.724-2.713a.864.864 0 0 1 .857-.668.8.8 0 0 1 .727.84l-.335 1.215a.75.75 0 0 0 1.444.409l.313-1.079c.022-.081.04-.163.052-.247l.449-1.63a.86.86 0 0 1 .857-.668.796.796 0 0 1 .702.991l-.982 3.552a.75.75 0 0 0 1.444.403l.64-2.27a.857.857 0 0 1 .857-.669.795.795 0 0 1 .694 1.019l-1.211 5.11-.443.197a.75.75 0 0 0 .608 1.37l2.668-1.184a.942.942 0 0 1 1.202.129.878.878 0 0 1-.261 1.169Z"/></svg>
-                                <span class="btn-react__count">8</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Love this" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="m22.405 15.316-1.76-.725a5.182 5.182 0 0 1-.791-.423 10.626 10.626 0 0 0 2.481-6.403c0-3.48-2.366-6.006-5.627-6.006-2.242 0-3.976 1.634-4.856 2.677-.879-1.043-2.613-2.677-4.856-2.677-3.26 0-5.627 2.526-5.627 6.006 0 7.212 9.66 12.689 10.071 12.918a.748.748 0 0 0 .366.095 11.195 11.195 0 0 0 2.575-1.513c.229.317.421.658.574 1.017l.725 1.76a.75.75 0 0 0 1.386 0l.725-1.76a5.286 5.286 0 0 1 2.854-2.854l1.76-.725a.75.75 0 0 0 0-1.387ZM2.869 7.766c0-2.654 1.697-4.507 4.127-4.507 2.395 0 4.205 2.796 4.223 2.825a.752.752 0 0 0 .633.347h.001a.75.75 0 0 0 .633-.349c.018-.028 1.814-2.823 4.222-2.823 2.43 0 4.127 1.853 4.127 4.506a9.12 9.12 0 0 1-2.116 5.42 5.223 5.223 0 0 1-.928-1.448l-.725-1.76a.749.749 0 0 0-1.386 0l-.726 1.76a5.283 5.283 0 0 1-2.854 2.854l-1.76.725a.75.75 0 0 0 0 1.387l1.76.725c.441.19.854.442 1.226.746-.652.452-1.188.788-1.517.985-1.716-1.047-8.94-5.786-8.94-11.394Zm17.205 8.276a6.794 6.794 0 0 0-3.67 3.669l-.031.076-.032-.076a6.791 6.791 0 0 0-3.67-3.67l-.076-.031.076-.032a6.791 6.791 0 0 0 3.67-3.67l.032-.076.031.077a6.794 6.794 0 0 0 3.67 3.669l.077.032-.077.031Z"/></svg>
-                                <span class="btn-react__count">6</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Wow" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/><ellipse cx="12" cy="15.5" rx="2" ry="2.5"/></svg>
-                                <span class="btn-react__count">1</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Card 7: Photo Upload (Gearhead Performance Detailing) -->
-                    <article class="card">
-                        <div class="card__user">
-                            <img class="card__avatar" src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=120&q=80" alt="Photo of Kabir T." width="40" height="40" loading="lazy">
-                            <div>
-                                <p class="card__action"><strong>Kabir T.</strong> added 5 photos</p>
-                                <time class="card__time">18 minutes ago</time>
-                            </div>
-                        </div>
-
-                        <div class="biz">
-                            <a class="biz__title" href="#">Gearhead Performance Studio</a>
-                            <div class="biz__rating">
-                                <div class="stars stars--4" role="img" aria-label="4 star rating">
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item">★</span>
-                                </div>
-                                <span class="biz__count">164</span>
-                            </div>
-                            <div class="biz__meta">
-                                <span aria-label="Price">₹₹</span>
-                                <span>•</span>
-                                <span>Ceramic Coating, Multi-Brand Auto Care, Detailing</span>
-                            </div>
-                        </div>
-
-                        <div class="photos">
-                            <div class="photos__tile">
-                                <a href="#" class="photos__link">
-                                    <img class="photos__img" src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80" alt="Ceramic detailing at Gearhead Performance" loading="lazy">
-                                </a>
-                                <div class="photos__footer">
-                                    <button class="btn-react" type="button" aria-label="Like photo" aria-pressed="false">
-                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.35 9.13A3 3 0 0 0 20 8h-3V4.28A3.28 3.28 0 0 0 13.72 1a2 2 0 0 0-1.9 1.37L9.28 10H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h13.25c.21 0 5.11-.08 6.7-7.12l1-4.21a3 3 0 0 0-.6-2.54ZM3 12h6v9H3v-9Zm18-.77-1 4.2C18.78 20.85 15.38 21 15.25 21H11v-9.84L13.72 3c.707 0 1.28.573 1.28 1.28V9a1 1 0 0 0 1 1h4a1 1 0 0 1 .78.38 1 1 0 0 1 .22.85Z"/></svg>
-                                        <span class="btn-react__count">5</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="photos__tile">
-                                <a href="#" class="photos__link">
-                                    <img class="photos__img" src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=600&q=80" alt="Workshop bay at Gearhead Performance" loading="lazy">
-                                </a>
-                                <div class="photos__footer">
-                                    <button class="btn-react" type="button" aria-label="Like photo" aria-pressed="false">
-                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.35 9.13A3 3 0 0 0 20 8h-3V4.28A3.28 3.28 0 0 0 13.72 1a2 2 0 0 0-1.9 1.37L9.28 10H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h13.25c.21 0 5.11-.08 6.7-7.12l1-4.21a3 3 0 0 0-.6-2.54ZM3 12h6v9H3v-9Zm18-.77-1 4.2C18.78 20.85 15.38 21 15.25 21H11v-9.84L13.72 3c.707 0 1.28.573 1.28 1.28V9a1 1 0 0 0 1 1h4a1 1 0 0 1 .78.38 1 1 0 0 1 .22.85Z"/></svg>
-                                        <span class="btn-react__count">2</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card__footer">
-                            <button class="btn-link" type="button" data-show-photos="Gearhead Performance" data-count="5">Show all 5 photos</button>
-                        </div>
-                    </article>
-
-                    <!-- Card 8: Review (Coastal Curry Leaf Coastal Diner) -->
-                    <article class="card">
-                        <div class="card__user">
-                            <img class="card__avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80" alt="Photo of Meera N." width="40" height="40" loading="lazy">
-                            <div>
-                                <p class="card__action"><strong>Meera N.</strong> wrote a review</p>
-                                <time class="card__time">24 minutes ago</time>
-                            </div>
-                        </div>
-
-                        <a href="#" class="review__hero">
-                            <img class="review__hero-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Dining experience at Coastal Curry Leaf Diner" loading="lazy">
-                        </a>
-
-                        <div class="review__body">
-                            <a href="#" class="biz__title">Coastal Curry Leaf Diner</a>
-                            <div class="biz__rating">
-                                <div class="stars stars--4 stars--sm" role="img" aria-label="4 star rating">
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item">★</span>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="review__text is-clamped" id="review-text-4">
-                                    <p><strong>Authentic Coastal Flavors:</strong> Visited on a Friday evening. The Kundapura ghee roast and tender coconut payasam were deeply flavorful and fragrant.</p>
-                                    <p><strong>Appams &amp; Curries:</strong> Steaming soft-centered appams paired with an aromatic vegetable stew and Mangalore-style fish curry. Generous portion sizes and authentic spice profiles.</p>
-                                    <p><strong>Beverages:</strong> Sol kadhi was perfectly balanced, tangy, and refreshing after a rich dinner.</p>
-                                    <p><strong>Service:</strong> Despite a full dining hall, food arrived within 15 minutes. Courteous staff and clean dining tables throughout.</p>
-                                </div>
-                                <button class="btn-link" type="button" aria-expanded="false" aria-controls="review-text-4" data-toggle-review>Read more</button>
-                            </div>
-                        </div>
-
-                        <div class="card__footer card__footer--actions">
-                            <button class="btn-react" type="button" aria-label="Helpful" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="M7.489 8.323a.75.75 0 0 1-.74-.877 5.052 5.052 0 0 1 3.93-4.03.75.75 0 0 1 .286 1.474A3.52 3.52 0 0 0 8.227 7.7a.75.75 0 0 1-.738.623Z"/><path d="M16.993 14.94a7.898 7.898 0 0 0 .032-12.225 7.952 7.952 0 0 0-6.606-1.648A7.902 7.902 0 0 0 7.006 14.94a1.148 1.148 0 0 1 .428.891v1.384a.731.731 0 0 0 0 1.434v.315a2.653 2.653 0 0 0 2.373 2.63 2.414 2.414 0 0 0 4.386 0 2.653 2.653 0 0 0 2.374-2.63v-.315a.731.731 0 0 0 0-1.434V15.83a1.145 1.145 0 0 1 .426-.89Zm-11.3-7.269a6.352 6.352 0 0 1 6.29-5.255 6.399 6.399 0 0 1 4.061 11.363 2.65 2.65 0 0 0-.746.987H8.702a2.655 2.655 0 0 0-.747-.988A6.376 6.376 0 0 1 5.694 7.67Zm3.24 8.595h6.133v.916H8.934v-.916Zm4.975 3.857h-3.816a1.16 1.16 0 0 1-1.158-1.159v-.282h6.132v.282a1.16 1.16 0 0 1-1.158 1.159Z"/></svg>
-                                <span class="btn-react__count">7</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Thanks" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="M22.442 10.185a2.366 2.366 0 0 0-3.07-.611l-.464.206.943-3.98a2.294 2.294 0 0 0-2.597-2.853A2.295 2.295 0 0 0 15.19.916a2.354 2.354 0 0 0-2.394 1.575 2.317 2.317 0 0 0-1.113-.415A2.358 2.358 0 0 0 9.228 3.85l-.737 2.76h-.014a2.296 2.296 0 0 0-1.999 2.097 2.132 2.132 0 0 0-.597-.006 2.296 2.296 0 0 0-1.908 2.94l1.195 3.968-.654-.233a2.425 2.425 0 0 0-2.992.73 2.294 2.294 0 0 0 .645 3.184s1.686 1.099 3.53 2.276a9.702 9.702 0 0 0 5.23 1.53 5.65 5.65 0 0 0 5.657-5.88 26.192 26.192 0 0 0 5.4-3.896 2.314 2.314 0 0 0 .458-3.135Zm-8.256 9.845a4.157 4.157 0 0 1-3.258 1.565 8.205 8.205 0 0 1-4.424-1.293 555.815 555.815 0 0 1-3.512-2.265.79.79 0 0 1-.231-1.085c.216-.31.416-.424 1.276-.154l2.025.72a.749.749 0 0 0 .97-.922L5.41 11.207a.796.796 0 0 1 .668-1.019.857.857 0 0 1 .875.631l.777 2.584a.75.75 0 1 0 1.437-.433l-.775-2.574-.004-.013-.382-1.266a.795.795 0 0 1 .668-1.019.861.861 0 0 1 .877.64l1.42 4.71a.75.75 0 1 0 1.436-.433l-.859-2.85a.795.795 0 0 1 .668-1.018.868.868 0 0 1 .889.675 63.727 63.727 0 0 1 1.894 6.731 4.106 4.106 0 0 1-.812 3.477Zm6.773-7.805a27.143 27.143 0 0 1-4.625 3.443 63.534 63.534 0 0 0-1.805-6.315 2.357 2.357 0 0 0-2.51-1.694c-.4.052-.779.208-1.1.45a2.438 2.438 0 0 0-.966-1.16l.724-2.713a.864.864 0 0 1 .857-.668.8.8 0 0 1 .727.84l-.335 1.215a.75.75 0 0 0 1.444.409l.313-1.079c.022-.081.04-.163.052-.247l.449-1.63a.86.86 0 0 1 .857-.668.796.796 0 0 1 .702.991l-.982 3.552a.75.75 0 0 0 1.444.403l.64-2.27a.857.857 0 0 1 .857-.669.795.795 0 0 1 .694 1.019l-1.211 5.11-.443.197a.75.75 0 0 0 .608 1.37l2.668-1.184a.942.942 0 0 1 1.202.129.878.878 0 0 1-.261 1.169Z"/></svg>
-                                <span class="btn-react__count">3</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Love this" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><path d="m22.405 15.316-1.76-.725a5.182 5.182 0 0 1-.791-.423 10.626 10.626 0 0 0 2.481-6.403c0-3.48-2.366-6.006-5.627-6.006-2.242 0-3.976 1.634-4.856 2.677-.879-1.043-2.613-2.677-4.856-2.677-3.26 0-5.627 2.526-5.627 6.006 0 7.212 9.66 12.689 10.071 12.918a.748.748 0 0 0 .366.095 11.195 11.195 0 0 0 2.575-1.513c.229.317.421.658.574 1.017l.725 1.76a.75.75 0 0 0 1.386 0l.725-1.76a5.286 5.286 0 0 1 2.854-2.854l1.76-.725a.75.75 0 0 0 0-1.387ZM2.869 7.766c0-2.654 1.697-4.507 4.127-4.507 2.395 0 4.205 2.796 4.223 2.825a.752.752 0 0 0 .633.347h.001a.75.75 0 0 0 .633-.349c.018-.028 1.814-2.823 4.222-2.823 2.43 0 4.127 1.853 4.127 4.506a9.12 9.12 0 0 1-2.116 5.42 5.223 5.223 0 0 1-.928-1.448l-.725-1.76a.749.749 0 0 0-1.386 0l-.726 1.76a5.283 5.283 0 0 1-2.854 2.854l-1.76.725a.75.75 0 0 0 0 1.387l1.76.725c.441.19.854.442 1.226.746-.652.452-1.188.788-1.517.985-1.716-1.047-8.94-5.786-8.94-11.394Zm17.205 8.276a6.794 6.794 0 0 0-3.67 3.669l-.031.076-.032-.076a6.791 6.791 0 0 0-3.67-3.67l-.076-.031.076-.032a6.791 6.791 0 0 0 3.67-3.67l.032-.076.031.077a6.794 6.794 0 0 0 3.67 3.669l.077.032-.077.031Z"/></svg>
-                                <span class="btn-react__count">5</span>
-                            </button>
-                            <button class="btn-react" type="button" aria-label="Wow" aria-pressed="false">
-                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/><ellipse cx="12" cy="15.5" rx="2" ry="2.5"/></svg>
-                                <span class="btn-react__count">2</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Card 9: Photo Upload Minimal (Sunset Woodcraft & Interior Design) -->
-                    <article class="card">
-                        <div class="card__user">
-                            <img class="card__avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=120&q=80" alt="Photo of Deepak K." width="40" height="40" loading="lazy">
-                            <div>
-                                <p class="card__action"><strong>Deepak K.</strong> added 8 photos</p>
-                                <time class="card__time">30 minutes ago</time>
-                            </div>
-                        </div>
-
-                        <div class="biz">
-                            <a class="biz__title" href="#">Sunset Woodcraft &amp; Interior Design</a>
-                            <div class="biz__rating">
-                                <div class="stars stars--4" role="img" aria-label="4 star rating">
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item is-filled">★</span>
-                                    <span class="stars__item">★</span>
-                                </div>
-                                <span class="biz__count">98</span>
-                            </div>
-                            <div class="biz__meta">
-                                <span aria-label="Price">₹₹₹</span>
-                                <span>•</span>
-                                <span>Custom Solid Wood Furniture, Modular Interiors</span>
-                            </div>
-                        </div>
-
-                        <div class="card__footer">
-                            <button class="btn-link" type="button" data-show-photos="Sunset Woodcraft &amp; Interior Design" data-count="8">Show all 8 photos</button>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="site-footer__inner">
-            <div class="site-footer__top">
-                <a href="#" class="logo" aria-label="Quick Discount Home">
-                    <span class="logo__badge" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>
-                    </span>
-                    <span>QUICK <span class="logo__accent">DISCOUNT</span></span>
-                </a>
-
-                <nav class="site-footer__nav" aria-label="Footer Navigation">
-                    <a href="#">About Quick Discount</a>
-                    <a href="#">Quick for Business</a>
-                    <a href="#">Write a Review</a>
-                    <a href="#">Customer Support</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                </nav>
-            </div>
-
-            <div class="site-footer__bottom">
-                <p>&copy; 2026 Quick Discount. Local Business Directory &amp; Deals Marketplace. All rights reserved.</p>
-                <p>Curated for authentic neighborhood establishments and verified community savings.</p>
-            </div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- Interactive Carousel & Reaction JavaScript -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            /* =========================================
-               Hero Carousel Functionality
-               ========================================= */
-            var slidesData = [
-                {
-                    heading: "Discover Great Places. Enjoy Better Deals.",
-                    ctaText: "Explore Local Deals",
-                    ctaUrl: "#recentActivity",
-                    bizName: "Royal Spice Heritage Bistro",
-                    bizUrl: "#",
-                    authorName: "Aditya R.",
-                    authorUrl: "#"
-                },
-                {
-                    heading: "Your Neighbourhood Has More to Offer.",
-                    ctaText: "Explore Local Businesses",
-                    ctaUrl: "#recentActivity",
-                    bizName: "Mysore Heritage Weaves & Silks",
-                    bizUrl: "#",
-                    authorName: "Pooja N.",
-                    authorUrl: "#"
-                },
-                {
-                    heading: "Quality Services. Unbeatable Savings.",
-                    ctaText: "Find Local Services",
-                    ctaUrl: "#recentActivity",
-                    bizName: "Apex Precision Auto Detailing",
-                    bizUrl: "#",
-                    authorName: "Siddharth K.",
-                    authorUrl: "#"
-                }
-            ];
+    <section class="activity" id="recentActivity" aria-labelledby="activityTitle">
+      <div class="activity__inner">
+        <h2 class="activity__title" id="activityTitle">Recent activity</h2>
+        <div class="activity__grid" id="activityGrid"></div>
+      </div>
+    </section>
+  </main>
 
-            var SLIDE_DURATION = 5000;
-            var currentIndex = 0;
-            var isPaused = false;
-            var slideTimeout = null;
-            var slideStartTime = 0;
-            var remainingTime = SLIDE_DURATION;
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <a href="#" class="footer__brand" id="footerBrandTop">Business Directory</a>
+        <nav class="footer__nav" aria-label="Footer links">
+          <a href="#about">About</a>
+          <a href="#write-review">Write a Review</a>
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#terms">Terms of Service</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Business Directory. Local Business Discovery &amp; Deals Marketplace. All rights reserved.</p>
+        <p>Trusted neighborhood businesses and community reviews.</p>
+      </div>
+    </div>
+  </footer>
 
-            var carouselEl = document.getElementById('heroCarousel');
-            var slideEls = document.querySelectorAll('.carousel__slide');
-            var indicatorEls = document.querySelectorAll('.carousel__dot');
-            var pauseBtn = document.getElementById('carouselPauseBtn');
+  <script>
+    (function () {
+      var slides = [
+        {
+          title: 'Discover Great Places. Enjoy Better Deals.',
+          cta: 'Explore Local Deals',
+          biz: 'Royal Spice Heritage Bistro',
+          author: 'Aditya R.',
+          image: './public/images/hero/dining.jpg',
+          fallback: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80',
+          position: 'center'
+        },
+        {
+          title: 'Your Neighbourhood Has More to Offer.',
+          cta: 'Explore Local Businesses',
+          biz: 'Mysore Heritage Weaves & Silks',
+          author: 'Pooja N.',
+          image: './public/images/hero/boutique-retail.jpg',
+          fallback: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80',
+          position: 'center'
+        },
+        {
+          title: 'Quality Services. Unbeatable Savings.',
+          cta: 'Find Local Services',
+          biz: 'Apex Precision Auto Detailing',
+          author: 'Siddharth K.',
+          image: './public/images/hero/automotive.jpg',
+          fallback: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=1600&q=80',
+          position: 'center 68%'
+        }
+      ];
 
-            var headingEl = document.getElementById('carouselHeading');
-            var ctaEl = document.getElementById('carouselCta');
-            var ctaTextEl = document.getElementById('carouselCtaText');
-            var bizLinkEl = document.getElementById('carouselBizLink');
-            var authorLinkEl = document.getElementById('carouselAuthorLink');
+      var slideBox = document.getElementById('heroSlides');
+      var dotBox = document.getElementById('heroDots');
+      slides.forEach(function (s, i) {
+        var d = document.createElement('div');
+        d.className = 'carousel__slide' + (i ? '' : ' is-active');
+        var img = document.createElement('img');
+        img.src = s.image;
+        img.alt = s.biz;
+        img.loading = 'eager';
+        img.decoding = 'async';
+        img.style.objectPosition = s.position || 'center';
+        img.onerror = function () {
+          if (img.src !== s.fallback) {
+            img.src = s.fallback;
+          }
+        };
+        d.appendChild(img);
+        slideBox.appendChild(d);
 
-            function scheduleNextSlide(delay) {
-                clearTimeout(slideTimeout);
-                if (isPaused) return;
-                slideStartTime = performance.now();
-                slideTimeout = setTimeout(function() {
-                    goToSlide(currentIndex + 1);
-                }, delay);
-            }
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'carousel__dot' + (i ? '' : ' is-active');
+        b.setAttribute('aria-label', 'Slide ' + (i + 1) + ': ' + s.title);
+        b.setAttribute('aria-current', i ? 'false' : 'true');
+        b.innerHTML = '<span class="carousel__dot-fill"></span>';
+        b.addEventListener('click', function () { go(i); });
+        dotBox.appendChild(b);
+      });
 
-            function goToSlide(index) {
-                currentIndex = (index + slidesData.length) % slidesData.length;
-                var data = slidesData[currentIndex];
+      var DUR = 5000, cur = 0, userPaused = false, hoverPaused = false, paused = false, timer = null, started = 0, remaining = DUR;
+      var hero = document.getElementById('heroCarousel');
+      var pauseBtn = document.getElementById('pauseBtn');
+      var slideEls = slideBox.children;
+      var dotEls = dotBox.children;
 
-                slideEls.forEach(function(slide, i) {
-                    slide.classList.toggle('is-active', i === currentIndex);
-                });
+      function schedule(ms) {
+        clearTimeout(timer);
+        if (paused) return;
+        started = performance.now();
+        timer = setTimeout(function () { go(cur + 1); }, ms);
+      }
 
-                indicatorEls.forEach(function(indicator, i) {
-                    var isActive = i === currentIndex;
-                    indicator.classList.remove('is-active');
-                    indicator.setAttribute('aria-pressed', String(isActive));
-                    if (isActive) {
-                        void indicator.offsetWidth;
-                        indicator.classList.add('is-active');
-                    }
-                });
+      function go(i) {
+        cur = (i + slides.length) % slides.length;
+        var s = slides[cur];
+        for (var k = 0; k < slideEls.length; k++) {
+          slideEls[k].classList.toggle('is-active', k === cur);
+          dotEls[k].classList.remove('is-active');
+          dotEls[k].setAttribute('aria-current', k === cur ? 'true' : 'false');
+        }
+        void dotEls[cur].offsetWidth;
+        dotEls[cur].classList.add('is-active');
+        document.getElementById('heroTitle').textContent = s.title;
+        document.getElementById('heroCtaText').textContent = s.cta;
+        document.getElementById('heroBiz').textContent = s.biz;
+        document.getElementById('heroAuthor').textContent = s.author;
+        remaining = DUR;
+        schedule(remaining);
+      }
 
-                headingEl.textContent = data.heading;
-                ctaTextEl.textContent = data.ctaText;
-                ctaEl.href = data.ctaUrl;
-                bizLinkEl.textContent = data.bizName;
-                bizLinkEl.href = data.bizUrl;
-                authorLinkEl.textContent = data.authorName;
-                authorLinkEl.href = data.authorUrl;
+      function syncPause() {
+        var p = userPaused || hoverPaused;
+        if (p === paused) return;
+        paused = p;
+        hero.classList.toggle('is-paused', p);
+        if (p) {
+          clearTimeout(timer);
+          remaining = Math.max(0, remaining - (performance.now() - started));
+        } else {
+          schedule(remaining);
+        }
+      }
 
-                remainingTime = SLIDE_DURATION;
-                scheduleNextSlide(remainingTime);
-            }
+      pauseBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        pauseBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+        syncPause();
+      });
+      document.getElementById('prevBtn').addEventListener('click', function () { go(cur - 1); });
+      document.getElementById('nextBtn').addEventListener('click', function () { go(cur + 1); });
+      document.getElementById('mobilePrevBtn').addEventListener('click', function () { go(cur - 1); });
+      document.getElementById('mobileNextBtn').addEventListener('click', function () { go(cur + 1); });
+      hero.addEventListener('mouseenter', function () { hoverPaused = true; syncPause(); });
+      hero.addEventListener('mouseleave', function () { hoverPaused = false; syncPause(); });
+      hero.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      });
 
-            pauseBtn.addEventListener('click', function() {
-                isPaused = !isPaused;
-                carouselEl.classList.toggle('is-paused', isPaused);
-                pauseBtn.setAttribute('aria-label', isPaused ? 'Play slideshow' : 'Pause slideshow');
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        userPaused = true;
+        pauseBtn.setAttribute('aria-label', 'Play slideshow');
+      }
+      go(0);
+      syncPause();
 
-                if (isPaused) {
-                    clearTimeout(slideTimeout);
-                    remainingTime = Math.max(0, remainingTime - (performance.now() - slideStartTime));
-                } else {
-                    scheduleNextSlide(remainingTime);
-                }
-            });
-
-            var prevBtn = document.getElementById('carouselPrevBtn');
-            var nextBtn = document.getElementById('carouselNextBtn');
-
-            if (prevBtn) {
-                prevBtn.addEventListener('click', function() {
-                    goToSlide(currentIndex - 1);
-                });
-            }
-
-            if (nextBtn) {
-                nextBtn.addEventListener('click', function() {
-                    goToSlide(currentIndex + 1);
-                });
-            }
-
-            carouselEl.addEventListener('keydown', function(e) {
-                if (e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    goToSlide(currentIndex - 1);
-                } else if (e.key === 'ArrowRight') {
-                    e.preventDefault();
-                    goToSlide(currentIndex + 1);
-                }
-            });
-
-            ctaEl.addEventListener('click', function(e) {
-                e.preventDefault();
-                var target = document.getElementById('recentActivity');
-                if (target) target.scrollIntoView({ behavior: 'smooth' });
-            });
-
-            bizLinkEl.addEventListener('click', function(e) {
-                e.preventDefault();
-                var target = document.getElementById('recentActivity');
-                if (target) target.scrollIntoView({ behavior: 'smooth' });
-            });
-
-            indicatorEls.forEach(function(indicator) {
-                indicator.addEventListener('click', function() {
-                    var targetIndex = Number(indicator.dataset.slide);
-                    goToSlide(targetIndex);
-                });
-            });
-
-            carouselEl.addEventListener('mouseenter', function() {
-                if (!isPaused) {
-                    clearTimeout(slideTimeout);
-                    remainingTime = Math.max(0, remainingTime - (performance.now() - slideStartTime));
-                }
-            });
-
-            carouselEl.addEventListener('mouseleave', function() {
-                if (!isPaused) {
-                    scheduleNextSlide(remainingTime);
-                }
-            });
-
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                isPaused = true;
-                carouselEl.classList.add('is-paused');
-            } else {
-                scheduleNextSlide(SLIDE_DURATION);
-            }
-
-            /* =========================================
-               Recent Activity Interactions
-               ========================================= */
-            // Review "Read more" / "Show less" toggle
-            document.querySelectorAll('[data-toggle-review]').forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    var target = document.getElementById(btn.getAttribute('aria-controls'));
-                    var isExpanded = btn.getAttribute('aria-expanded') === 'true';
-                    btn.setAttribute('aria-expanded', String(!isExpanded));
-                    btn.textContent = isExpanded ? 'Read more' : 'Show less';
-                    target.classList.toggle('is-clamped', isExpanded);
-                });
-            });
-
-            // Reaction buttons with dynamic counters
-            document.querySelectorAll('.btn-react').forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    var isPressed = btn.getAttribute('aria-pressed') === 'true';
-                    var countEl = btn.querySelector('.btn-react__count');
-                    var currentCount = parseInt(countEl.textContent, 10) || 0;
-                    btn.setAttribute('aria-pressed', String(!isPressed));
-                    btn.classList.toggle('is-active', !isPressed);
-                    countEl.textContent = isPressed ? Math.max(0, currentCount - 1) : currentCount + 1;
-                });
-            });
-
-            // "Show all photos" handler (retains user on Welcome Page without popups)
-            document.querySelectorAll('[data-show-photos]').forEach(function(btn) {
-                btn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                });
-            });
-
-            // Navigation links prevent external navigation
-            document.querySelectorAll('.header__link, .header__btn, .footer__link').forEach(function(link) {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                });
-            });
+      /* Prevent external navigation on all header/footer/CTA links */
+      document.querySelectorAll('.header__link, .header__btn, .footer__nav a, .mobile-menu a').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.getElementById('mobileMenu').classList.remove('is-open');
         });
-    </script>
+      });
+      ['brandTop', 'footerBrandTop'].forEach(function (id) {
+        document.getElementById(id).addEventListener('click', function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      ['desktopSearchForm', 'mobileSearchForm'].forEach(function (id) {
+        document.getElementById(id).addEventListener('submit', function (e) {
+          e.preventDefault();
+          document.getElementById('recentActivity').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+      document.getElementById('menuToggle').addEventListener('click', function () {
+        var menu = document.getElementById('mobileMenu');
+        var open = menu.classList.toggle('is-open');
+        this.setAttribute('aria-expanded', String(open));
+      });
+
+      /* 9 Activity Cards — All reaction counts default to 0, max 1 active reaction per review card */
+      var cards = [
+        { id: 'card-1', t: 'photos', user: 'Rohan S.', bg: '#0b6e5f', time: 'Just now', n: 7, biz: 'Tandoor & Wok Bistro', rating: 4, count: 482, price: '₹₹', cats: 'North Indian, Tandoori, Asian Delights', photos: ['https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80'] },
+        { id: 'card-2', t: 'review', user: 'Priya M.', bg: '#c2562b', time: 'Just now', biz: 'GreenLeaf Organic Supermarket', rating: 4, hero: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80', text: ['Product Selection & Quality: Exceptional curation of cold-pressed organic oils, farm-fresh hydroponic greens, and artisanal whole-grain sourdough loaves. Everything is clearly labeled with harvest dates.', 'Cleanliness & Organization: The aisles are wide, spotless, and well-lit. The attendants are prompt and courteous, assisting quickly whenever you need specialty spices or pantry staples.', 'Overall Experience: A dependable, quality-conscious neighborhood grocery store with fantastic weekend discounts.'] },
+        { id: 'card-3', t: 'photos', user: 'Ananya D.', bg: '#33508f', time: '2 minutes ago', n: 4, biz: 'FabIndus Handloom & Heritage Crafts', rating: 5, count: 310, price: '₹₹₹', cats: 'Handcrafted Apparel, Silk Sarees, Home Décor', photos: ['https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80'] },
+        { id: 'card-4', t: 'review', user: 'Vikram S.', bg: '#7a3f8f', time: '5 minutes ago', biz: 'The Roastery Coffee House & Bakery', rating: 5, hero: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80', text: ['Single-Origin Brews: Their pour-over coffee using Chikmagalur washed beans is easily among the smoothest in the city. Subtle floral notes with zero harsh acidity.', 'Bakes & Breakfast: Warm almond croissants and sourdough toast served fresh from the morning oven. The shakshuka was well spiced and accompanied by toasted baguette.', 'Verdict: 5 stars all the way. Efficient service, attentive baristas, and consistently top-tier coffee craftsmanship.'] },
+        { id: 'card-5', t: 'photos', user: 'Sneha R.', bg: '#2f6b3a', time: '8 minutes ago', n: 6, biz: 'Aura Botanical Wellness & Day Spa', rating: 5, count: 195, price: '₹₹₹', cats: 'Ayurvedic Therapies, Organic Skincare, Day Spa', photos: ['https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80'] },
+        { id: 'card-6', t: 'review', user: 'Dr. Arjun V.', bg: '#a83a5b', time: '12 minutes ago', biz: 'Apex Orthodontics & Dental Care', rating: 5, hero: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80', text: ['Clinical Precision: Visited for routine scaling and a digital 3D aligner consultation. Dr. Rajesh provided an exceptionally thorough breakdown of treatment options.', 'Hygiene & Technology: Pristine operatory rooms, sterilized instruments opened in front of the patient, and cutting-edge low-radiation digital imaging.', 'Recommendation: Outstanding clinical care in a comfortable, calm environment. Worth every rupee.'] },
+        { id: 'card-7', t: 'photos', user: 'Kabir T.', bg: '#0b6e5f', time: '18 minutes ago', n: 5, biz: 'Gearhead Performance Studio', rating: 4, count: 164, price: '₹₹', cats: 'Ceramic Coating, Multi-Brand Auto Care, Detailing', photos: ['https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=600&q=80'] },
+        { id: 'card-8', t: 'review', user: 'Meera N.', bg: '#c2562b', time: '24 minutes ago', biz: 'Coastal Curry Leaf Diner', rating: 4, hero: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80', text: ['Authentic Coastal Flavors: Visited on a Friday evening. The Kundapura ghee roast and tender coconut payasam were deeply flavorful and fragrant.', 'Appams & Curries: Steaming soft-centered appams paired with an aromatic vegetable stew and Mangalore-style fish curry. Generous portion sizes and authentic spice profiles.', 'Service: Despite a full dining hall, food arrived within 15 minutes. Courteous staff and clean dining tables throughout.'] },
+        { id: 'card-9', t: 'min', user: 'Deepak K.', bg: '#33508f', time: '30 minutes ago', n: 8, biz: 'Sunset Woodcraft & Interior Design', rating: 4, count: 98, price: '₹₹₹', cats: 'Custom Solid Wood Furniture, Modular Interiors' }
+      ];
+
+      function initials(n) {
+        return n.replace(/^(Dr\.|Mr\.|Ms\.|Mrs\.)\s+/i, '').split(/\s+/).map(function (x) { return x[0] || ''; }).join('').slice(0, 2).toUpperCase();
+      }
+      function stars(n, sm) {
+        var h = '<div class="stars' + (sm ? ' stars--sm' : '') + '" role="img" aria-label="' + n + ' out of 5 stars">';
+        for (var i = 1; i <= 5; i++) h += '<span class="stars__item' + (i <= n ? ' is-filled' : '') + '" aria-hidden="true">★</span>';
+        return h + '</div>';
+      }
+      function listing(c) {
+        return '<div class="listing"><h3 class="listing__name">' + c.biz + '</h3><div class="listing__rating">' + stars(c.rating, false) + (c.count ? '<span class="listing__count">' + c.count + ' reviews</span>' : '') + '</div>' + (c.cats ? '<div class="listing__meta">' + (c.price ? c.price + ' • ' : '') + c.cats + '</div>' : '') + '</div>';
+      }
+      function reactBtn(icon, label, cardId, type) {
+        return '<button class="react-btn" type="button" data-card="' + cardId + '" data-react="' + type + '" aria-label="' + label + '" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#' + icon + '" /></svg><span class="react-btn__count">0</span></button>';
+      }
+
+      var grid = document.getElementById('activityGrid');
+      var html = '';
+      cards.forEach(function (c, i) {
+        var verb = c.t === 'review' ? 'wrote a review' : 'added ' + c.n + ' photos';
+        var h = '<article class="card" data-card-id="' + c.id + '"><div class="card__user"><span class="avatar" style="background:' + c.bg + '" aria-hidden="true">' + initials(c.user) + '</span><div><p class="card__action"><strong>' + c.user + '</strong> ' + verb + '</p><time class="card__time">' + c.time + '</time></div></div>';
+        if (c.t === 'review') {
+          h += '<div class="review__hero"><img src="' + c.hero + '" alt="Photo of ' + c.biz + '" loading="lazy" /></div>';
+          h += '<div class="review__body"><h3 class="listing__name">' + c.biz + '</h3>' + stars(c.rating, true) + '<div><div class="review__text is-clamped" id="rv' + i + '">' + c.text.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div><button class="link-btn" type="button" aria-expanded="false" aria-controls="rv' + i + '" data-toggle>Read more</button></div></div>';
+          h += '<div class="card__foot card__foot--actions">' + reactBtn('i-helpful', 'Idea', c.id, 'helpful') + reactBtn('i-thanks', 'Like', c.id, 'thanks') + reactBtn('i-love', 'Heart', c.id, 'love') + reactBtn('i-wow', 'Wow', c.id, 'wow') + '</div>';
+        } else if (c.t === 'photos') {
+          h += listing(c) + '<div class="gallery">' + c.photos.map(function (u, k) {
+            return '<div class="gallery__tile"><img class="gallery__img" src="' + u + '" alt="Photo of ' + c.biz + '" loading="lazy" /><div class="gallery__foot"><button class="react-btn" type="button" data-photo-like="' + c.id + ':' + k + '" aria-label="Like photo" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-like" /></svg><span class="react-btn__count">0</span></button></div></div>';
+          }).join('') + '</div><div class="card__foot"><button class="link-btn" type="button">Show all ' + c.n + ' photos</button></div>';
+        } else {
+          h += listing(c) + '<div class="card__foot"><button class="link-btn" type="button">Show all ' + c.n + ' photos</button></div>';
+        }
+        html += h + '</article>';
+      });
+      grid.innerHTML = html;
+
+      /* Single-reaction-per-card + photo like delegation */
+      grid.addEventListener('click', function (e) {
+        var toggle = e.target.closest('[data-toggle]');
+        if (toggle) {
+          var el = document.getElementById(toggle.getAttribute('aria-controls'));
+          var open = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!open));
+          toggle.textContent = open ? 'Read more' : 'Show less';
+          el.classList.toggle('is-clamped', open);
+          return;
+        }
+
+        var react = e.target.closest('[data-react]');
+        if (react) {
+          var cardEl = react.closest('[data-card-id]');
+          var wasActive = react.getAttribute('aria-pressed') === 'true';
+          cardEl.querySelectorAll('[data-react]').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.classList.remove('is-active');
+            btn.querySelector('.react-btn__count').textContent = '0';
+          });
+          if (!wasActive) {
+            react.setAttribute('aria-pressed', 'true');
+            react.classList.add('is-active');
+            react.querySelector('.react-btn__count').textContent = '1';
+          }
+          return;
+        }
+
+        var photoLike = e.target.closest('[data-photo-like]');
+        if (photoLike) {
+          var on = photoLike.getAttribute('aria-pressed') === 'true';
+          photoLike.setAttribute('aria-pressed', String(!on));
+          photoLike.classList.toggle('is-active', !on);
+          photoLike.querySelector('.react-btn__count').textContent = on ? '0' : '1';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
