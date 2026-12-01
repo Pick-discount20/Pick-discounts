@@ -27,25 +27,25 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="absolute top-0 left-0 w-full z-30 bg-gradient-to-b from-black/75 via-black/40 to-transparent">
-      <div className="max-w-[1360px] min-h-[72px] mx-auto px-5 sm:px-10 py-4 flex items-center justify-between gap-4 sm:gap-6">
-        {/* Left: Clean Text-Only Business Directory Heading + Pill Search Bar */}
+    <header className="sticky top-0 left-0 w-full z-30 bg-white border-b border-[#e5e7eb] shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+      <div className="max-w-[1360px] min-h-[72px] mx-auto px-5 sm:px-10 py-3.5 flex items-center justify-between gap-4 sm:gap-6">
+        {/* Left: Text-only Pick Discount Brand Name + Pill Search Bar */}
         <div className="flex items-center gap-5 sm:gap-7 flex-1 min-w-0">
           <Link
             href="/"
             onClick={handleScrollToTop}
-            className="text-white font-heading font-semibold text-[18px] sm:text-[21px] tracking-[-0.015em] leading-tight shrink-0 select-none whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
-            aria-label="Business Directory Home"
+            className="text-[#171717] font-heading font-extrabold text-[21px] sm:text-[24px] tracking-[-0.025em] leading-tight shrink-0 select-none whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e60023] rounded-sm"
+            aria-label="Pick Discount Home"
           >
-            Business Directory
+            Pick Discount
           </Link>
 
-          {/* Existing Pill Search Bar (Desktop / Tablet) */}
+          {/* Rounded Pill Search Bar (Desktop / Tablet) */}
           <form
             onSubmit={handleSearch}
             role="search"
             aria-label="Search businesses and deals"
-            className="hidden md:flex items-center gap-2 flex-1 max-w-[460px] min-w-[220px] h-[46px] p-1 pl-[18px] bg-white rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.18)] transition-all duration-200 focus-within:ring-2 focus-within:ring-[#e60023]"
+            className="hidden md:flex items-center gap-2 flex-1 max-w-[460px] min-w-[220px] h-[46px] p-1 pl-[18px] bg-[#f8f9fa] border border-[#dfe3e8] rounded-full transition-all duration-200 focus-within:bg-white focus-within:border-[#e60023] focus-within:ring-2 focus-within:ring-[#e60023]/20"
           >
             <input
               type="search"
@@ -81,22 +81,22 @@ export const Header: React.FC = () => {
           </form>
         </div>
 
-        {/* Right Navigation Links (Desktop): Login and Sign Up only */}
+        {/* Right Navigation Links (Desktop): Login and Sign Up */}
         <nav
           aria-label="Header navigation"
-          className="hidden lg:flex items-center gap-6 font-heading text-[14px] font-semibold text-white/95 shrink-0"
+          className="hidden lg:flex items-center gap-3.5 font-heading text-[14px] font-semibold shrink-0"
         >
           <a
             href="#login"
             onClick={handleNavClick}
-            className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+            className="px-4 py-2 rounded-[6px] border border-[#e5e7eb] text-[#222222] hover:bg-[#f8f9fa] hover:border-[#d1d5db] transition-colors cursor-pointer whitespace-nowrap"
           >
             Login
           </a>
           <a
             href="#signup"
             onClick={handleNavClick}
-            className="px-4 py-2 rounded-[6px] bg-[#e60023] hover:bg-[#c90020] text-white font-semibold transition-colors shadow-sm cursor-pointer whitespace-nowrap"
+            className="px-4 py-2 rounded-[6px] bg-[#e60023] hover:bg-[#c90020] text-white font-semibold transition-colors shadow-xs cursor-pointer whitespace-nowrap"
           >
             Sign Up
           </a>
@@ -106,7 +106,7 @@ export const Header: React.FC = () => {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white shrink-0"
+          className="lg:hidden p-2 rounded-lg text-[#222222] hover:bg-[#f3f4f6] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e60023] shrink-0"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileMenuOpen}
         >
@@ -115,12 +115,12 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Mobile Search Bar Row */}
-      <div className="md:hidden px-5 pb-3">
+      <div className="md:hidden px-5 pb-3 bg-white">
         <form
           onSubmit={handleSearch}
           role="search"
           aria-label="Search businesses"
-          className="flex items-center gap-2 w-full h-[44px] p-1 pl-4 bg-white rounded-full shadow-md focus-within:ring-2 focus-within:ring-[#e60023]"
+          className="flex items-center gap-2 w-full h-[44px] p-1 pl-4 bg-[#f8f9fa] border border-[#dfe3e8] rounded-full focus-within:bg-white focus-within:border-[#e60023] focus-within:ring-2 focus-within:ring-[#e60023]/20"
         >
           <input
             type="search"
@@ -151,14 +151,14 @@ export const Header: React.FC = () => {
         </form>
       </div>
 
-      {/* Mobile Dropdown Menu (Login and Sign Up only; stays on Welcome Page) */}
+      {/* Mobile Dropdown Menu (White theme, Login and Sign Up only) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#131b1a]/95 backdrop-blur-md border-t border-[#27332f] px-5 py-4 font-heading text-[14px] text-[#e8efed]">
+        <div className="lg:hidden bg-white border-t border-[#e5e7eb] px-5 py-4 font-heading text-[14px] text-[#222222] shadow-sm">
           <div className="flex gap-2.5">
             <a
               href="#login"
               onClick={handleNavClick}
-              className="flex-1 text-center py-2.5 rounded-[6px] border border-white/25 text-white font-semibold hover:bg-white/10 transition-colors"
+              className="flex-1 text-center py-2.5 rounded-[6px] border border-[#d1d5db] text-[#222222] font-semibold hover:bg-[#f8f9fa] transition-colors"
             >
               Login
             </a>

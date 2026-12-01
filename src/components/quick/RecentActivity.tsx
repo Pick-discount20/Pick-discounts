@@ -7,16 +7,16 @@ import { ActivityCard } from '@/components/quick/ActivityCard';
 export const RecentActivity: React.FC = () => {
   return (
     <section
-      className="bg-[#131b1a] text-[#e8efed] font-body py-10 sm:py-14 px-5 sm:px-10"
+      className="bg-[#f8f9fa] text-[#222222] font-body py-12 sm:py-14 px-5 sm:px-10"
       id="recentActivity"
       aria-labelledby="activityTitle"
     >
       <div className="max-w-[1360px] mx-auto">
-        {/* Centered Section Heading matching reference */}
+        {/* Centered Section Heading */}
         <header className="text-center mb-8">
           <h2
             id="activityTitle"
-            className="font-heading text-[24px] sm:text-[28px] font-bold text-[#e8efed] tracking-[-0.015em] leading-[1.25]"
+            className="font-heading text-[24px] sm:text-[28px] font-bold text-[#171717] tracking-[-0.015em] leading-[1.25]"
           >
             Recent activity
           </h2>

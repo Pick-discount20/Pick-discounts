@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#131b1a" />
-  <title>Business Directory</title>
+  <meta name="theme-color" content="#ffffff" />
+  <title>Pick Discount</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,18 +12,20 @@
 
   <style>
     :root {
-      --bg: #131b1a;
-      --surface: #172120;
-      --surface-alt: #131b1a;
-      --footer-bg: #0f1514;
-      --text: #e8efed;
-      --muted: #9fb0ab;
-      --border: #27332f;
-      --link: #4cc8b2;
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f8f9fa;
+      --text: #222222;
+      --text-strong: #171717;
+      --muted: #666666;
+      --border: #e5e7eb;
+      --border-soft: #ebebeb;
+      --link: #027a97;
+      --link-hover: #015c73;
       --primary: #e60023;
       --primary-hover: #c90020;
       --star: #f5a524;
-      --star-empty: #2c3935;
+      --star-empty: #e2e2e6;
       --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --container: 1360px;
@@ -46,7 +48,7 @@
     a { color: inherit; text-decoration: none; }
     button, input { font: inherit; color: inherit; }
     img { max-width: 100%; display: block; }
-    :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
     .icon {
       width: 20px;
@@ -59,12 +61,16 @@
       flex-shrink: 0;
     }
 
-    /* Header */
+    /* White Header */
     .header {
-      position: absolute;
-      inset: 0 0 auto 0;
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
       z-index: 30;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0) 100%);
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
     }
     .header__inner {
       display: flex;
@@ -74,7 +80,7 @@
       max-width: var(--container);
       min-height: 72px;
       margin: 0 auto;
-      padding: 16px 40px;
+      padding: 14px 40px;
     }
     .header__left {
       display: flex;
@@ -85,10 +91,10 @@
     }
     .brand-title {
       font-family: var(--font-heading);
-      font-size: 21px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: #ffffff;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-strong);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -101,11 +107,16 @@
       min-width: 220px;
       height: 46px;
       padding: 4px 4px 4px 18px;
-      background: #ffffff;
+      background: #f8f9fa;
+      border: 1px solid #dfe3e8;
       border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      transition: all 0.2s ease;
     }
-    .search:focus-within { box-shadow: 0 0 0 2px var(--primary), 0 2px 10px rgba(0, 0, 0, 0.2); }
+    .search:focus-within {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(230, 0, 35, 0.14);
+    }
     .search__input {
       flex: 1;
       min-width: 0;
@@ -120,7 +131,7 @@
       line-height: 1.4;
     }
     .search__input::placeholder {
-      color: #6e6368;
+      color: #666666;
       font-family: var(--font-body);
       font-size: 14px;
       font-weight: 400;
@@ -145,15 +156,21 @@
     .header__nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 14px;
       font-family: var(--font-heading);
       font-size: 14px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.95);
       flex-shrink: 0;
     }
-    .header__link { transition: color 0.15s ease; white-space: nowrap; }
-    .header__link:hover { color: #ffffff; }
+    .header__link {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .header__link:hover { background: #f8f9fa; border-color: #d1d5db; }
     .header__btn {
       padding: 8px 16px;
       border-radius: 6px;
@@ -168,27 +185,25 @@
       display: none;
       background: transparent;
       border: 0;
-      color: #ffffff;
+      color: var(--text);
       padding: 8px;
+      border-radius: 8px;
       cursor: pointer;
     }
-    .mobile-search { display: none; padding: 0 20px 12px; }
+    .menu-toggle:hover { background: #f3f4f6; }
+    .mobile-search { display: none; padding: 0 20px 12px; background: #ffffff; }
     .mobile-menu {
       display: none;
-      background: rgba(19, 27, 26, 0.96);
+      background: #ffffff;
       border-top: 1px solid var(--border);
       padding: 16px 20px;
       font-family: var(--font-heading);
       font-size: 14px;
     }
     .mobile-menu.is-open { display: block; }
-    .mobile-menu__link { display: block; padding: 8px 0; font-weight: 600; color: var(--text); }
     .mobile-menu__actions {
       display: flex;
       gap: 10px;
-      margin-top: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
     }
     .mobile-menu__actions a {
       flex: 1;
@@ -197,18 +212,18 @@
       border-radius: 6px;
       font-weight: 600;
     }
-    .mobile-menu__login { border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff; }
+    .mobile-menu__login { border: 1px solid #d1d5db; color: var(--text); }
     .mobile-menu__signup { background: var(--primary); color: #ffffff; }
 
-    /* Hero Carousel */
+    /* Hero Carousel (No corner arrows, no Login/Sign Up inside hero) */
     .carousel {
       position: relative;
       width: 100%;
-      height: 580px;
-      min-height: 460px;
-      max-height: calc(100vh - 16px);
+      height: 520px;
+      min-height: 400px;
+      max-height: calc(100vh - 72px);
       overflow: hidden;
-      background: #101816;
+      background: #f3f4f6;
       color: #ffffff;
     }
     .carousel__slides { position: absolute; inset: 0; z-index: 1; }
@@ -231,30 +246,8 @@
       content: "";
       position: absolute;
       inset: 0;
-      background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.6) 100%),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0) 100%);
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.1) 100%);
     }
-    .carousel__arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 20;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(0, 0, 0, 0.4);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-    .carousel__arrow:hover { background: rgba(0, 0, 0, 0.75); transform: translateY(-50%) scale(1.05); }
-    .carousel__arrow--prev { left: 16px; }
-    .carousel__arrow--next { right: 16px; }
 
     .carousel__content {
       position: relative;
@@ -265,7 +258,7 @@
       height: 100%;
       max-width: var(--container);
       margin: 0 auto;
-      padding: 140px 80px 40px;
+      padding: 48px 40px;
     }
     .carousel__main {
       display: grid;
@@ -287,11 +280,11 @@
       height: 54px;
       border: 0;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.4);
       cursor: pointer;
       overflow: hidden;
     }
-    .carousel__dot:hover { background: rgba(255, 255, 255, 0.55); }
+    .carousel__dot:hover { background: rgba(255, 255, 255, 0.65); }
     .carousel__dot-fill {
       position: absolute;
       top: 0;
@@ -314,14 +307,13 @@
       height: 24px;
       border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: 50%;
-      background: transparent;
+      background: rgba(0, 0, 0, 0.2);
       color: #ffffff;
       cursor: pointer;
     }
     .carousel__pause .icon-play { display: none; }
     .carousel.is-paused .carousel__pause .icon-pause { display: none; }
     .carousel.is-paused .carousel__pause .icon-play { display: block; }
-    .carousel__mobile-arrow { display: none; }
 
     .carousel__text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
     .carousel__heading {
@@ -351,7 +343,7 @@
       font-family: var(--font-body);
       font-size: 14px;
       line-height: 1.45;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
     }
     .carousel__biz {
       display: block;
@@ -362,14 +354,14 @@
     .carousel__biz:hover { text-decoration: underline; }
     .carousel__photo-by strong { color: #ffffff; font-weight: 700; }
 
-    /* Recent Activity (Exact Client Card Reference) */
+    /* Recent Activity (White Theme — Final Visible Section, No Footer) */
     .activity { background: var(--surface-alt); padding: 56px 40px; }
     .activity__inner { max-width: var(--container); margin: 0 auto; }
     .activity__title {
       text-align: center;
       font-size: 28px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--text-strong);
       margin-bottom: 32px;
     }
     .activity__grid {
@@ -386,6 +378,12 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      border-color: #d1d5db;
     }
     .card__user { display: flex; align-items: center; gap: 12px; }
     .avatar {
@@ -399,7 +397,8 @@
       font: 600 14px var(--font-heading);
       flex-shrink: 0;
     }
-    .card__action { font-size: 14px; line-height: 1.3; color: var(--text); }
+    .card__action { font-size: 14px; line-height: 1.3; color: #4b5563; }
+    .card__action strong { color: var(--text-strong); font-weight: 600; }
     .card__time { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .listing {
@@ -407,10 +406,11 @@
       flex-direction: column;
       gap: 6px;
       padding: 12px;
-      border: 1px solid var(--border);
+      background: #fafafa;
+      border: 1px solid var(--border-soft);
       border-radius: 8px;
     }
-    .listing__name { font: 700 16px/1.3 var(--font-heading); color: var(--text); }
+    .listing__name { font: 700 16px/1.3 var(--font-heading); color: var(--text-strong); }
     .listing__rating { display: flex; align-items: center; gap: 8px; }
     .listing__count, .listing__meta { font-size: 13px; color: var(--muted); }
 
@@ -432,18 +432,18 @@
 
     .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .gallery__tile {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       border-radius: 8px;
       overflow: hidden;
       background: var(--surface);
     }
     .gallery__img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-    .gallery__foot { padding: 6px 8px; }
+    .gallery__foot { padding: 6px 8px; border-top: 1px solid #f0f0f0; }
 
-    .review__hero { margin: 0 -16px; height: 170px; overflow: hidden; }
+    .review__hero { margin: 0 -16px; height: 170px; overflow: hidden; background: #f3f4f6; }
     .review__hero img { width: 100%; height: 100%; object-fit: cover; }
     .review__body { display: flex; flex-direction: column; gap: 8px; }
-    .review__text { font-size: 14px; line-height: 1.55; color: var(--text); }
+    .review__text { font-size: 14px; line-height: 1.55; color: #333333; }
     .review__text p + p { margin-top: 10px; }
     .review__text.is-clamped {
       display: -webkit-box;
@@ -452,7 +452,7 @@
       overflow: hidden;
     }
 
-    .card__foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+    .card__foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-soft); }
     .card__foot--actions { display: flex; align-items: center; justify-content: space-between; }
     .link-btn {
       background: none;
@@ -464,7 +464,7 @@
       color: var(--link);
       cursor: pointer;
     }
-    .link-btn:hover { text-decoration: underline; }
+    .link-btn:hover { color: var(--link-hover); text-decoration: underline; }
 
     .react-btn {
       display: inline-flex;
@@ -481,51 +481,9 @@
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .react-btn:hover { background: var(--bg); color: var(--text); }
-    .react-btn.is-active { color: var(--link); background: rgba(76, 200, 178, 0.15); }
-    .react-btn.is-active .icon { fill: currentColor; fill-opacity: 0.2; }
-
-    /* Footer */
-    .footer {
-      background: var(--footer-bg);
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      padding: 40px 40px;
-      font-size: 13px;
-    }
-    .footer__inner { max-width: var(--container); margin: 0 auto; }
-    .footer__top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-    }
-    .footer__brand {
-      font-family: var(--font-heading);
-      font-size: 18px;
-      font-weight: 600;
-      color: #ffffff;
-    }
-    .footer__nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      font-family: var(--font-heading);
-      font-size: 14px;
-      color: #c5d4d0;
-    }
-    .footer__nav a:hover { color: #ffffff; }
-    .footer__bottom {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 20px;
-      font-size: 12px;
-    }
+    .react-btn:hover { background: #f3f4f6; color: var(--text-strong); }
+    .react-btn.is-active { color: var(--primary); background: rgba(230, 0, 35, 0.1); }
+    .react-btn.is-active .icon { fill: currentColor; fill-opacity: 0.15; }
 
     @media (max-width: 1024px) {
       .header__nav { display: none; }
@@ -535,33 +493,19 @@
       .activity__grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 768px) {
-      .header__inner { padding: 14px 20px; gap: 12px; }
+      .header__inner { padding: 12px 20px; gap: 12px; }
       .header__left .search { display: none; }
       .mobile-search { display: block; }
-      .brand-title { font-size: 18px; }
-      .carousel { height: 520px; }
-      .carousel__arrow { display: none; }
-      .carousel__content { padding: 128px 20px 28px; }
+      .brand-title { font-size: 21px; }
+      .carousel { height: 460px; }
+      .carousel__content { padding: 36px 20px; }
       .carousel__main { display: flex; flex-direction: column-reverse; gap: 20px; }
       .carousel__controls { flex-direction: row; padding-top: 0; }
       .carousel__dots { flex-direction: row; }
-      .carousel__dot { width: 40px; height: 8px; }
+      .carousel__dot { width: 48px; height: 8px; }
       .carousel__dot-fill { width: 0; height: 100%; }
       .carousel__dot.is-active .carousel__dot-fill { animation-name: fillX; }
-      .carousel__mobile-arrow {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        background: rgba(0, 0, 0, 0.4);
-        color: #ffffff;
-        cursor: pointer;
-      }
       .activity { padding: 40px 20px; }
-      .footer { padding: 32px 20px; }
     }
     @media (max-width: 640px) {
       .activity__grid { grid-template-columns: 1fr; }
@@ -587,7 +531,7 @@
   <header class="header">
     <div class="header__inner">
       <div class="header__left">
-        <a href="#" class="brand-title" id="brandTop" aria-label="Business Directory Home">Business Directory</a>
+        <a href="#" class="brand-title" id="brandTop" aria-label="Pick Discount Home">Pick Discount</a>
         <form class="search" id="desktopSearchForm" role="search">
           <input type="search" class="search__input" name="find_desc" placeholder="Find the best deals, offers and discounts" autocomplete="off" aria-label="Search businesses" />
           <button type="submit" class="search__btn" aria-label="Submit search">
@@ -616,7 +560,7 @@
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-      <div class="mobile-menu__actions" style="margin-top:0;padding-top:0;border-top:0;">
+      <div class="mobile-menu__actions">
         <a href="#login" class="mobile-menu__login">Login</a>
         <a href="#signup" class="mobile-menu__signup">Sign Up</a>
       </div>
@@ -625,28 +569,15 @@
 
   <main>
     <section class="carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="Featured Services Slideshow" tabindex="0">
-      <button type="button" class="carousel__arrow carousel__arrow--prev" id="prevBtn" aria-label="Previous slide">
-        <svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
-      </button>
-      <button type="button" class="carousel__arrow carousel__arrow--next" id="nextBtn" aria-label="Next slide">
-        <svg class="icon" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
-      </button>
-
       <div class="carousel__slides" id="heroSlides"></div>
 
       <div class="carousel__content">
         <div class="carousel__main">
           <div class="carousel__controls">
-            <button type="button" class="carousel__mobile-arrow" id="mobilePrevBtn" aria-label="Previous slide">
-              <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
-            </button>
             <div class="carousel__dots" id="heroDots"></div>
             <button type="button" class="carousel__pause" id="pauseBtn" aria-label="Pause slideshow">
               <svg class="icon icon-pause" style="width:12px;height:12px;" aria-hidden="true"><use href="#i-pause" /></svg>
               <svg class="icon icon-play" style="width:12px;height:12px;" aria-hidden="true"><use href="#i-play" /></svg>
-            </button>
-            <button type="button" class="carousel__mobile-arrow" id="mobileNextBtn" aria-label="Next slide">
-              <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
             </button>
           </div>
 
@@ -672,24 +603,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="footer__inner">
-      <div class="footer__top">
-        <a href="#" class="footer__brand" id="footerBrandTop">Business Directory</a>
-        <nav class="footer__nav" aria-label="Footer links">
-          <a href="#about">About</a>
-          <a href="#write-review">Write a Review</a>
-          <a href="#privacy">Privacy Policy</a>
-          <a href="#terms">Terms of Service</a>
-        </nav>
-      </div>
-      <div class="footer__bottom">
-        <p>© 2026 Business Directory. Local Business Discovery &amp; Deals Marketplace. All rights reserved.</p>
-        <p>Trusted neighborhood businesses and community reviews.</p>
-      </div>
-    </div>
-  </footer>
 
   <script>
     (function () {
@@ -801,10 +714,6 @@
         pauseBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
         syncPause();
       });
-      document.getElementById('prevBtn').addEventListener('click', function () { go(cur - 1); });
-      document.getElementById('nextBtn').addEventListener('click', function () { go(cur + 1); });
-      document.getElementById('mobilePrevBtn').addEventListener('click', function () { go(cur - 1); });
-      document.getElementById('mobileNextBtn').addEventListener('click', function () { go(cur + 1); });
       hero.addEventListener('mouseenter', function () { hoverPaused = true; syncPause(); });
       hero.addEventListener('mouseleave', function () { hoverPaused = false; syncPause(); });
       hero.addEventListener('keydown', function (e) {
@@ -819,18 +728,16 @@
       go(0);
       syncPause();
 
-      /* Prevent external navigation on all header/footer/CTA links */
-      document.querySelectorAll('.header__link, .header__btn, .footer__nav a, .mobile-menu a').forEach(function (a) {
+      /* Keep visitor on Welcome Page for nav links */
+      document.querySelectorAll('.header__link, .header__btn, .mobile-menu a').forEach(function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault();
           document.getElementById('mobileMenu').classList.remove('is-open');
         });
       });
-      ['brandTop', 'footerBrandTop'].forEach(function (id) {
-        document.getElementById(id).addEventListener('click', function (e) {
-          e.preventDefault();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+      document.getElementById('brandTop').addEventListener('click', function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       ['desktopSearchForm', 'mobileSearchForm'].forEach(function (id) {
         document.getElementById(id).addEventListener('submit', function (e) {

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
+import { Play, Pause } from 'lucide-react';
 import { HERO_SLIDES_DATA } from '@/data/quickDiscountData';
 import { getAssetPath } from '@/utils/assetPath';
 
@@ -61,7 +61,7 @@ export const HeroCarousel: React.FC = () => {
     setKeyCounter((prev) => prev + 1);
   }, [totalSlides]);
 
-  // Autoplay management (5s interval, cleanly reset on manual navigation)
+  // Autoplay management (5s interval, cleanly reset on indicator interaction)
   useEffect(() => {
     clearAutoplay();
 
@@ -104,7 +104,7 @@ export const HeroCarousel: React.FC = () => {
 
   return (
     <section
-      className="relative w-full h-[540px] sm:h-[580px] min-h-[460px] max-h-[calc(100vh-16px)] overflow-hidden bg-[#101816] text-white select-none focus:outline-none"
+      className="relative w-full h-[460px] sm:h-[520px] min-h-[400px] max-h-[calc(100vh-72px)] overflow-hidden bg-[#f3f4f6] text-white select-none focus:outline-none"
       aria-label="Featured Services Slideshow"
       aria-roledescription="carousel"
       id="heroCarousel"
@@ -137,13 +137,9 @@ export const HeroCarousel: React.FC = () => {
                 sizes="100vw"
                 className={`object-cover ${objectPositionClass} w-full h-full`}
               />
-              {/* Dual Photographic Gradient Overlays */}
+              {/* Subtle Scrim for Text Contrast */}
               <div
-                className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/60"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"
+                className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-black/10"
                 aria-hidden="true"
               />
             </div>
@@ -151,42 +147,11 @@ export const HeroCarousel: React.FC = () => {
         })}
       </div>
 
-      {/* 2. Desktop / Tablet Previous & Next Arrow Controls (never overlap content) */}
-      <div className="hidden md:flex absolute inset-y-0 left-0 right-0 z-20 items-center justify-between px-4 pointer-events-none">
-        <button
-          type="button"
-          onClick={prevSlide}
-          aria-label="Previous slide"
-          className="pointer-events-auto w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-black/40 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-xs border border-white/25 transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-lg cursor-pointer"
-        >
-          <ChevronLeft className="w-5 h-5 stroke-[2.2]" />
-        </button>
-
-        <button
-          type="button"
-          onClick={nextSlide}
-          aria-label="Next slide"
-          className="pointer-events-auto w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-black/40 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-xs border border-white/25 transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-lg cursor-pointer"
-        >
-          <ChevronRight className="w-5 h-5 stroke-[2.2]" />
-        </button>
-      </div>
-
-      {/* 3. Carousel Content Layer: Slider Controls beside Headline, CTA, and Attribution */}
-      <div className="relative z-10 w-full max-w-[1360px] h-full mx-auto px-5 sm:px-10 md:px-18 lg:px-20 pt-[132px] sm:pt-[148px] pb-10 flex flex-col justify-center">
+      {/* 2. Carousel Content Layer: Vertical Indicators + Headline, CTA & Attribution (No corner arrows, no Login/Sign Up) */}
+      <div className="relative z-10 w-full max-w-[1360px] h-full mx-auto px-5 sm:px-10 py-10 sm:py-12 flex flex-col justify-center">
         <div className="flex flex-col-reverse md:grid md:grid-cols-[26px_minmax(0,600px)] gap-5 md:gap-6 items-start">
-          {/* Left Column: Vertical Pill Indicators + Pause/Play (+ Mobile Prev/Next arrows) */}
+          {/* Left Column: Vertical Pill Indicators + Pause/Play */}
           <div className="flex flex-row md:flex-col items-center gap-2.5 md:pt-1.5">
-            {/* Mobile Previous Arrow */}
-            <button
-              type="button"
-              onClick={prevSlide}
-              aria-label="Previous slide"
-              className="md:hidden w-7 h-7 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center border border-white/25 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <ChevronLeft className="w-4 h-4 stroke-[2.2]" />
-            </button>
-
             {/* Pill Dots */}
             <div className="flex flex-row md:flex-col gap-2" role="tablist" aria-label="Slides">
               {HERO_SLIDES_DATA.map((slide, idx) => {
@@ -200,7 +165,7 @@ export const HeroCarousel: React.FC = () => {
                     aria-selected={isActive}
                     aria-label={`Go to slide ${idx + 1}: ${slide.heading}`}
                     onClick={() => goToSlide(idx)}
-                    className="relative w-10 h-2 md:w-[10px] md:h-[54px] rounded-full bg-white/35 hover:bg-white/60 cursor-pointer overflow-hidden transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="relative w-12 h-2 md:w-[10px] md:h-[54px] rounded-full bg-white/40 hover:bg-white/65 cursor-pointer overflow-hidden transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     {isActive && (
                       <span
@@ -232,7 +197,7 @@ export const HeroCarousel: React.FC = () => {
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
               aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
-              className="w-6 h-6 rounded-full bg-transparent hover:bg-white/15 text-white/90 hover:text-white flex items-center justify-center cursor-pointer transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white border border-white/60"
+              className="w-6 h-6 rounded-full bg-black/20 hover:bg-black/40 text-white/95 hover:text-white flex items-center justify-center cursor-pointer transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white border border-white/60"
             >
               {isPaused ? (
                 <Play className="w-3 h-3 fill-current ml-0.5" />
@@ -240,19 +205,9 @@ export const HeroCarousel: React.FC = () => {
                 <Pause className="w-3 h-3 fill-current" />
               )}
             </button>
-
-            {/* Mobile Next Arrow */}
-            <button
-              type="button"
-              onClick={nextSlide}
-              aria-label="Next slide"
-              className="md:hidden w-7 h-7 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center border border-white/25 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <ChevronRight className="w-4 h-4 stroke-[2.2]" />
-            </button>
           </div>
 
-          {/* Right Column: Headline, CTA, and Active Slide Attribution right beside slider controls */}
+          {/* Right Column: Headline, CTA, and Active Slide Attribution */}
           <div className="flex flex-col items-start min-w-0" aria-live="polite">
             <h1
               id="carouselHeading"
@@ -274,7 +229,7 @@ export const HeroCarousel: React.FC = () => {
             </a>
 
             {/* Slide Attribution positioned directly beside slider controls & beneath CTA */}
-            <div className="mt-6 sm:mt-7 font-body text-[14px] leading-[1.45] text-white/90 drop-shadow-xs">
+            <div className="mt-6 sm:mt-7 font-body text-[14px] leading-[1.45] text-white/95 drop-shadow-xs">
               <a
                 href="#recentActivity"
                 onClick={handleCtaClick}
@@ -283,7 +238,7 @@ export const HeroCarousel: React.FC = () => {
               >
                 {activeSlide.bizName}
               </a>
-              <p className="font-body text-[14px] text-white/85">
+              <p className="font-body text-[14px] text-white/90">
                 Photo by{' '}
                 <span className="font-bold text-white" id="carouselAuthorLink">
                   {activeSlide.authorName}
