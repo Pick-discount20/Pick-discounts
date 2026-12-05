@@ -129,7 +129,7 @@
   opacity: 1;
 }
 
-/* Hero Carousel Progress Indicators */
+/* Hero Carousel Progress Indicators & Staggered Entrance */
 @keyframes carouselProgressVertical {
   from { height: 0%; width: 100%; }
   to { height: 100%; width: 100%; }
@@ -140,12 +140,94 @@
   to { width: 100%; height: 100%; }
 }
 
+@keyframes heroIndicatorRevealY {
+  from {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes heroIndicatorRevealX {
+  from {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Masked Left-to-Right Hero Text Emergence (from vertical side indicators) */
+@keyframes heroEmergeHeading {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+    clip-path: inset(0 100% 0 0);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes heroEmergeElement {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+    clip-path: inset(0 100% 0 0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
 .animate-progress-vertical {
   animation: carouselProgressVertical linear forwards;
 }
 
 .animate-progress-horizontal {
   animation: carouselProgressHorizontal linear forwards;
+}
+
+.hero-indicator-stagger {
+  transform-origin: top center;
+  animation: heroIndicatorRevealY 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (max-width: 767px) {
+  .hero-indicator-stagger {
+    transform-origin: left center;
+    animation-name: heroIndicatorRevealX;
+  }
+}
+
+.hero-emerge-heading {
+  animation: heroEmergeHeading 680ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  will-change: transform, opacity, clip-path;
+}
+
+.hero-emerge-cta {
+  animation: heroEmergeElement 580ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+  will-change: transform, opacity, clip-path;
+}
+
+.hero-emerge-attribution {
+  animation: heroEmergeElement 560ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
+  will-change: transform, opacity, clip-path;
 }
 
 /* Smooth motion accessibility settings */
@@ -155,6 +237,16 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .hero-indicator-stagger,
+  .hero-emerge-heading,
+  .hero-emerge-cta,
+  .hero-emerge-attribution {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 }
 

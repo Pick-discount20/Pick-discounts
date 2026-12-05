@@ -6,7 +6,19 @@ import { Play, Pause } from 'lucide-react';
 import { HERO_SLIDES_DATA } from '@/data/quickDiscountData';
 import { getAssetPath } from '@/utils/assetPath';
 
-const SLIDE_DURATION = 5000;
+const SLIDE_DURATION_MS = 4000;
+
+interface NetworkInformationLike {
+  saveData?: boolean;
+  effectiveType?: string;
+  addEventListener?: (type: string, listener: () => void) => void;
+  removeEventListener?: (type: string, listener: () => void) => void;
+}
+
+function getNetworkConnection(): NetworkInformationLike | undefined {
+  if (typeof navigator === 'undefined') return undefined;
+  return (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
+}
 
 function subscribeReducedMotion(callback: () => void) {
   if (typeof window === 'undefined') return () => {};
@@ -24,11 +36,45 @@ function getReducedMotionServerSnapshot() {
   return false;
 }
 
+function subscribeLowBandwidth(callback: () => void) {
+  const conn = getNetworkConnection();
+  if (!conn?.addEventListener) return () => {};
+  conn.addEventListener('change', callback);
+  return () => conn.removeEventListener?.('change', callback);
+}
+
+function getLowBandwidthSnapshot() {
+  const conn = getNetworkConnection();
+  if (!conn) return false;
+  return Boolean(conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g');
+}
+
+function getLowBandwidthServerSnapshot() {
+  return false;
+}
+
+function subscribeTabHidden(callback: () => void) {
+  if (typeof document === 'undefined') return () => {};
+  document.addEventListener('visibilitychange', callback);
+  return () => document.removeEventListener('visibilitychange', callback);
+}
+
+function getTabHiddenSnapshot() {
+  if (typeof document === 'undefined') return false;
+  return document.hidden;
+}
+
+function getTabHiddenServerSnapshot() {
+  return false;
+}
+
 export const HeroCarousel: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [keyCounter, setKeyCounter] = useState(0);
+  const [transitionCount, setTransitionCount] = useState(0);
+  const [readyVideos, setReadyVideos] = useState<Record<string, boolean>>({});
+  const [failedVideos, setFailedVideos] = useState<Record<string, boolean>>({});
+  const [mountedSlides, setMountedSlides] = useState<Record<number, boolean>>({ 0: true });
 
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -36,48 +82,142 @@ export const HeroCarousel: React.FC = () => {
     getReducedMotionServerSnapshot
   );
 
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const totalSlides = HERO_SLIDES_DATA.length;
+  const isLowBandwidth = useSyncExternalStore(
+    subscribeLowBandwidth,
+    getLowBandwidthSnapshot,
+    getLowBandwidthServerSnapshot
+  );
 
-  const clearAutoplay = useCallback(() => {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
+  const isTabHidden = useSyncExternalStore(
+    subscribeTabHidden,
+    getTabHiddenSnapshot,
+    getTabHiddenServerSnapshot
+  );
+
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const prevSlideIndexRef = useRef<number>(0);
+
+  const totalSlides = HERO_SLIDES_DATA.length;
+  const allowVideoPlayback = !prefersReducedMotion && !isLowBandwidth;
+  const isAutoplayActive = !isPaused && !isTabHidden && !prefersReducedMotion && totalSlides > 1;
+
+  const ensureSlidesMounted = useCallback(
+    (index: number) => {
+      const nextIdx = (index + 1) % totalSlides;
+      setMountedSlides((prev) => {
+        if (prev[index] && prev[nextIdx]) return prev;
+        return { ...prev, [index]: true, [nextIdx]: true };
+      });
+    },
+    [totalSlides]
+  );
+
+  const clearScheduledTransition = useCallback(() => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
       timerRef.current = null;
     }
   }, []);
 
-  const goToSlide = useCallback((index: number) => {
-    setCurrentIndex(index);
-    setKeyCounter((prev) => prev + 1);
-  }, []);
+  const goToSlide = useCallback(
+    (index: number) => {
+      const normalized = ((index % totalSlides) + totalSlides) % totalSlides;
+      clearScheduledTransition();
+      setCurrentIndex(normalized);
+      setTransitionCount((prev) => prev + 1);
+      ensureSlidesMounted(normalized);
+    },
+    [totalSlides, clearScheduledTransition, ensureSlidesMounted]
+  );
 
   const nextSlide = useCallback(() => {
+    clearScheduledTransition();
     setCurrentIndex((prev) => (prev + 1) % totalSlides);
-    setKeyCounter((prev) => prev + 1);
-  }, [totalSlides]);
+    setTransitionCount((prev) => prev + 1);
+  }, [totalSlides, clearScheduledTransition]);
 
   const prevSlide = useCallback(() => {
+    clearScheduledTransition();
     setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
-    setKeyCounter((prev) => prev + 1);
-  }, [totalSlides]);
+    setTransitionCount((prev) => prev + 1);
+  }, [totalSlides, clearScheduledTransition]);
 
-  // Autoplay management (5s interval, cleanly reset on indicator interaction)
+  const togglePause = useCallback(() => {
+    setIsPaused((prev) => !prev);
+  }, []);
+
+  // Ensure current and upcoming slide videos are mounted cleanly (never called inside a state updater)
   useEffect(() => {
-    clearAutoplay();
+    if (!allowVideoPlayback) return;
+    const preloadTimer = setTimeout(() => {
+      ensureSlidesMounted(currentIndex);
+    }, 300);
+    return () => clearTimeout(preloadTimer);
+  }, [currentIndex, allowVideoPlayback, ensureSlidesMounted]);
 
-    if (isPaused || isHovered || prefersReducedMotion) {
+  // Single-timer automatic slide progression every 4000ms.
+  // Independent of video playback/loading so slow or failed videos never stall the carousel.
+  useEffect(() => {
+    clearScheduledTransition();
+
+    if (!isAutoplayActive) {
       return;
     }
 
-    timerRef.current = setInterval(() => {
+    timerRef.current = setTimeout(() => {
       setCurrentIndex((prev) => (prev + 1) % totalSlides);
-      setKeyCounter((k) => k + 1);
-    }, SLIDE_DURATION);
+      setTransitionCount((prev) => prev + 1);
+    }, SLIDE_DURATION_MS);
 
     return () => {
-      clearAutoplay();
+      clearScheduledTransition();
     };
-  }, [isPaused, isHovered, prefersReducedMotion, totalSlides, keyCounter, clearAutoplay]);
+  }, [isAutoplayActive, currentIndex, transitionCount, totalSlides, clearScheduledTransition]);
+
+  // Synchronize video playback: play only the active slide's video, pause all inactive videos.
+  useEffect(() => {
+    const slideChanged = prevSlideIndexRef.current !== currentIndex;
+    prevSlideIndexRef.current = currentIndex;
+
+    HERO_SLIDES_DATA.forEach((slide, idx) => {
+      const video = videoRefs.current[idx];
+      if (!video) return;
+
+      const shouldPlay =
+        allowVideoPlayback &&
+        !failedVideos[slide.id] &&
+        idx === currentIndex &&
+        !isPaused &&
+        !isTabHidden;
+
+      if (!shouldPlay) {
+        if (!video.paused) {
+          video.pause();
+        }
+        return;
+      }
+
+      // Restart clip from beginning when newly activated; preserve position when resuming from pause
+      if (slideChanged && video.readyState >= 1) {
+        try {
+          video.currentTime = 0;
+        } catch {
+          // Ignore seek errors while metadata is still settling
+        }
+      }
+
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch((err: unknown) => {
+          const errorName = err instanceof DOMException ? err.name : '';
+          // Ignore AbortError when rapid navigation or pause interrupts an in-flight play()
+          if (errorName === 'AbortError') return;
+          setFailedVideos((prev) => (prev[slide.id] ? prev : { ...prev, [slide.id]: true }));
+        });
+      }
+    });
+  }, [currentIndex, isPaused, isTabHidden, allowVideoPlayback, failedVideos, readyVideos, mountedSlides]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowLeft') {
@@ -88,7 +228,7 @@ export const HeroCarousel: React.FC = () => {
       nextSlide();
     } else if (e.key === ' ') {
       e.preventDefault();
-      setIsPaused((p) => !p);
+      togglePause();
     }
   };
 
@@ -104,22 +244,21 @@ export const HeroCarousel: React.FC = () => {
 
   return (
     <section
-      className="relative w-full h-[560px] sm:h-[580px] min-h-[480px] max-h-[calc(100vh-16px)] overflow-hidden bg-[#f3f4f6] text-white select-none focus:outline-none"
+      className="relative w-full h-[560px] sm:h-[580px] min-h-[480px] max-h-[calc(100vh-16px)] overflow-hidden bg-[#16191d] text-white select-none focus:outline-none"
       aria-label="Featured Services Slideshow"
       aria-roledescription="carousel"
       id="heroCarousel"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocus={() => setIsHovered(true)}
-      onBlur={() => setIsHovered(false)}
     >
-      {/* 1. Background Photographic Slides with Smooth Cross-Fade (all eagerly loaded) */}
+      {/* 1. Background Cinematic Video Layer with Static Poster Fallback */}
       <div className="absolute inset-0 z-[1] overflow-hidden">
         {HERO_SLIDES_DATA.map((slide, idx) => {
           const isActive = idx === currentIndex;
+          const shouldMountVideo = allowVideoPlayback && mountedSlides[idx] && !failedVideos[slide.id];
+          const isVideoReady = !!readyVideos[slide.id] && !failedVideos[slide.id];
           const objectPositionClass = idx === 2 ? 'object-[center_68%]' : 'object-center';
+
           return (
             <div
               key={slide.id}
@@ -128,18 +267,54 @@ export const HeroCarousel: React.FC = () => {
               }`}
               aria-hidden={!isActive}
             >
+              {/* Static Poster & Fallback Image (instant first paint, zero layout shift, reduced-motion / error fallback) */}
               <Image
                 src={getAssetPath(slide.image)}
                 alt={`${slide.bizName} — ${slide.category}`}
                 fill
-                priority
-                loading="eager"
+                priority={idx === 0}
+                loading={idx === 0 ? 'eager' : 'lazy'}
                 sizes="100vw"
                 className={`object-cover ${objectPositionClass} w-full h-full`}
               />
-              {/* Subtle Scrim for Text Contrast */}
+
+              {/* Background Loop Video (fades smoothly over poster once decoded) */}
+              {shouldMountVideo && (
+                <video
+                  ref={(el) => {
+                    videoRefs.current[idx] = el;
+                  }}
+                  src={getAssetPath(slide.video)}
+                  poster={getAssetPath(slide.image)}
+                  autoPlay={idx === 0}
+                  muted
+                  loop
+                  playsInline
+                  preload={idx === 0 ? 'auto' : 'metadata'}
+                  disablePictureInPicture
+                  aria-hidden="true"
+                  onLoadedData={() => {
+                    setReadyVideos((prev) => (prev[slide.id] ? prev : { ...prev, [slide.id]: true }));
+                  }}
+                  onPlaying={() => {
+                    setReadyVideos((prev) => (prev[slide.id] ? prev : { ...prev, [slide.id]: true }));
+                  }}
+                  onError={() => {
+                    setFailedVideos((prev) => (prev[slide.id] ? prev : { ...prev, [slide.id]: true }));
+                  }}
+                  className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ease-out ${
+                    isVideoReady ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              )}
+
+              {/* Controlled Dark Gradient Overlay for Crisp White Text Readability */}
               <div
-                className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-black/10"
+                className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/15"
+                aria-hidden="true"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/35"
                 aria-hidden="true"
               />
             </div>
@@ -147,12 +322,11 @@ export const HeroCarousel: React.FC = () => {
         })}
       </div>
 
-      {/* 2. Carousel Content Layer: Vertical Indicators + Headline, CTA & Attribution (Clearance for transparent overlay header) */}
+      {/* 2. Carousel Content Layer: Staggered Vertical Side Indicators + Emerging Masked Text */}
       <div className="relative z-10 w-full max-w-[1360px] h-full mx-auto px-5 sm:px-10 pt-[132px] md:pt-[110px] pb-10 flex flex-col justify-center">
-        <div className="flex flex-col-reverse md:grid md:grid-cols-[26px_minmax(0,600px)] gap-5 md:gap-6 items-start">
-          {/* Left Column: Vertical Pill Indicators + Pause/Play */}
+        <div className="flex flex-col-reverse md:grid md:grid-cols-[26px_minmax(0,620px)] gap-5 md:gap-6 items-start">
+          {/* Left Column: Staggered Vertical Slide Indicators + Play/Pause */}
           <div className="flex flex-row md:flex-col items-center gap-2.5 md:pt-1.5">
-            {/* Pill Dots */}
             <div className="flex flex-row md:flex-col gap-2" role="tablist" aria-label="Slides">
               {HERO_SLIDES_DATA.map((slide, idx) => {
                 const isActive = idx === currentIndex;
@@ -165,25 +339,30 @@ export const HeroCarousel: React.FC = () => {
                     aria-selected={isActive}
                     aria-label={`Go to slide ${idx + 1}: ${slide.heading}`}
                     onClick={() => goToSlide(idx)}
-                    className="relative w-12 h-2 md:w-[10px] md:h-[54px] rounded-full bg-white/40 hover:bg-white/65 cursor-pointer overflow-hidden transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    style={{ animationDelay: `${idx * 90}ms` }}
+                    className={`hero-indicator-stagger relative w-12 h-2 md:w-[10px] md:h-[54px] rounded-full cursor-pointer overflow-hidden transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                      isActive
+                        ? 'bg-white/55 shadow-[0_0_10px_rgba(255,255,255,0.4)]'
+                        : 'bg-white/30 hover:bg-white/55'
+                    }`}
                   >
                     {isActive && (
                       <span
-                        key={keyCounter}
+                        key={`v-${transitionCount}`}
                         className="absolute top-0 left-0 bg-white rounded-full hidden md:block animate-progress-vertical"
                         style={{
-                          animationDuration: `${SLIDE_DURATION}ms`,
-                          animationPlayState: isPaused || isHovered ? 'paused' : 'running',
+                          animationDuration: `${SLIDE_DURATION_MS}ms`,
+                          animationPlayState: isAutoplayActive ? 'running' : 'paused',
                         }}
                       />
                     )}
                     {isActive && (
                       <span
-                        key={`h-${keyCounter}`}
+                        key={`h-${transitionCount}`}
                         className="absolute top-0 left-0 bg-white rounded-full md:hidden animate-progress-horizontal"
                         style={{
-                          animationDuration: `${SLIDE_DURATION}ms`,
-                          animationPlayState: isPaused || isHovered ? 'paused' : 'running',
+                          animationDuration: `${SLIDE_DURATION_MS}ms`,
+                          animationPlayState: isAutoplayActive ? 'running' : 'paused',
                         }}
                       />
                     )}
@@ -195,9 +374,10 @@ export const HeroCarousel: React.FC = () => {
             {/* Pause / Play Toggle */}
             <button
               type="button"
-              onClick={() => setIsPaused((prev) => !prev)}
+              onClick={togglePause}
               aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
-              className="w-6 h-6 rounded-full bg-black/20 hover:bg-black/40 text-white/95 hover:text-white flex items-center justify-center cursor-pointer transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white border border-white/60"
+              style={{ animationDelay: `${totalSlides * 90}ms` }}
+              className="hero-indicator-stagger w-6 h-6 rounded-full bg-black/25 hover:bg-black/45 text-white/95 hover:text-white flex items-center justify-center cursor-pointer transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white border border-white/60"
             >
               {isPaused ? (
                 <Play className="w-3 h-3 fill-current ml-0.5" />
@@ -207,29 +387,35 @@ export const HeroCarousel: React.FC = () => {
             </button>
           </div>
 
-          {/* Right Column: Headline, CTA, and Active Slide Attribution */}
-          <div className="flex flex-col items-start min-w-0" aria-live="polite">
+          {/* Right Column: Keyed per transition so masked left-to-right text animation replays cleanly */}
+          <div
+            key={`${activeSlide.id}-${transitionCount}`}
+            className="flex flex-col items-start min-w-0 overflow-hidden"
+            aria-live="polite"
+          >
             <h1
               id="carouselHeading"
-              className="font-hero text-[28px] sm:text-[38px] md:text-[42px] lg:text-[48px] font-bold leading-[1.15] tracking-[-0.02em] mb-5 drop-shadow-md"
+              className="hero-emerge-heading font-hero text-[28px] sm:text-[38px] md:text-[42px] lg:text-[48px] font-bold leading-[1.15] tracking-[-0.02em] mb-5 drop-shadow-md"
             >
               {activeSlide.heading}
             </h1>
 
-            <a
-              href="#recentActivity"
-              onClick={handleCtaClick}
-              id="carouselCta"
-              className="inline-flex items-center justify-center gap-2.5 h-[46px] px-[22px] rounded-[4px] bg-[#e60023] hover:bg-[#c90020] text-white font-heading text-[15px] font-semibold transition-colors duration-200 cursor-pointer shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#e60023]"
-            >
-              <svg className="w-[18px] h-[18px] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m21.853 20.355-3.444-3.443a9.428 9.428 0 1 0-16.761-6.171 9.428 9.428 0 0 0 15.348 7.586l3.443 3.442a1 1 0 1 0 1.414-1.414ZM5.82 16.245a7.429 7.429 0 1 1 5.253 2.175 7.38 7.38 0 0 1-5.253-2.176Z" />
-              </svg>
-              <span id="carouselCtaText">{activeSlide.ctaText}</span>
-            </a>
+            <div className="hero-emerge-cta">
+              <a
+                href="#recentActivity"
+                onClick={handleCtaClick}
+                id="carouselCta"
+                className="inline-flex items-center justify-center gap-2.5 h-[46px] px-[22px] rounded-[4px] bg-[#e60023] hover:bg-[#c90020] text-white font-heading text-[15px] font-semibold transition-colors duration-200 cursor-pointer shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#e60023]"
+              >
+                <svg className="w-[18px] h-[18px] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m21.853 20.355-3.444-3.443a9.428 9.428 0 1 0-16.761-6.171 9.428 9.428 0 0 0 15.348 7.586l3.443 3.442a1 1 0 1 0 1.414-1.414ZM5.82 16.245a7.429 7.429 0 1 1 5.253 2.175 7.38 7.38 0 0 1-5.253-2.176Z" />
+                </svg>
+                <span id="carouselCtaText">{activeSlide.ctaText}</span>
+              </a>
+            </div>
 
-            {/* Slide Attribution positioned directly beside slider controls & beneath CTA */}
-            <div className="mt-6 sm:mt-7 font-body text-[14px] leading-[1.45] text-white/95 drop-shadow-xs">
+            {/* Slide Attribution entering last */}
+            <div className="hero-emerge-attribution mt-6 sm:mt-7 font-body text-[14px] leading-[1.45] text-white/95 drop-shadow-xs">
               <a
                 href="#recentActivity"
                 onClick={handleCtaClick}

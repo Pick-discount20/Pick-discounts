@@ -18,6 +18,7 @@ export interface HeroSlideItem {
   authorName: string;
   authorUrl: string;
   image: string;
+  video: string;
 }
 
 export const HERO_SLIDES_DATA: HeroSlideItem[] = [
@@ -32,6 +33,7 @@ export const HERO_SLIDES_DATA: HeroSlideItem[] = [
     authorName: 'Aditya R.',
     authorUrl: '#recentActivity',
     image: '/images/hero/dining.jpg',
+    video: '/videos/hero/dining.mp4',
   },
   {
     id: 'slide-2',
@@ -44,6 +46,7 @@ export const HERO_SLIDES_DATA: HeroSlideItem[] = [
     authorName: 'Pooja N.',
     authorUrl: '#recentActivity',
     image: '/images/hero/boutique-retail.jpg',
+    video: '/videos/hero/boutique-retail.mp4',
   },
   {
     id: 'slide-3',
@@ -56,6 +59,7 @@ export const HERO_SLIDES_DATA: HeroSlideItem[] = [
     authorName: 'Siddharth K.',
     authorUrl: '#recentActivity',
     image: '/images/hero/automotive.jpg',
+    video: '/videos/hero/automotive.mp4',
   },
 ];
 

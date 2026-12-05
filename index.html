@@ -29,7 +29,7 @@
       --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --container: 1360px;
-      --slide-ms: 5000ms;
+      --slide-ms: 4000ms;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -152,7 +152,7 @@
       min-height: 480px;
       max-height: calc(100vh - 16px);
       overflow: hidden;
-      background: #f3f4f6;
+      background: #16191d;
       color: #ffffff;
     }
     .carousel__slides { position: absolute; inset: 0; z-index: 1; }
@@ -164,18 +164,29 @@
       transition: opacity 0.7s ease-in-out;
     }
     .carousel__slide.is-active { opacity: 1; pointer-events: auto; z-index: 2; }
-    .carousel__slide img {
+    .carousel__slide img,
+    .carousel__slide video {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
       display: block;
     }
+    .carousel__slide video {
+      opacity: 0;
+      transition: opacity 0.5s ease-out;
+    }
+    .carousel__slide video.is-ready { opacity: 1; }
     .carousel__slide::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.1) 100%);
+      z-index: 2;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 55%, rgba(0, 0, 0, 0.15) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.35) 100%);
     }
 
     .carousel__content {
@@ -191,7 +202,7 @@
     }
     .carousel__main {
       display: grid;
-      grid-template-columns: 26px minmax(0, 600px);
+      grid-template-columns: 26px minmax(0, 620px);
       column-gap: 24px;
       align-items: start;
     }
@@ -209,11 +220,18 @@
       height: 54px;
       border: 0;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.3);
       cursor: pointer;
       overflow: hidden;
+      transform-origin: top center;
+      animation: indicatorRevealY 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .carousel__dot:hover { background: rgba(255, 255, 255, 0.65); }
+    .carousel__dot.is-active {
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+    .carousel__dot:hover { background: rgba(255, 255, 255, 0.6); }
     .carousel__dot-fill {
       position: absolute;
       top: 0;
@@ -227,6 +245,18 @@
     .carousel.is-paused .carousel__dot.is-active .carousel__dot-fill { animation-play-state: paused; }
     @keyframes fillY { to { height: 100%; } }
     @keyframes fillX { to { width: 100%; } }
+    @keyframes indicatorRevealY { from { opacity: 0; transform: scaleY(0.15); } to { opacity: 1; transform: scaleY(1); } }
+    @keyframes indicatorRevealX { from { opacity: 0; transform: scaleX(0.15); } to { opacity: 1; transform: scaleX(1); } }
+    @keyframes heroEmergeHeading {
+      0% { opacity: 0; transform: translate3d(-28px, 0, 0); clip-path: inset(0 100% 0 0); }
+      25% { opacity: 1; }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(0 0% 0 0); }
+    }
+    @keyframes heroEmergeElement {
+      0% { opacity: 0; transform: translate3d(-18px, 0, 0); clip-path: inset(0 100% 0 0); }
+      30% { opacity: 1; }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(0 0% 0 0); }
+    }
 
     .carousel__pause {
       display: inline-flex;
@@ -236,7 +266,7 @@
       height: 24px;
       border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.25);
       color: #ffffff;
       cursor: pointer;
     }
@@ -244,7 +274,7 @@
     .carousel.is-paused .carousel__pause .icon-pause { display: none; }
     .carousel.is-paused .carousel__pause .icon-play { display: block; }
 
-    .carousel__text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .carousel__text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; overflow: hidden; }
     .carousel__heading {
       font-size: clamp(1.875rem, 4vw, 3rem);
       font-weight: 700;
@@ -252,6 +282,9 @@
       letter-spacing: -0.02em;
       margin-bottom: 20px;
     }
+    .carousel__heading.is-animating { animation: heroEmergeHeading 680ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+    .carousel__cta.is-animating { animation: heroEmergeElement 580ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
+    .carousel__attribution.is-animating { animation: heroEmergeElement 560ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both; }
     .carousel__cta {
       display: inline-flex;
       align-items: center;
@@ -436,7 +469,13 @@
       .activity__grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .carousel__slide { transition: none; }
+      .carousel__slide, .carousel__slide video { transition: none; }
+      .carousel__dot, .carousel__heading.is-animating, .carousel__cta.is-animating, .carousel__attribution.is-animating {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
       .carousel__dot.is-active .carousel__dot-fill { animation: none; height: 100%; width: 100%; }
     }
   </style>
@@ -520,6 +559,7 @@
           biz: 'Royal Spice Heritage Bistro',
           author: 'Aditya R.',
           image: './public/images/hero/dining.jpg',
+          video: './public/videos/hero/dining.mp4',
           fallback: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80',
           position: 'center'
         },
@@ -529,6 +569,7 @@
           biz: 'Mysore Heritage Weaves & Silks',
           author: 'Pooja N.',
           image: './public/images/hero/boutique-retail.jpg',
+          video: './public/videos/hero/boutique-retail.mp4',
           fallback: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80',
           position: 'center'
         },
@@ -538,33 +579,52 @@
           biz: 'Apex Precision Auto Detailing',
           author: 'Siddharth K.',
           image: './public/images/hero/automotive.jpg',
+          video: './public/videos/hero/automotive.mp4',
           fallback: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=1600&q=80',
           position: 'center 68%'
         }
       ];
 
+      var reducedMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var slideBox = document.getElementById('heroSlides');
       var dotBox = document.getElementById('heroDots');
+      var videoEls = [];
       slides.forEach(function (s, i) {
         var d = document.createElement('div');
         d.className = 'carousel__slide' + (i ? '' : ' is-active');
         var img = document.createElement('img');
         img.src = s.image;
         img.alt = s.biz;
-        img.loading = 'eager';
+        img.loading = i === 0 ? 'eager' : 'lazy';
         img.decoding = 'async';
         img.style.objectPosition = s.position || 'center';
         img.onerror = function () {
-          if (img.src !== s.fallback) {
-            img.src = s.fallback;
-          }
+          if (img.src !== s.fallback) img.src = s.fallback;
         };
         d.appendChild(img);
+
+        var vid = null;
+        if (!reducedMotion) {
+          vid = document.createElement('video');
+          vid.src = s.video;
+          vid.poster = s.image;
+          vid.muted = true;
+          vid.loop = true;
+          vid.playsInline = true;
+          vid.preload = i === 0 ? 'auto' : 'metadata';
+          vid.setAttribute('aria-hidden', 'true');
+          vid.addEventListener('loadeddata', function () { vid.classList.add('is-ready'); });
+          vid.addEventListener('playing', function () { vid.classList.add('is-ready'); });
+          vid.addEventListener('error', function () { vid.style.display = 'none'; });
+          d.appendChild(vid);
+        }
+        videoEls.push(vid);
         slideBox.appendChild(d);
 
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'carousel__dot' + (i ? '' : ' is-active');
+        b.style.animationDelay = (i * 90) + 'ms';
         b.setAttribute('aria-label', 'Slide ' + (i + 1) + ': ' + s.title);
         b.setAttribute('aria-current', i ? 'false' : 'true');
         b.innerHTML = '<span class="carousel__dot-fill"></span>';
@@ -572,16 +632,42 @@
         dotBox.appendChild(b);
       });
 
-      var DUR = 5000, cur = 0, userPaused = false, hoverPaused = false, paused = false, timer = null, started = 0, remaining = DUR;
+      var DUR = 4000, cur = 0, userPaused = false, tabHidden = document.hidden, paused = false, timer = null;
       var hero = document.getElementById('heroCarousel');
       var pauseBtn = document.getElementById('pauseBtn');
       var slideEls = slideBox.children;
       var dotEls = dotBox.children;
+      var titleEl = document.getElementById('heroTitle');
+      var ctaEl = document.getElementById('heroCta');
+      var attrEl = document.querySelector('.carousel__attribution');
+
+      function replayTextAnimation() {
+        [titleEl, ctaEl, attrEl].forEach(function (el) {
+          el.classList.remove('is-animating');
+          void el.offsetWidth;
+          el.classList.add('is-animating');
+        });
+      }
+
+      function syncVideos(resetActive) {
+        videoEls.forEach(function (v, idx) {
+          if (!v) return;
+          if (idx === cur && !paused && !reducedMotion) {
+            if (resetActive && v.readyState >= 1) {
+              try { v.currentTime = 0; } catch (e) {}
+            }
+            var p = v.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          } else if (!v.paused) {
+            v.pause();
+          }
+        });
+      }
 
       function schedule(ms) {
         clearTimeout(timer);
-        if (paused) return;
-        started = performance.now();
+        timer = null;
+        if (paused || reducedMotion) return;
         timer = setTimeout(function () { go(cur + 1); }, ms);
       }
 
@@ -595,37 +681,41 @@
         }
         void dotEls[cur].offsetWidth;
         dotEls[cur].classList.add('is-active');
-        document.getElementById('heroTitle').textContent = s.title;
+        titleEl.textContent = s.title;
         document.getElementById('heroCtaText').textContent = s.cta;
         document.getElementById('heroBiz').textContent = s.biz;
         document.getElementById('heroAuthor').textContent = s.author;
-        remaining = DUR;
-        schedule(remaining);
+        replayTextAnimation();
+        syncVideos(true);
+        schedule(DUR);
       }
 
       function syncPause() {
-        var p = userPaused || hoverPaused;
-        if (p === paused) return;
+        var p = userPaused || tabHidden || reducedMotion;
         paused = p;
         hero.classList.toggle('is-paused', p);
+        syncVideos(false);
         if (p) {
           clearTimeout(timer);
-          remaining = Math.max(0, remaining - (performance.now() - started));
+          timer = null;
         } else {
-          schedule(remaining);
+          schedule(DUR);
         }
       }
 
       pauseBtn.addEventListener('click', function () {
         userPaused = !userPaused;
-        pauseBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+        pauseBtn.setAttribute('aria-label', userPaused ? 'Resume slideshow' : 'Pause slideshow');
         syncPause();
       });
-      hero.addEventListener('mouseenter', function () { hoverPaused = true; syncPause(); });
-      hero.addEventListener('mouseleave', function () { hoverPaused = false; syncPause(); });
+      document.addEventListener('visibilitychange', function () {
+        tabHidden = document.hidden;
+        syncPause();
+      });
       hero.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+        else if (e.key === ' ') { e.preventDefault(); pauseBtn.click(); }
       });
 
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
