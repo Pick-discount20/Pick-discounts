@@ -4,6 +4,7 @@ import React from 'react';
 import { Header } from '@/components/quick/Header';
 import { HeroCarousel } from '@/components/quick/HeroCarousel';
 import { RecentActivity } from '@/components/quick/RecentActivity';
+import { ExclusiveLocalOffers } from '@/components/offers/ExclusiveLocalOffers';
 
 export default function HomePage() {
   return (
@@ -15,8 +16,11 @@ export default function HomePage() {
         {/* 2. Full-bleed Photographic Hero Carousel starting from top of page */}
         <HeroCarousel />
 
-        {/* 3. Recent Activity Section (final visible content on the page) */}
+        {/* 3. Recent Activity Section */}
         <RecentActivity />
+
+        {/* 4. Exclusive Local Offers Horizontal Category Carousel */}
+        <ExclusiveLocalOffers />
       </main>
     </div>
   );

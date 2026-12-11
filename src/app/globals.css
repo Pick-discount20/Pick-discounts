@@ -265,3 +265,37 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #9ca3af;
 }
+
+/* Exclusive Local Offers horizontal carousel helpers */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pointer-only hover interactions (disabled automatically on touch devices) */
+@media (hover: hover) and (pointer: fine) {
+  .offer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 36px -12px rgba(16, 24, 40, 0.34), 0 8px 16px -6px rgba(16, 24, 40, 0.16);
+  }
+
+  .offer-card:hover .offer-card-image {
+    transform: scale(1.06);
+  }
+
+  .offer-card:hover .offer-card-arrow,
+  .offer-card-arrow:hover {
+    background-color: #e60023;
+    border-color: #e60023;
+    color: #ffffff;
+  }
+
+  .carousel-nav-btn:not(:disabled):hover {
+    background-color: #e60023;
+    border-color: #e60023;
+    color: #ffffff;
+  }
+}

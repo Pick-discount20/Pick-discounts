@@ -72,11 +72,12 @@ export interface ActivityCardItem {
   time: string;
   photoCount?: number;
   bizName: string;
-  bizUrl: string;
+  bizUrl?: string;
   rating: number;
   reviewCount?: number;
   price?: string;
   categories?: string;
+  isDevelopmentPlaceholder?: boolean;
   galleryImages?: {
     url: string;
     alt: string;
@@ -103,11 +104,11 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
     time: 'Just now',
     photoCount: 7,
     bizName: 'Tandoor & Wok Bistro',
-    bizUrl: '#recentActivity',
     rating: 4,
     reviewCount: 482,
     price: '₹₹',
     categories: 'North Indian, Tandoori, Asian Delights',
+    isDevelopmentPlaceholder: true,
     galleryImages: [
       {
         url: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80',
@@ -120,6 +121,12 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
         initialLikes: 0,
       },
     ],
+    reactions: {
+      helpful: 0,
+      thanks: 0,
+      love: 0,
+      wow: 0,
+    },
   },
 
   // Card 2: Review (GreenLeaf Organic Market)
@@ -131,8 +138,8 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
     avatarBg: '#c2562b',
     time: 'Just now',
     bizName: 'GreenLeaf Organic Supermarket',
-    bizUrl: '#recentActivity',
     rating: 4,
+    isDevelopmentPlaceholder: true,
     heroImage: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80',
     reviewParagraphs: [
       'Product Selection & Quality: Exceptional curation of cold-pressed organic oils, farm-fresh hydroponic greens, and artisanal whole-grain sourdough loaves. Everything is clearly labeled with harvest dates.',
@@ -158,11 +165,11 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
     time: '2 minutes ago',
     photoCount: 4,
     bizName: 'FabIndus Handloom & Heritage Crafts',
-    bizUrl: '#recentActivity',
     rating: 5,
     reviewCount: 310,
     price: '₹₹₹',
     categories: 'Handcrafted Apparel, Silk Sarees, Home Décor',
+    isDevelopmentPlaceholder: true,
     galleryImages: [
       {
         url: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80',
@@ -175,6 +182,12 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
         initialLikes: 0,
       },
     ],
+    reactions: {
+      helpful: 0,
+      thanks: 0,
+      love: 0,
+      wow: 0,
+    },
   },
 
   // Card 4: Review (The Roastery Coffee House)
@@ -186,8 +199,8 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
     avatarBg: '#7a3f8f',
     time: '5 minutes ago',
     bizName: 'The Roastery Coffee House & Bakery',
-    bizUrl: '#recentActivity',
     rating: 5,
+    isDevelopmentPlaceholder: true,
     heroImage: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
     reviewParagraphs: [
       'Single-Origin Brews: Their pour-over coffee using Chikmagalur washed beans is easily among the smoothest in the city. Subtle floral notes with zero harsh acidity.',
@@ -213,11 +226,11 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
     time: '8 minutes ago',
     photoCount: 6,
     bizName: 'Aura Botanical Wellness & Day Spa',
-    bizUrl: '#recentActivity',
     rating: 5,
     reviewCount: 195,
     price: '₹₹₹',
     categories: 'Ayurvedic Therapies, Organic Skincare, Day Spa',
+    isDevelopmentPlaceholder: true,
     galleryImages: [
       {
         url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80',
@@ -230,6 +243,12 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
         initialLikes: 0,
       },
     ],
+    reactions: {
+      helpful: 0,
+      thanks: 0,
+      love: 0,
+      wow: 0,
+    },
   },
 
   // Card 6: Review (Apex Orthodontics & Dental Care)
@@ -241,8 +260,8 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
     avatarBg: '#a83a5b',
     time: '12 minutes ago',
     bizName: 'Apex Orthodontics & Dental Care',
-    bizUrl: '#recentActivity',
     rating: 5,
+    isDevelopmentPlaceholder: true,
     heroImage: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80',
     reviewParagraphs: [
       'Clinical Precision: Visited for routine scaling and a digital 3D aligner consultation. Dr. Rajesh provided an exceptionally thorough breakdown of treatment options.',
@@ -268,11 +287,11 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
     time: '18 minutes ago',
     photoCount: 5,
     bizName: 'Gearhead Performance Studio',
-    bizUrl: '#recentActivity',
     rating: 4,
     reviewCount: 164,
     price: '₹₹',
     categories: 'Ceramic Coating, Multi-Brand Auto Care, Detailing',
+    isDevelopmentPlaceholder: true,
     galleryImages: [
       {
         url: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80',
@@ -285,6 +304,12 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
         initialLikes: 0,
       },
     ],
+    reactions: {
+      helpful: 0,
+      thanks: 0,
+      love: 0,
+      wow: 0,
+    },
   },
 
   // Card 8: Review (Coastal Curry Leaf Coastal Diner)
@@ -296,8 +321,8 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
     avatarBg: '#c2562b',
     time: '24 minutes ago',
     bizName: 'Coastal Curry Leaf Diner',
-    bizUrl: '#recentActivity',
     rating: 4,
+    isDevelopmentPlaceholder: true,
     heroImage: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80',
     reviewParagraphs: [
       'Authentic Coastal Flavors: Visited on a Friday evening. The Kundapura ghee roast and tender coconut payasam were deeply flavorful and fragrant.',
@@ -323,10 +348,16 @@ export const ACTIVITY_CARDS_DATA: ActivityCardItem[] = [
     time: '30 minutes ago',
     photoCount: 8,
     bizName: 'Sunset Woodcraft & Interior Design',
-    bizUrl: '#recentActivity',
     rating: 4,
     reviewCount: 98,
     price: '₹₹₹',
     categories: 'Custom Solid Wood Furniture, Modular Interiors',
+    isDevelopmentPlaceholder: true,
+    reactions: {
+      helpful: 0,
+      thanks: 0,
+      love: 0,
+      wow: 0,
+    },
   },
 ];
