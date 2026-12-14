@@ -59,14 +59,14 @@ export const OfferCategoryCard: React.FC<OfferCategoryCardProps> = ({
         <div className="shrink-0">
           <h3
             data-offer-heading
-            className="font-heading text-[22px] font-bold text-white leading-[1.2] tracking-[-0.015em] [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]"
+            className="font-heading text-[23px] sm:text-[24px] font-bold text-white leading-[1.18] tracking-[-0.018em] break-words [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]"
           >
             {category.name}
           </h3>
 
           <p
             data-offer-caption
-            className="font-body text-[13.5px] text-white/95 leading-[1.45] mt-2 [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]"
+            className="font-body text-[14px] font-normal text-white/95 leading-[1.5] mt-2 [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]"
           >
             {category.caption}
           </p>
@@ -79,7 +79,7 @@ export const OfferCategoryCard: React.FC<OfferCategoryCardProps> = ({
         >
           <span
             data-offer-cta
-            className="font-heading text-[13.5px] font-semibold text-white leading-snug tracking-[0.005em] [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]"
+            className="font-heading text-[14px] font-semibold text-white leading-snug tracking-[0.005em] [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]"
           >
             {category.ctaLabel}
           </span>

@@ -45,10 +45,10 @@ export const ActivityReactionBar: React.FC<ActivityReactionBarProps> = ({
             aria-pressed={isActive}
             data-reaction-type={key}
             data-reaction-count={count}
-            className={`inline-flex items-center justify-center gap-1.5 h-[32px] min-w-[54px] px-2.5 rounded-full border text-[12px] font-medium transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631] focus-visible:ring-offset-1 ${
+            className={`inline-flex items-center justify-center gap-1.5 h-[32px] min-w-[54px] px-2.5 rounded-full border text-[12px] transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep focus-visible:ring-offset-1 ${
               isActive
-                ? 'border-[#1E5631]/40 bg-[#1E5631]/10 text-[#1E5631]'
-                : 'border-[#e6e8ec] bg-[#fafbfc] text-[#5c6470] hover:border-[#cfd5df] hover:bg-[#f2f4f7] hover:text-[#1f2937]'
+                ? 'border-forest-deep bg-white text-forest-deep font-semibold shadow-xs'
+                : 'border-[#e6e8ec] bg-white text-[#5c6470] font-medium hover:border-forest-deep hover:bg-white hover:text-forest-deep'
             }`}
           >
             <Icon

@@ -88,14 +88,14 @@ export const ExclusiveLocalOffers: React.FC<ExclusiveLocalOffersProps> = ({
     <section
       id="exclusiveLocalOffers"
       aria-labelledby="exclusive-local-offers-heading"
-      className="w-full bg-white text-[#111827] font-body py-12 sm:py-16 px-5 sm:px-8 lg:px-10 overflow-x-clip"
+      className="w-full bg-white text-[#111827] font-body pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pt-9 lg:pb-14 px-5 sm:px-8 lg:px-10 overflow-x-clip"
     >
       <div className="max-w-[1280px] mx-auto">
         {/* Header: Left-Aligned Heading + Top-Right Circular Previous/Next Controls */}
-        <header className="flex items-center justify-between gap-4 mb-7 sm:mb-8">
+        <header className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
           <h2
             id="exclusive-local-offers-heading"
-            className="font-heading text-[26px] sm:text-[30px] font-bold text-[#111827] tracking-[-0.02em] leading-[1.2]"
+            className="font-heading text-[28px] sm:text-[32px] lg:text-[34px] font-bold text-[#111827] tracking-[-0.022em] leading-[1.18]"
           >
             {EXCLUSIVE_OFFERS_HEADING}
           </h2>

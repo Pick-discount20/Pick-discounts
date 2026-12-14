@@ -1,11 +1,11 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
+  ALL_RECENT_ACTIVITIES,
   ActivityCardItem,
-  EXPLORE_ACTIVITY_ROUTE,
   FEATURED_RECENT_ACTIVITIES,
   RECENT_ACTIVITY_CAPTION,
   RECENT_ACTIVITY_HEADING,
@@ -13,10 +13,12 @@ import {
 } from '@/data/recentActivityData';
 import { ActivityCard } from './ActivityCard';
 
+const PAGE_SIZE = 6;
+
 interface RecentActivitySectionProps {
   /**
-   * 'page' renders the dedicated Recent Activity page layout (with h1 and subtle left back arrow).
-   * 'section' renders the embedded homepage section (with h2 linking to the Recent Activity page).
+   * 'page' renders the dedicated Recent Activity page layout (with h1, all available records paginated, and single Back to Home pill).
+   * 'section' renders the embedded homepage section (with 3 featured cards and unified Explore pill linking to /recent-activity/).
    */
   variant?: 'page' | 'section';
   activities?: ActivityCardItem[];
@@ -24,10 +26,18 @@ interface RecentActivitySectionProps {
 
 export const RecentActivitySection: React.FC<RecentActivitySectionProps> = ({
   variant = 'page',
-  activities = FEATURED_RECENT_ACTIVITIES,
+  activities,
 }) => {
-  const featuredCards = activities.slice(0, 3);
   const isDedicatedPage = variant === 'page';
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  const sourceActivities =
+    activities ?? (isDedicatedPage ? ALL_RECENT_ACTIVITIES : FEATURED_RECENT_ACTIVITIES);
+
+  const displayedCards = isDedicatedPage
+    ? sourceActivities.slice(0, visibleCount)
+    : sourceActivities.slice(0, 3);
+  const hasMore = isDedicatedPage && visibleCount < sourceActivities.length;
 
   return (
     <section
@@ -35,79 +45,95 @@ export const RecentActivitySection: React.FC<RecentActivitySectionProps> = ({
       aria-labelledby="recent-activity-heading"
       className={`w-full bg-[#f8f9fb] text-[#111827] font-body ${
         isDedicatedPage
-          ? 'min-h-screen py-10 sm:py-14 px-5 sm:px-8 lg:px-10'
-          : 'py-12 sm:py-16 px-5 sm:px-8 lg:px-10'
+          ? 'min-h-screen py-8 sm:py-11 px-5 sm:px-8 lg:px-10'
+          : 'pt-7 pb-6 sm:pt-9 sm:pb-7 lg:pt-10 lg:pb-8 px-5 sm:px-8 lg:px-10'
       }`}
     >
       <div className="max-w-[1280px] mx-auto">
-        {/* Clean Uncluttered Header: Left Arrow (page) + Left Heading/Caption + Right Explore Link */}
-        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div className="flex items-start gap-3.5 min-w-0">
-            {isDedicatedPage && (
-              <Link
-                href="/"
-                aria-label="Back to Home"
-                data-back-arrow
-                className="mt-0.5 w-9 h-9 rounded-full bg-white border border-[#e6e8ec] text-[#4b5563] hover:text-[#1E5631] hover:border-[#cfd5df] shadow-[0_2px_6px_rgba(16,24,40,0.05)] inline-flex items-center justify-center transition-colors duration-150 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631]"
+        {/* Clean Uncluttered Header: Left Heading/Caption + Right Unified Glassmorphism Pill */}
+        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-6">
+          <div className="min-w-0">
+            {isDedicatedPage ? (
+              <h1
+                id="recent-activity-heading"
+                className="font-heading text-[30px] sm:text-[34px] lg:text-[36px] font-bold text-[#111827] tracking-[-0.022em] leading-[1.18]"
               >
-                <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-              </Link>
-            )}
-
-            <div className="min-w-0">
-              {isDedicatedPage ? (
-                <h1
-                  id="recent-activity-heading"
-                  className="font-heading text-[28px] sm:text-[32px] font-bold text-[#111827] tracking-[-0.02em] leading-[1.2]"
+                {RECENT_ACTIVITY_HEADING}
+              </h1>
+            ) : (
+              <h2
+                id="recent-activity-heading"
+                className="font-heading text-[28px] sm:text-[32px] lg:text-[34px] font-bold text-[#111827] tracking-[-0.022em] leading-[1.18]"
+              >
+                <Link
+                  href={RECENT_ACTIVITY_ROUTE}
+                  className="hover:text-forest-deep transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep rounded-xs"
                 >
                   {RECENT_ACTIVITY_HEADING}
-                </h1>
-              ) : (
-                <h2
-                  id="recent-activity-heading"
-                  className="font-heading text-[26px] sm:text-[30px] font-bold text-[#111827] tracking-[-0.02em] leading-[1.2]"
-                >
-                  <Link
-                    href={RECENT_ACTIVITY_ROUTE}
-                    className="hover:text-[#1E5631] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631] rounded-xs"
-                  >
-                    {RECENT_ACTIVITY_HEADING}
-                  </Link>
-                </h2>
-              )}
+                </Link>
+              </h2>
+            )}
 
-              <p className="font-body text-[14px] text-[#6b7280] mt-1.5 leading-[1.45]">
-                {RECENT_ACTIVITY_CAPTION}
-              </p>
-            </div>
+            <p className="font-body text-[14.5px] sm:text-[15.5px] text-[#5c6470] mt-1.5 leading-[1.5]">
+              {RECENT_ACTIVITY_CAPTION}
+            </p>
           </div>
 
-          {/* Right-aligned Explore action with right-facing arrow */}
-          <div className="shrink-0 self-end sm:self-auto sm:pb-0.5">
-            <Link
-              href={EXPLORE_ACTIVITY_ROUTE}
-              data-explore-link
-              className="inline-flex items-center gap-1.5 font-heading text-[14.5px] font-semibold text-[#1f2937] hover:text-[#1E5631] transition-colors duration-150 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631] rounded-xs"
-            >
-              <span>Explore</span>
-              <ArrowRight
-                className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-            </Link>
+          {/* Right-aligned Unified Glassmorphism Navigation Control */}
+          <div className="shrink-0 self-end sm:self-auto">
+            {isDedicatedPage ? (
+              <Link
+                href="/"
+                data-back-to-home
+                aria-label="Back to Home"
+                className="glass-nav-pill font-heading text-[14px] font-semibold leading-none whitespace-nowrap cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep focus-visible:ring-offset-2"
+              >
+                <ArrowLeft
+                  className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+                <span>Back to Home</span>
+              </Link>
+            ) : (
+              <Link
+                href={`${RECENT_ACTIVITY_ROUTE}/`}
+                data-explore-link
+                aria-label="Explore Recent Activity"
+                className="glass-nav-pill font-heading text-[14px] font-semibold leading-none whitespace-nowrap cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep focus-visible:ring-offset-2"
+              >
+                <span>Explore</span>
+                <ArrowRight
+                  className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+              </Link>
+            )}
           </div>
         </header>
 
-        {/* Exactly Three Equal-Dimension Activity Cards (1 row on desktop, 2 cols on tablet, 1 col on mobile) */}
+        {/* Equal-Dimension Activity Cards (1 row on desktop for homepage, paginated full grid on dedicated page) */}
         <div
           data-activity-grid
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
         >
-          {featuredCards.map((card) => (
+          {displayedCards.map((card) => (
             <ActivityCard key={card.id} card={card} />
           ))}
         </div>
+
+        {hasMore && (
+          <div className="mt-9 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+              className="glass-nav-pill font-heading text-[14px] font-semibold leading-none px-6 py-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep focus-visible:ring-offset-2"
+            >
+              Load more activity
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

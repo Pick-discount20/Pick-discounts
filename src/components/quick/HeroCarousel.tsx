@@ -244,7 +244,7 @@ export const HeroCarousel: React.FC = () => {
 
   return (
     <section
-      className="relative w-full h-[560px] sm:h-[580px] min-h-[480px] max-h-[calc(100vh-16px)] overflow-hidden bg-[#16191d] text-white select-none focus:outline-none"
+      className="relative w-full h-[clamp(480px,68vh,720px)] md:h-[clamp(540px,70vh,760px)] lg:h-[clamp(620px,78vh,840px)] max-h-[calc(100vh-16px)] overflow-hidden bg-[#16191d] text-white select-none focus:outline-none"
       aria-label="Featured Services Slideshow"
       aria-roledescription="carousel"
       id="heroCarousel"
@@ -323,7 +323,7 @@ export const HeroCarousel: React.FC = () => {
       </div>
 
       {/* 2. Carousel Content Layer: Staggered Vertical Side Indicators + Emerging Masked Text */}
-      <div className="relative z-10 w-full max-w-[1360px] h-full mx-auto px-5 sm:px-10 pt-[132px] md:pt-[110px] pb-10 flex flex-col justify-center">
+      <div className="relative z-10 w-full max-w-[1360px] h-full mx-auto px-5 sm:px-10 pt-[116px] md:pt-[112px] pb-[112px] sm:pb-[108px] lg:pb-[128px] flex flex-col justify-center">
         <div className="flex flex-col-reverse md:grid md:grid-cols-[26px_minmax(0,620px)] gap-5 md:gap-6 items-start">
           {/* Left Column: Staggered Vertical Slide Indicators + Play/Pause */}
           <div className="flex flex-row md:flex-col items-center gap-2.5 md:pt-1.5">
@@ -395,7 +395,7 @@ export const HeroCarousel: React.FC = () => {
           >
             <h1
               id="carouselHeading"
-              className="hero-emerge-heading font-hero text-[28px] sm:text-[38px] md:text-[42px] lg:text-[48px] font-bold leading-[1.15] tracking-[-0.02em] mb-5 drop-shadow-md"
+              className="hero-emerge-heading font-hero text-[30px] sm:text-[40px] md:text-[46px] lg:text-[52px] font-bold leading-[1.12] tracking-[-0.025em] mb-5 drop-shadow-md"
             >
               {activeSlide.heading}
             </h1>
@@ -413,26 +413,30 @@ export const HeroCarousel: React.FC = () => {
                 <span id="carouselCtaText">{activeSlide.ctaText}</span>
               </a>
             </div>
-
-            {/* Slide Attribution entering last */}
-            <div className="hero-emerge-attribution mt-6 sm:mt-7 font-body text-[14px] leading-[1.45] text-white/95 drop-shadow-xs">
-              <a
-                href="#recentActivity"
-                onClick={handleCtaClick}
-                className="block font-heading text-[14px] font-bold text-white hover:underline cursor-pointer"
-                id="carouselBizLink"
-              >
-                {activeSlide.bizName}
-              </a>
-              <p className="font-body text-[14px] text-white/90">
-                Photo by{' '}
-                <span className="font-bold text-white" id="carouselAuthorLink">
-                  {activeSlide.authorName}
-                </span>
-              </p>
-            </div>
           </div>
         </div>
+      </div>
+
+      {/* 3. Compact Bottom-Right Glassmorphism Photo Attribution Panel */}
+      <div
+        key={`attr-${activeSlide.id}-${transitionCount}`}
+        data-hero-attribution
+        className="hero-emerge-attribution absolute z-20 bottom-4 right-5 sm:bottom-6 sm:right-7 lg:bottom-7 lg:right-10 w-[calc(100%-2.5rem)] max-w-[236px] sm:w-[248px] lg:w-[272px] sm:max-w-none rounded-[14px] bg-[#14181c]/60 backdrop-blur-md border border-white/20 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] px-3.5 py-2.5 sm:px-4 sm:py-3"
+      >
+        <a
+          href="#recentActivity"
+          onClick={handleCtaClick}
+          className="block font-heading text-[13.5px] sm:text-[14px] font-semibold leading-[1.3] text-white hover:underline cursor-pointer truncate"
+          id="carouselBizLink"
+        >
+          {activeSlide.bizName}
+        </a>
+        <p className="font-body text-[12px] sm:text-[12.5px] leading-[1.4] text-white/75 mt-0.5 truncate">
+          Photo by{' '}
+          <span className="font-medium text-white/90" id="carouselAuthorLink">
+            {activeSlide.authorName}
+          </span>
+        </p>
       </div>
     </section>
   );

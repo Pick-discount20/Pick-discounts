@@ -80,7 +80,7 @@ export const ActivityGalleryModal: React.FC<ActivityGalleryModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close photo gallery"
-            className="w-8 h-8 rounded-full border border-[#e6e8ec] bg-[#fafbfc] hover:bg-[#f2f4f7] text-[#4b5563] hover:text-[#111827] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631]"
+            className="w-8 h-8 rounded-full border border-[#e6e8ec] bg-[#fafbfc] hover:bg-[#f2f4f7] text-[#4b5563] hover:text-[#111827] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -114,7 +114,7 @@ export const ActivityGalleryModal: React.FC<ActivityGalleryModalProps> = ({
                       )
                     }
                     aria-label="Previous photo"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1f2937] shadow-md inline-flex items-center justify-center cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631]"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1f2937] shadow-md inline-flex items-center justify-center cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep"
                   >
                     <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -126,7 +126,7 @@ export const ActivityGalleryModal: React.FC<ActivityGalleryModalProps> = ({
                       )
                     }
                     aria-label="Next photo"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1f2937] shadow-md inline-flex items-center justify-center cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1f2937] shadow-md inline-flex items-center justify-center cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep"
                   >
                     <ChevronRight className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -165,7 +165,7 @@ export const ActivityGalleryModal: React.FC<ActivityGalleryModalProps> = ({
                     aria-label={`View photo ${idx + 1}: ${img.alt}`}
                     className={`relative w-14 h-14 rounded-[10px] overflow-hidden border-2 shrink-0 cursor-pointer transition-all ${
                       idx === activeIndex
-                        ? 'border-[#1E5631] opacity-100'
+                        ? 'border-forest-deep opacity-100'
                         : 'border-transparent opacity-65 hover:opacity-100'
                     }`}
                   >

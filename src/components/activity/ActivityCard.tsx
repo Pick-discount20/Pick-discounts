@@ -64,7 +64,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
 
   const renderBusinessName = () => {
     const baseClasses =
-      'block font-heading text-[15.5px] font-bold text-[#111827] leading-[1.3] truncate transition-colors duration-200 hover:text-[#1E5631]';
+      'inline-block max-w-full font-heading text-[16.5px] font-bold text-[#111827] leading-[1.28] tracking-[-0.01em] truncate transition-[color,transform] duration-[220ms] ease-out hover:text-[#14532D] hover:-translate-y-[1px] focus-visible:text-[#14532D]';
 
     if (hasValidUrl && card.bizUrl) {
       if (isExternalUrl) {
@@ -74,7 +74,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
             target="_blank"
             rel="noopener noreferrer"
             data-business-name
-            className={`${baseClasses} cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631] rounded-xs`}
+            className={`${baseClasses} cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] rounded-xs`}
           >
             {card.bizName}
           </a>
@@ -84,7 +84,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
         <Link
           href={card.bizUrl}
           data-business-name
-          className={`${baseClasses} cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631] rounded-xs`}
+          className={`${baseClasses} cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] rounded-xs`}
         >
           {card.bizName}
         </Link>
@@ -95,7 +95,8 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
       <span
         data-business-name
         data-business-navigable="false"
-        className={`${baseClasses} cursor-default`}
+        tabIndex={0}
+        className={`${baseClasses} cursor-default focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] rounded-xs`}
       >
         {card.bizName}
       </span>
@@ -113,7 +114,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
       <article
         data-activity-card={card.id}
         data-activity-type={isReview ? 'review' : 'photos'}
-        className="w-full h-[520px] bg-white border border-[#e6e8ec] rounded-[18px] p-5 flex flex-col overflow-hidden shadow-[0_10px_24px_-8px_rgba(16,24,40,0.08),0_2px_6px_-2px_rgba(16,24,40,0.04),inset_0_1px_0_rgba(255,255,255,0.95)] hover:shadow-[0_14px_28px_-8px_rgba(16,24,40,0.11),0_4px_10px_-2px_rgba(16,24,40,0.05)] hover:border-[#d8dce3] transition-all duration-200"
+        className="activity-card w-full h-[520px] bg-white border border-[#e6e8ec] rounded-[18px] p-5 flex flex-col overflow-hidden shadow-[0_10px_24px_-8px_rgba(16,24,40,0.08),0_2px_6px_-2px_rgba(16,24,40,0.04),inset_0_1px_0_rgba(255,255,255,0.95)]"
       >
         {/* 1. User Activity Header */}
         <div className="flex items-center gap-3 h-[40px] shrink-0">
@@ -196,7 +197,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
             <div className="mt-2.5 flex-1 min-h-0 flex flex-col">
               <div
                 id={`review-body-${card.id}`}
-                className={`font-body text-[13.5px] leading-[1.52] text-[#4b5563] ${
+                className={`font-body text-[14px] leading-[1.58] text-[#3f4754] ${
                   isExpanded
                     ? 'flex-1 min-h-0 overflow-y-auto pr-1.5 space-y-2.5'
                     : 'line-clamp-4 space-y-1.5'
@@ -214,7 +215,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
                   aria-expanded={isExpanded}
                   aria-controls={`review-body-${card.id}`}
                   data-read-more-button
-                  className="font-heading text-[13px] font-semibold text-[#1E5631] hover:text-[#164225] hover:underline cursor-pointer bg-transparent border-0 p-0 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631] rounded-xs"
+                  className="font-heading text-[13px] font-semibold text-forest-deep hover:text-forest-deep-hover hover:underline cursor-pointer bg-transparent border-0 p-0 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep rounded-xs"
                 >
                   {isExpanded ? 'Show less' : 'Read more'}
                 </button>
@@ -273,7 +274,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
                           ? `Open gallery at ${image.alt}`
                           : `Open photo gallery for ${card.bizName}`
                       }
-                      className="relative w-full h-[162px] bg-[#eef1f5] overflow-hidden block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1E5631] group"
+                      className="relative w-full h-[162px] bg-[#eef1f5] overflow-hidden block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest-deep group"
                     >
                       {image && !failedGallerySlots[slotIdx] ? (
                         <Image
@@ -311,10 +312,10 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
                         aria-label={`Like photo ${slotIdx + 1} (${likeCount})`}
                         aria-pressed={isLiked}
                         data-photo-like-count={likeCount}
-                        className={`inline-flex items-center gap-1.5 px-1.5 py-1 rounded-[6px] text-[12px] font-medium transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631] ${
+                        className={`inline-flex items-center gap-1.5 px-1.5 py-1 rounded-[6px] border text-[12px] transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
                           isLiked
-                            ? 'text-[#1E5631] bg-[#1E5631]/10'
-                            : 'text-[#5c6470] hover:bg-[#f2f4f7] hover:text-[#1f2937]'
+                            ? 'border-forest-deep bg-white text-forest-deep font-semibold'
+                            : 'border-transparent text-[#5c6470] font-medium hover:border-forest-deep hover:bg-white hover:text-forest-deep'
                         }`}
                       >
                         <ThumbsUp
@@ -338,7 +339,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ card }) => {
                 type="button"
                 onClick={() => openGalleryAt(0)}
                 data-show-all-photos
-                className="font-heading text-[13px] font-semibold text-[#1E5631] hover:text-[#164225] hover:underline cursor-pointer bg-transparent border-0 p-0 text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631] rounded-xs"
+                className="font-heading text-[13px] font-semibold text-forest-deep hover:text-forest-deep-hover hover:underline cursor-pointer bg-transparent border-0 p-0 text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep rounded-xs"
               >
                 Show all {card.photoCount ?? card.galleryImages?.length ?? 0}{' '}
                 photos

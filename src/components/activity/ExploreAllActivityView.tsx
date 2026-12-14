@@ -4,9 +4,9 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import {
+  ALL_RECENT_ACTIVITIES,
   ActivityCardItem,
   RECENT_ACTIVITY_ROUTE,
-  REMAINING_RECENT_ACTIVITIES,
 } from '@/data/recentActivityData';
 import { ActivityCard } from './ActivityCard';
 
@@ -17,7 +17,7 @@ interface ExploreAllActivityViewProps {
 }
 
 export const ExploreAllActivityView: React.FC<ExploreAllActivityViewProps> = ({
-  activities = REMAINING_RECENT_ACTIVITIES,
+  activities = ALL_RECENT_ACTIVITIES,
 }) => {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -37,7 +37,7 @@ export const ExploreAllActivityView: React.FC<ExploreAllActivityViewProps> = ({
               href={RECENT_ACTIVITY_ROUTE}
               aria-label="Back to Recent Activity"
               data-back-to-recent
-              className="mt-0.5 w-9 h-9 rounded-full bg-white border border-[#e6e8ec] text-[#4b5563] hover:text-[#1E5631] hover:border-[#cfd5df] shadow-[0_2px_6px_rgba(16,24,40,0.05)] inline-flex items-center justify-center transition-colors duration-150 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631]"
+              className="mt-0.5 w-9 h-9 rounded-full bg-white border border-[#e6e8ec] text-[#4b5563] hover:text-forest-deep hover:border-[#cfd5df] shadow-[0_2px_6px_rgba(16,24,40,0.05)] inline-flex items-center justify-center transition-colors duration-150 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep"
             >
               <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
             </Link>
@@ -58,7 +58,7 @@ export const ExploreAllActivityView: React.FC<ExploreAllActivityViewProps> = ({
           <div className="shrink-0 sm:pb-0.5">
             <Link
               href={RECENT_ACTIVITY_ROUTE}
-              className="inline-flex items-center gap-1.5 font-heading text-[14px] font-semibold text-[#1f2937] hover:text-[#1E5631] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631] rounded-xs"
+              className="inline-flex items-center gap-1.5 font-heading text-[14px] font-semibold text-[#1f2937] hover:text-forest-deep transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep rounded-xs"
             >
               <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
               <span>Back to Recent Activity</span>
@@ -83,7 +83,7 @@ export const ExploreAllActivityView: React.FC<ExploreAllActivityViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                  className="px-6 py-2.5 rounded-full bg-white border border-[#dfe3e8] text-[#1f2937] hover:text-[#1E5631] hover:border-[#1E5631]/40 font-heading text-[14px] font-semibold shadow-[0_4px_12px_-4px_rgba(16,24,40,0.08)] transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5631]"
+                  className="glass-nav-pill font-heading text-[14px] font-semibold leading-none px-6 py-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep focus-visible:ring-offset-2"
                 >
                   Load more activity
                 </button>
